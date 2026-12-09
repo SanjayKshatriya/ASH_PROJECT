@@ -32,11 +32,11 @@ jobs:
         with:
           node-version: "20"
       - name: Install backend dependencies
-        run: cd backend && npm install --no-audit --no-fund
+        run: cd backend && npm install --include=dev --no-audit --no-fund
       - name: Rebuild mobile bundle
         run: node scripts/build_bundle.js
       - name: Run Jest unit & security suite
-        run: cd backend && npm test
+        run: cd backend && node ./node_modules/jest/bin/jest.js --coverage
       - name: Run AgroSmartHub integration verification
         run: node scripts/verify_all.js
 
