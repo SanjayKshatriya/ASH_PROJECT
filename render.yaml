@@ -1,0 +1,31 @@
+# ============================================================
+# AgroSmartHub 3.0 — Render Blueprint Configuration
+# Deploy full-stack web app, API & mobile portal on Render
+# ============================================================
+
+services:
+  - type: web
+    name: agrismarthub
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: cd backend && npm install && cd .. && node scripts/build_bundle.js
+    startCommand: cd backend && node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: SUPABASE_URL
+        value: https://mekkljheshjekexwpnso.supabase.co
+      - key: SUPABASE_ANON_KEY
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1la2tsamhlc2hqZWtleHdwbnNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1NzkwMDYsImV4cCI6MjA5OTE1NTAwNn0.Get9ubjdWljwue76eKSZrK5PTJO5LJ_zH_H7EBrdxC8
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://agrismarthub.onrender.com

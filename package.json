@@ -1,0 +1,16 @@
+{
+  "name": "agrismarthub",
+  "version": "3.0.0",
+  "description": "AGRI SMART HUB — National AI Agriculture, Digital Mandi & Mobile Platform",
+  "main": "backend/server.js",
+  "scripts": {
+    "build": "cd backend && npm install && cd .. && node scripts/build_bundle.js",
+    "start": "cd backend && node server.js",
+    "bundle": "node scripts/build_bundle.js",
+    "verify": "node scripts/verify_all.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "AGRI SMART HUB — Smart Agriculture & Digital Mandi",
+  "short_name": "AGRI SMART HUB",
+  "description": "AI-Powered Crop Disease Clinic, Smart IoT Telemetry, Live e-NAM Mandi Rates & Direct Trade Platform",
+  "start_url": "/app.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050508",
+  "theme_color": "#dc2626",
+  "icons": [
+    {
+      "src": "/img/agri-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
