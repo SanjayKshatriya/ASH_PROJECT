@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: "20"
       - name: Install backend dependencies
-        run: cd backend && npm ci
+        run: cd backend && npm install --no-audit --no-fund
       - name: Rebuild mobile bundle
         run: node scripts/build_bundle.js
       - name: Run Jest unit & security suite
