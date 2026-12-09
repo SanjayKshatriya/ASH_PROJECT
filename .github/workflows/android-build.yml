@@ -106,7 +106,7 @@ jobs:
         run: |
           echo "Uploading APK to file.io for direct mobile download..."
           set +e
-          RESPONSE=$(curl -s -F "file=@android/app/build/outputs/apk/debug/app-debug.apk" https://file.io || echo '{"link":""}')
+          RESPONSE=$(curl -s --max-time 30 -F "file=@android/app/build/outputs/apk/debug/app-debug.apk" https://file.io || echo '{"link":""}')
           LINK=$(echo "$RESPONSE" | grep -o '"link":"[^"]*' | cut -d'"' -f4 || echo "")
           set -e
           echo "================================================="

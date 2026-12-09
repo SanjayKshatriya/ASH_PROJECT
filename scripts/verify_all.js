@@ -57,6 +57,9 @@ async function runTests() {
       passed++;
     } else {
       console.error(`  ❌ FAIL: ${message}`);
+      if (process.env.GITHUB_ACTIONS) {
+        console.log(`::error::VERIFY_FAIL: ${message}`);
+      }
       failed++;
     }
   }
@@ -312,6 +315,9 @@ async function runTests() {
 
   } catch (err) {
     console.error('Test suite error:', err);
+    if (process.env.GITHUB_ACTIONS) {
+      console.log(`::error::VERIFY_ERR: ${err && err.message ? err.message : String(err)}`);
+    }
     process.exit(1);
   }
 }
