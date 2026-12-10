@@ -1,18 +1,24 @@
 // ============================================================
-// AgroSmartHub 3.0 — Service Worker
+// AGRI SMART HUB 3.0 — Service Worker
 // Provides offline support and push notification handling
 // ============================================================
 
-const CACHE_NAME = 'ash-cache-v1';
+const CACHE_NAME = 'ash-cache-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/app.html',
-  '/css/styles.css',
+  '/css/style.css',
+  '/css/dashboard.css',
+  '/css/components.css',
   '/js/auth.js',
   '/js/app.js',
   '/js/data.js',
-  '/js/notifications.js'
+  '/js/charts.js',
+  '/js/live-features.js',
+  '/js/supply-chain.js',
+  '/js/notifications.js',
+  '/img/agri-logo.svg'
 ];
 
 // ─── INSTALL ─────────────────────────────────────────────────
@@ -63,7 +69,7 @@ self.addEventListener('fetch', event => {
 // ─── PUSH NOTIFICATIONS ───────────────────────────────────────
 self.addEventListener('push', event => {
   const data = event.data?.json() || {};
-  const title = data.title || 'AgroSmartHub Alert';
+  const title = data.title || 'AGRI SMART HUB Alert';
   const options = {
     body: data.body || 'You have a new notification.',
     icon: '/favicon.ico',

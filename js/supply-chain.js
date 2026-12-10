@@ -1,5 +1,5 @@
 // ============================================================
-// AgroSmartHub 3.0 — Supply Chain Tracker + Charts + Notifications + Community
+// AGRI SMART HUB — Supply Chain Tracker + Charts + Notifications + Community
 // ============================================================
 
 // ─── SUPPLY CHAIN ───
@@ -15,12 +15,12 @@ function renderSupplyChain(container) {
         </div>
         <div class="glass-card" style="padding:16px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-            <div style="width:10px;height:10px;border-radius:50%;background:var(--green-400)"></div><span style="font-size:.78rem;font-weight:600">Active Shipment: Order #ORD-2025071001</span>
+            <div style="width:10px;height:10px;border-radius:50%;background:#f87171"></div><span style="font-size:.82rem;font-weight:800;color:#ffffff">Active Consignment: E-Way Bill #EWB-784910284729 (GST Tracked)</span>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem">
-            <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Origin</div><div style="font-weight:700;margin-top:2px">🌾 Coimbatore, TN</div></div>
-            <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Destination</div><div style="font-weight:700;margin-top:2px">📍 Bangalore, KA</div></div>
-            <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">ETA</div><div style="font-weight:700;margin-top:2px;color:var(--green-400)">Jul 10, 10:00 AM</div></div>
+            <div><div style="color:#9ca3af;font-size:.68rem;text-transform:uppercase;font-weight:700">Farm Origin</div><div style="font-weight:800;color:#fecaca;margin-top:2px">🌾 Tirupati, Andhra Pradesh</div></div>
+            <div><div style="color:#9ca3af;font-size:.68rem;text-transform:uppercase;font-weight:700">Terminal Destination</div><div style="font-weight:800;color:#ffffff;margin-top:2px">📍 Vashi Terminal APMC, Mumbai</div></div>
+            <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">ETA</div><div style="font-weight:700;margin-top:2px;color:#f87171">Jul 10, 10:00 AM</div></div>
           </div>
         </div>
       </div>
@@ -36,7 +36,7 @@ function renderSupplyChain(container) {
                   ${node.status === 'done' ? '✅' : node.status === 'active' ? node.emoji : '⏳'}
                 </div>
                 <div class="supply-info">
-                  <div class="supply-step-name" style="color:${node.status==='active'?'var(--green-400)':node.status==='done'?'var(--text-primary)':'var(--text-muted)'}">${node.name}</div>
+                  <div class="supply-step-name" style="color:${node.status==='active'?'#f87171':node.status==='done'?'var(--text-primary)':'var(--text-muted)'}">${node.name}</div>
                   <div class="supply-step-detail">${node.location}</div>
                   <div class="supply-step-time">${node.time}</div>
                 </div>
@@ -49,14 +49,15 @@ function renderSupplyChain(container) {
         <div class="glass-card" style="padding:16px;margin-top:16px">
           <h4 style="font-size:.8rem;font-weight:700;margin-bottom:12px">🚚 Delivery Partner</h4>
           <div style="display:flex;align-items:center;gap:12px">
-            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#0d9488);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:white">VR</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#b91c1c);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:white">VR</div>
             <div style="flex:1">
-              <div style="font-weight:700;font-size:.85rem">Vijay Rangan</div>
-              <div style="font-size:.72rem;color:var(--text-muted)">🚛 TN-31 AB 1234 · Rating: ⭐ 4.8</div>
+              <div style="font-weight:800;font-size:.9rem;color:#ffffff">Rameshwar Rao</div>
+   <div style="font-size:.75rem;color:#fecaca">🚛 Tata Signa 2823.K Reefer (AP-39 TX 7842) • DL: AP-0720180042918</div>
+   <div style="font-size:.68rem;color:#9ca3af;margin-top:2px">FASTag: NETC-FASTag-91028347 • Rating: ⭐ 4.95 (148 Runs)</div>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px">
-              <button onclick="showToast('Calling driver...','info')" style="padding:6px 12px;background:rgba(22,163,74,0.15);border:1px solid rgba(22,163,74,0.3);border-radius:var(--radius-full);color:var(--green-400);font-size:.75rem;font-weight:600;cursor:pointer;font-family:Outfit,sans-serif">📞 Call</button>
-              <button onclick="showToast('Opening chat...','info')" style="padding:6px 12px;background:rgba(22,163,74,0.08);border:1px solid var(--border);border-radius:var(--radius-full);color:var(--text-muted);font-size:.75rem;cursor:pointer;font-family:Outfit,sans-serif">💬 Chat</button>
+              <button onclick="showToast('Calling driver...','info')" style="padding:6px 12px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:var(--radius-full);color:#f87171;font-size:.75rem;font-weight:600;cursor:pointer;font-family:Outfit,sans-serif">📞 Call</button>
+              <button onclick="showToast('Opening chat...','info')" style="padding:6px 12px;background:rgba(239,68,68,0.08);border:1px solid var(--border);border-radius:var(--radius-full);color:var(--text-muted);font-size:.75rem;cursor:pointer;font-family:Outfit,sans-serif">💬 Chat</button>
             </div>
           </div>
         </div>
@@ -66,9 +67,9 @@ function renderSupplyChain(container) {
           <h4 style="font-size:.8rem;font-weight:700;margin-bottom:8px">🌡️ Temperature Log (Cold Chain)</h4>
           <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-muted);margin-bottom:4px"><span>Storage</span><span>Target: 8-12°C</span></div>
           ${[{time:'6:00 AM',temp:9.2},{time:'9:00 AM',temp:10.1},{time:'12:00 PM',temp:'In transit'},{time:'3:00 PM',temp:'Est. 10°C'}].map(r => `
-            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(34,197,94,0.07);font-size:.78rem">
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(239,68,68,0.12);font-size:.78rem">
               <span style="color:var(--text-muted)">${r.time}</span>
-              <span style="font-weight:600;color:${typeof r.temp === 'number' && r.temp <= 12 ? 'var(--green-400)' : 'var(--text-muted)'}">${typeof r.temp === 'number' ? r.temp + '°C' : r.temp}</span>
+              <span style="font-weight:600;color:${typeof r.temp === 'number' && r.temp <= 12 ? '#f87171' : 'var(--text-muted)'}">${typeof r.temp === 'number' ? r.temp + '°C' : r.temp}</span>
             </div>
           `).join('')}
         </div>
@@ -84,32 +85,11 @@ function renderSupplyChain(container) {
 
 function initSupplyMap() {
   const mapEl = document.getElementById('supplyMap');
-  if (!mapEl || !window.L) return;
-
-  // Destroy existing map
-  if (mapEl._leaflet_id) return;
-
-  const map = L.map('supplyMap').setView([12.2, 77.4], 7);
-
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap'
-  }).addTo(map);
-
-  // Custom marker icons
-  const doneIcon = L.divIcon({ className: '', html: '<div style="width:28px;height:28px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center;font-size:14px;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.4)">✅</div>', iconSize:[28,28], iconAnchor:[14,14] });
-  const activeIcon = L.divIcon({ className: '', html: '<div style="width:32px;height:32px;border-radius:50%;background:#f97316;display:flex;align-items:center;justify-content:center;font-size:16px;border:3px solid white;box-shadow:0 2px 12px rgba(249,115,22,0.5);animation:pulse-dot 1s infinite">🚛</div>', iconSize:[32,32], iconAnchor:[16,16] });
-  const pendingIcon = L.divIcon({ className: '', html: '<div style="width:24px;height:24px;border-radius:50%;background:#6b7280;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid white">⏳</div>', iconSize:[24,24], iconAnchor:[12,12] });
-
-  const coords = [];
-  ASH.supplyNodes.forEach(node => {
-    const icon = node.status === 'done' ? doneIcon : node.status === 'active' ? activeIcon : pendingIcon;
-    const marker = L.marker([node.lat, node.lng], { icon }).addTo(map);
-    marker.bindPopup(`<div style="font-family:Outfit,sans-serif;min-width:200px"><div style="font-weight:700;font-size:13px;margin-bottom:4px">${node.emoji} ${node.name}</div><div style="font-size:11px;color:#666">${node.location}</div><div style="font-size:11px;margin-top:4px">${node.time}</div></div>`);
-    coords.push([node.lat, node.lng]);
-  });
-
-  // Draw route line
-  L.polyline(coords, { color: '#16a34a', weight: 3, dashArray: '8 4', opacity: 0.8 }).addTo(map);
+  if (!mapEl) return;
+  if (window.initIndiaLiveMap) {
+    window.initIndiaLiveMap('supplyMap');
+    return;
+  }
 }
 
 // ─── COMMUNITY ───
@@ -123,13 +103,13 @@ function renderCommunity(container) {
         <!-- New Post -->
         <div class="glass-card" style="padding:20px;margin-bottom:20px">
           <div style="display:flex;gap:12px">
-            <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,${currentUser.avatarColor||'#16a34a'},#0d9488);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;overflow:hidden">${typeof getAvatarHtml === 'function' ? getAvatarHtml(currentUser) : (currentUser.name ? currentUser.name.substring(0, 2).toUpperCase() : 'U')}</div>
+            <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,${currentUser.avatarColor||'#ef4444'},#b91c1c);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;overflow:hidden">${typeof getAvatarHtml === 'function' ? getAvatarHtml(currentUser) : (currentUser.name ? currentUser.name.substring(0, 2).toUpperCase() : 'U')}</div>
             <div style="flex:1">
               <textarea id="newPostText" placeholder="Share your farming experience, ask a question, or post an update…" rows="3" style="width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);padding:10px 14px;font-family:Outfit,sans-serif;font-size:.875rem;resize:none"></textarea>
               <div style="display:flex;gap:8px;margin-top:8px">
-                <button onclick="postCommunity()" style="padding:8px 18px;background:linear-gradient(135deg,var(--green-600),var(--teal-600));border:none;border-radius:var(--radius-full);color:white;font-family:Outfit,sans-serif;font-weight:600;font-size:.8rem;cursor:pointer">Post</button>
-                <button style="padding:8px 12px;background:rgba(22,163,74,0.08);border:1px solid var(--border);border-radius:var(--radius-full);color:var(--text-muted);cursor:pointer;font-size:.8rem">📷 Photo</button>
-                <button style="padding:8px 12px;background:rgba(22,163,74,0.08);border:1px solid var(--border);border-radius:var(--radius-full);color:var(--text-muted);cursor:pointer;font-size:.8rem">🏷️ Tag Expert</button>
+                <button onclick="postCommunity()" style="padding:8px 18px;background:linear-gradient(135deg,#ef4444,var(--teal-600));border:none;border-radius:var(--radius-full);color:white;font-family:Outfit,sans-serif;font-weight:600;font-size:.8rem;cursor:pointer">Post</button>
+                <button style="padding:8px 12px;background:rgba(239,68,68,0.08);border:1px solid var(--border);border-radius:var(--radius-full);color:var(--text-muted);cursor:pointer;font-size:.8rem">📷 Photo</button>
+                <button style="padding:8px 12px;background:rgba(239,68,68,0.08);border:1px solid var(--border);border-radius:var(--radius-full);color:var(--text-muted);cursor:pointer;font-size:.8rem">🏷️ Tag Expert</button>
               </div>
             </div>
           </div>
@@ -144,14 +124,14 @@ function renderCommunity(container) {
       <!-- Sidebar -->
       <div>
         <!-- Expert of Day -->
-        <div class="glass-card" style="padding:20px;margin-bottom:16px;background:linear-gradient(135deg,rgba(37,99,235,0.1),rgba(13,148,136,0.1));border-color:rgba(37,99,235,0.2)">
+        <div class="glass-card" style="padding:20px;margin-bottom:16px;background:linear-gradient(135deg,rgba(239,68,68,0.12),rgba(185,28,28,0.08));border-color:rgba(37,99,235,0.2)">
           <h3 style="font-size:.85rem;font-weight:700;margin-bottom:12px">🔬 Expert of the Day</h3>
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-            <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#0d9488);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:1.1rem">SP</div>
+            <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#b91c1c);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:1.1rem">SP</div>
             <div>
               <div style="font-weight:700">Dr. Suresh Patel</div>
               <div style="font-size:.72rem;color:var(--text-muted)">PhD Agriculture · IARI, New Delhi</div>
-              <div style="font-size:.7rem;color:var(--green-400);margin-top:2px">⭐ 4.9 · 342 consultations</div>
+              <div style="font-size:.7rem;color:#f87171;margin-top:2px">⭐ 4.9 · 342 consultations</div>
             </div>
           </div>
           <p style="font-size:.78rem;color:var(--text-secondary);line-height:1.6;margin-bottom:12px">Specialist in Soil Science, Crop Protection & Organic Farming. Available for 1-on-1 consultations.</p>
@@ -167,7 +147,7 @@ function renderCommunity(container) {
             {title:'Soil pH Testing & Correction',duration:'9:45',views:'6.2K'},
             {title:'Using AI Crop Scanner',duration:'5:18',views:'24.8K'}
           ].map(v => `
-            <div onclick="showToast('Playing: ${v.title}','info')" style="display:flex;gap:10px;padding:8px;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);margin-bottom:8px" onmouseover="this.style.background='rgba(22,163,74,0.06)'" onmouseout="this.style.background=''">
+            <div onclick="showToast('Playing: ${v.title}','info')" style="display:flex;gap:10px;padding:8px;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);margin-bottom:8px" onmouseover="this.style.background='rgba(239,68,68,0.06)'" onmouseout="this.style.background=''">
               <div style="width:48px;height:36px;background:var(--surface-3);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">▶️</div>
               <div>
                 <div style="font-size:.78rem;font-weight:600;line-height:1.4">${v.title}</div>
@@ -182,7 +162,7 @@ function renderCommunity(container) {
           <h3 style="font-size:.85rem;font-weight:700;margin-bottom:12px">🏷️ Trending Topics</h3>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             ${['#tomato','#paddy','#earlyBlight','#organicFarming','#PMKisan','#droughtManagement','#IoT','#AIFarming','#marketPrices','#nitrogen'].map(tag => `
-              <button onclick="showToast('Filtering by ${tag}','info')" style="padding:4px 12px;background:rgba(22,163,74,0.08);border:1px solid var(--border);border-radius:var(--radius-full);color:var(--green-400);font-size:.75rem;cursor:pointer;font-family:Outfit,sans-serif;transition:var(--transition)" onmouseover="this.style.background='rgba(22,163,74,0.2)'" onmouseout="this.style.background='rgba(22,163,74,0.08)'">${tag}</button>
+              <button onclick="showToast('Filtering by ${tag}','info')" style="padding:4px 12px;background:rgba(239,68,68,0.08);border:1px solid var(--border);border-radius:var(--radius-full);color:#f87171;font-size:.75rem;cursor:pointer;font-family:Outfit,sans-serif;transition:var(--transition)" onmouseover="this.style.background='rgba(239,68,68,0.2)'" onmouseout="this.style.background='rgba(239,68,68,0.08)'">${tag}</button>
             `).join('')}
           </div>
         </div>
@@ -195,7 +175,7 @@ function buildPostCard(p) {
   return `
     <div class="post-card">
       <div class="post-author">
-        <div class="post-avatar" style="background:${p.avatarColor||'#16a34a'}">${p.avatar}</div>
+        <div class="post-avatar" style="background:${p.avatarColor||'#ef4444'}">${p.avatar}</div>
         <div>
           <div class="post-author-name">${p.author}</div>
           <div class="post-author-role">${p.role}</div>
@@ -204,7 +184,7 @@ function buildPostCard(p) {
       </div>
       <div class="post-content">${p.content}</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
-        ${(p.tags||[]).map(t => `<span style="font-size:.68rem;padding:2px 8px;background:rgba(22,163,74,0.08);border-radius:var(--radius-full);color:var(--green-400)">#${t}</span>`).join('')}
+        ${(p.tags||[]).map(t => `<span style="font-size:.68rem;padding:2px 8px;background:rgba(239,68,68,0.08);border-radius:var(--radius-full);color:#f87171">#${t}</span>`).join('')}
       </div>
       <div class="post-actions">
         <button class="post-action-btn" onclick="likePost(${p.id},this)">👍 <span>${p.likes}</span></button>
@@ -219,7 +199,7 @@ function buildPostCard(p) {
 function likePost(id, btn) {
   const span = btn.querySelector('span');
   if (span) span.textContent = parseInt(span.textContent) + 1;
-  btn.style.color = 'var(--green-400)';
+  btn.style.color = '#f87171';
 }
 
 function postCommunity() {
@@ -229,7 +209,7 @@ function postCommunity() {
   if (!postsEl) return;
   const newPost = {
     id: Date.now(), author: currentUser.name, role: capitalize(currentUser.role),
-    avatar: currentUser.avatar, avatarColor: currentUser.avatarColor || '#16a34a',
+    avatar: currentUser.avatar, avatarColor: currentUser.avatarColor || '#ef4444',
     time: 'Just now', content: text, likes: 0, replies: 0, tags: []
   };
   postsEl.insertAdjacentHTML('afterbegin', buildPostCard(newPost));
@@ -245,10 +225,10 @@ function renderNotifications(container) {
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
         <div style="display:flex;gap:8px">
           ${['All','AI Alerts','Orders','Weather','Payments'].map((cat,i) => `
-            <button onclick="filterNotifs('${cat.toLowerCase()}')" style="padding:6px 14px;background:${i===0?'rgba(22,163,74,0.15)':'var(--surface-2)'};border:1px solid ${i===0?'var(--green-600)':'var(--border)'};border-radius:var(--radius-full);color:${i===0?'var(--green-400)':'var(--text-muted)'};font-size:.78rem;font-weight:600;cursor:pointer;font-family:Outfit,sans-serif;transition:var(--transition)">${cat}</button>
+            <button onclick="filterNotifs('${cat.toLowerCase()}')" style="padding:6px 14px;background:${i===0?'rgba(239,68,68,0.15)':'var(--surface-2)'};border:1px solid ${i===0?'#ef4444':'var(--border)'};border-radius:var(--radius-full);color:${i===0?'#f87171':'var(--text-muted)'};font-size:.78rem;font-weight:600;cursor:pointer;font-family:Outfit,sans-serif;transition:var(--transition)">${cat}</button>
           `).join('')}
         </div>
-        <button onclick="markAllRead()" style="font-size:.75rem;color:var(--green-400);background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">Mark all read ✓</button>
+        <button onclick="markAllRead()" style="font-size:.75rem;color:#f87171;background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">Mark all read ✓</button>
       </div>
       <div class="notifications-list" id="notifList">
         ${ASH.notifications.map(n => `
@@ -274,100 +254,181 @@ function markAllRead() {
   showToast('All notifications marked as read', 'success');
 }
 
-// ─── CHARTS ───
-const chartOpts = {
-  responsive: true, maintainAspectRatio: false,
-  plugins: { legend: { labels: { color: '#bbf7d0', font: {family:'Outfit',size:11}, boxWidth:12 } } },
-  scales: {
-    x: { ticks: { color:'#6b7280', font:{size:10} }, grid: { color:'rgba(34,197,94,0.06)' } },
-    y: { ticks: { color:'#6b7280', font:{size:10} }, grid: { color:'rgba(34,197,94,0.06)' } }
+// ─── CHARTS (Canonical implementations live in js/charts.js) ───
+// Kept minimal compatibility bridge in case any inline handler calls before charts.js finishes.
+
+// ─── INDIAN STATE APMC MANDI BENCHMARK DATA ───
+const INDIAN_STATE_MARKET_DATA = {
+  'Andhra Pradesh': {
+    primaryCrop: 'Guntur Teja Chilli',
+    unit: '₹/Qtl',
+    modalPrice: 21500,
+    mspPrice: 18000,
+    trendPct: '+14.2%',
+    activeMandis: 'Guntur Yard, Madanapalle, Tirupati, Adoni',
+    arrivals: '14,200 Qtl/day',
+    trend30Days: [18400, 18600, 18900, 19200, 19100, 19400, 19800, 20100, 19900, 20300, 20500, 20400, 20800, 20700, 21000, 21200, 20900, 21300, 21500, 21400, 21600, 21500, 21800, 21700, 21900, 21600, 21800, 22000, 21700, 21500],
+    secondaryCrop: 'Basmati Paddy (Pusa 1121)',
+    secondary30Days: [3900, 3950, 4000, 4020, 4080, 4100, 4150, 4120, 4180, 4200, 4250, 4220, 4280, 4300, 4320, 4300, 4350, 4320, 4380, 4400, 4390, 4420, 4450, 4410, 4460, 4480, 4450, 4500, 4480, 4520],
+    demand7Days: [88, 92, 95, 91, 96, 99, 94],
+    demandLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  'Tamil Nadu': {
+    primaryCrop: 'Erode Turmeric (Finger Yellow)',
+    unit: '₹/Qtl',
+    modalPrice: 17200,
+    mspPrice: 14500,
+    trendPct: '+6.5%',
+    activeMandis: 'Erode APMC, Oddanchatram, Coimbatore, Pollachi',
+    arrivals: '9,800 Qtl/day',
+    trend30Days: [15600, 15800, 15750, 16000, 16100, 16300, 16250, 16400, 16550, 16500, 16700, 16650, 16800, 16900, 16850, 17000, 17100, 17050, 17200, 17150, 17250, 17300, 17200, 17400, 17350, 17450, 17300, 17250, 17180, 17200],
+    secondaryCrop: 'Organic Hybrid Tomato',
+    secondary30Days: [2100, 2150, 2200, 2180, 2250, 2300, 2280, 2350, 2400, 2380, 2450, 2500, 2480, 2550, 2600, 2580, 2520, 2480, 2450, 2420, 2400, 2380, 2420, 2450, 2480, 2500, 2460, 2420, 2400, 2380],
+    demand7Days: [82, 85, 89, 87, 92, 94, 90],
+    demandLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  'Maharashtra': {
+    primaryCrop: 'Nashik Red Onion (Lasalgaon)',
+    unit: '₹/Qtl',
+    modalPrice: 2600,
+    mspPrice: 2100,
+    trendPct: '+4.8%',
+    activeMandis: 'Lasalgaon APMC, Vashi Navi Mumbai, Pune, Pimpalgaon',
+    arrivals: '32,400 Qtl/day',
+    trend30Days: [2250, 2300, 2280, 2350, 2400, 2380, 2420, 2450, 2480, 2500, 2480, 2520, 2550, 2580, 2600, 2620, 2650, 2620, 2680, 2700, 2650, 2680, 2720, 2690, 2750, 2720, 2680, 2640, 2610, 2600],
+    secondaryCrop: 'Yellow Soybean',
+    secondary30Days: [4400, 4420, 4450, 4480, 4500, 4520, 4510, 4540, 4560, 4550, 4580, 4600, 4590, 4620, 4650, 4630, 4660, 4680, 4670, 4700, 4690, 4720, 4740, 4710, 4750, 4730, 4700, 4680, 4660, 4650],
+    demand7Days: [90, 94, 96, 93, 98, 100, 95],
+    demandLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  'Karnataka': {
+    primaryCrop: 'Kolar Hybrid Tomato',
+    unit: '₹/Qtl',
+    modalPrice: 2280,
+    mspPrice: 1900,
+    trendPct: '-1.8%',
+    activeMandis: 'Kolar APMC, Davanagere, Yeshwantpur Bengaluru, Belagavi',
+    arrivals: '18,600 Qtl/day',
+    trend30Days: [2450, 2420, 2400, 2380, 2350, 2320, 2340, 2300, 2280, 2310, 2290, 2260, 2250, 2280, 2270, 2240, 2220, 2250, 2260, 2240, 2230, 2250, 2270, 2260, 2280, 2290, 2270, 2260, 2270, 2280],
+    secondaryCrop: 'Davanagere Maize',
+    secondary30Days: [2050, 2060, 2080, 2100, 2090, 2120, 2130, 2110, 2140, 2150, 2160, 2140, 2170, 2180, 2160, 2190, 2200, 2180, 2210, 2220, 2200, 2230, 2240, 2220, 2250, 2240, 2220, 2200, 2180, 2150],
+    demand7Days: [78, 82, 86, 84, 88, 91, 85],
+    demandLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  'Punjab': {
+    primaryCrop: '1121 Pusa Basmati Paddy',
+    unit: '₹/Qtl',
+    modalPrice: 4350,
+    mspPrice: 3850,
+    trendPct: '+2.1%',
+    activeMandis: 'Khanna Mandi, Ludhiana, Amritsar, Jalandhar',
+    arrivals: '45,000 Qtl/day',
+    trend30Days: [4150, 4180, 4200, 4190, 4220, 4240, 4230, 4260, 4280, 4270, 4300, 4320, 4310, 4340, 4350, 4360, 4380, 4370, 4400, 4410, 4390, 4420, 4430, 4410, 4440, 4420, 4400, 4380, 4360, 4350],
+    secondaryCrop: 'Sharbati Wheat',
+    secondary30Days: [2350, 2360, 2375, 2380, 2390, 2400, 2410, 2405, 2420, 2430, 2425, 2440, 2450, 2445, 2460, 2470, 2465, 2480, 2490, 2485, 2500, 2495, 2510, 2505, 2520, 2510, 2490, 2470, 2460, 2450],
+    demand7Days: [92, 95, 98, 96, 99, 100, 97],
+    demandLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  'Gujarat': {
+    primaryCrop: 'Unjha Cumin (Jeera A+)',
+    unit: '₹/Qtl',
+    modalPrice: 29800,
+    mspPrice: 24000,
+    trendPct: '+9.4%',
+    activeMandis: 'Unjha APMC, Rajkot, Gondal, Surat',
+    arrivals: '11,500 Qtl/day',
+    trend30Days: [26500, 26800, 27100, 27000, 27400, 27800, 27600, 28100, 28400, 28200, 28700, 28900, 28800, 29200, 29500, 29300, 29700, 30000, 29800, 30200, 30500, 30300, 30700, 30600, 30900, 30700, 30400, 30100, 29900, 29800],
+    secondaryCrop: 'Shankar-6 Cotton',
+    secondary30Days: [7100, 7120, 7150, 7180, 7200, 7230, 7220, 7260, 7280, 7270, 7300, 7320, 7310, 7340, 7360, 7350, 7380, 7400, 7390, 7420, 7450, 7430, 7470, 7460, 7490, 7470, 7450, 7430, 7440, 7450],
+    demand7Days: [86, 90, 93, 89, 95, 97, 92],
+    demandLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  'Madhya Pradesh': {
+    primaryCrop: 'Yellow Soybean (JS-335)',
+    unit: '₹/Qtl',
+    modalPrice: 4550,
+    mspPrice: 4892,
+    trendPct: '+3.4%',
+    activeMandis: 'Neemuch Mandi, Indore, Ujjain, Dewas',
+    arrivals: '24,000 Qtl/day',
+    trend30Days: [4300, 4320, 4350, 4370, 4390, 4410, 4400, 4430, 4450, 4440, 4460, 4480, 4470, 4500, 4520, 4510, 4530, 4550, 4540, 4560, 4580, 4570, 4600, 4590, 4620, 4600, 4580, 4560, 4540, 4550],
+    secondaryCrop: 'Ooty / Neemuch Garlic',
+    secondary30Days: [12800, 13000, 13200, 13100, 13400, 13600, 13500, 13800, 14000, 13900, 14200, 14400, 14300, 14500, 14700, 14600, 14800, 15000, 14900, 15100, 15200, 15000, 15300, 15100, 14900, 14700, 14500, 14300, 14200, 14200],
+    demand7Days: [80, 84, 87, 85, 89, 93, 88],
+    demandLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  'Delhi': {
+    primaryCrop: 'Azadpur Wholesale Tomato',
+    unit: '₹/Qtl',
+    modalPrice: 2850,
+    mspPrice: 2150,
+    trendPct: '+8.4%',
+    activeMandis: 'Azadpur Central Mandi, Ghazipur Terminal, Okhla APMC',
+    arrivals: '28,500 Qtl/day',
+    trend30Days: [2550, 2580, 2600, 2620, 2650, 2680, 2670, 2700, 2720, 2710, 2740, 2760, 2750, 2780, 2800, 2820, 2850, 2840, 2870, 2890, 2880, 2910, 2930, 2900, 2940, 2920, 2890, 2870, 2860, 2850],
+    secondaryCrop: 'Agra Kufri Potato',
+    secondary30Days: [1700, 1720, 1730, 1740, 1750, 1760, 1770, 1765, 1780, 1790, 1800, 1795, 1810, 1820, 1815, 1830, 1840, 1835, 1850, 1860, 1855, 1870, 1880, 1860, 1890, 1870, 1850, 1840, 1830, 1850],
+    demand7Days: [95, 97, 99, 96, 100, 100, 98],
+    demandLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  'Uttar Pradesh': {
+    primaryCrop: 'Agra Kufri Bahar Potato',
+    unit: '₹/Qtl',
+    modalPrice: 1850,
+    mspPrice: 1600,
+    trendPct: '+5.2%',
+    activeMandis: 'Agra Mandi, Kanpur Mandi, Varanasi, Bareilly',
+    arrivals: '38,000 Qtl/day',
+    trend30Days: [1680, 1700, 1710, 1720, 1735, 1745, 1740, 1760, 1770, 1765, 1780, 1795, 1790, 1810, 1820, 1815, 1830, 1840, 1835, 1850, 1860, 1855, 1870, 1880, 1865, 1885, 1870, 1855, 1845, 1850],
+    secondaryCrop: 'Yellow Mustard (Sarson)',
+    secondary30Days: [5200, 5230, 5250, 5280, 5300, 5320, 5310, 5340, 5360, 5350, 5380, 5400, 5390, 5420, 5440, 5430, 5450, 5470, 5460, 5480, 5500, 5490, 5520, 5510, 5540, 5520, 5490, 5470, 5450, 5400],
+    demand7Days: [84, 88, 91, 89, 94, 96, 91],
+    demandLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
   }
 };
 
-function renderRevenueChart() {
-  const ctx = document.getElementById('revenueChart');
-  if (!ctx || !window.Chart) return;
-  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  new Chart(ctx, {
-    type: 'bar',
-    data: { labels: days, datasets: [{ label: 'Revenue (₹)', data: days.map(() => randomInt(5000,25000)), backgroundColor: 'rgba(22,163,74,0.5)', borderColor: '#16a34a', borderWidth: 2, borderRadius: 6 }] },
-    options: { ...chartOpts }
-  });
-}
+window.INDIAN_STATE_MARKET_DATA = INDIAN_STATE_MARKET_DATA;
+window.currentMarketState = 'Andhra Pradesh';
 
-function renderHealthTrendChart() {
-  const ctx = document.getElementById('healthChart');
-  if (!ctx || !window.Chart) return;
-  const weeks = ['W1','W2','W3','W4','W5','W6'];
-  new Chart(ctx, {
-    type: 'line',
-    data: { labels: weeks, datasets: [{ label: 'Health Score (%)', data: [72,78,82,79,88,94], borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.1)', tension: 0.4, fill: true, pointBackgroundColor:'#22c55e', pointRadius:4 }] },
-    options: { ...chartOpts, scales: { ...chartOpts.scales, y: { ...chartOpts.scales.y, suggestedMin:60, suggestedMax:100 } } }
-  });
-}
+// ─── GLOBAL SWITCH STATE DISPATCHER ───
+window.switchMarketState = function(stateName) {
+  if (!stateName) return;
+  window.currentMarketState = stateName;
 
-function renderMonthlyChart() {
-  const ctx = document.getElementById('monthlyRevChart');
-  if (!ctx || !window.Chart) return;
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul'];
-  new Chart(ctx, { type:'bar', data:{ labels:months, datasets:[{label:'Revenue (₹)',data:months.map(()=>randomInt(20000,80000)),backgroundColor:'rgba(22,163,74,0.6)',borderColor:'#16a34a',borderRadius:4}] }, options:{...chartOpts} });
-}
+  // Sync state in select dropdowns if rendered
+  const stateSelect = document.getElementById('marketStateSelect');
+  if (stateSelect) stateSelect.value = stateName;
 
-function renderCropPieChart() {
-  const ctx = document.getElementById('cropRevChart');
-  if (!ctx || !window.Chart) return;
-  new Chart(ctx, { type:'doughnut', data:{ labels:['Tomato','Maize','Onion','Other'], datasets:[{data:[45,25,20,10],backgroundColor:['#16a34a','#0d9488','#f59e0b','#6b7280'],borderWidth:0}] }, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#bbf7d0',font:{family:'Outfit',size:11}}}}} });
-}
-
-function renderPriceTrendChart() {
-  const ctx = document.getElementById('priceTrendChart');
-  if (!ctx || !window.Chart) return;
-  const days = Array.from({length:30},(_,i)=>`D${i+1}`);
-  new Chart(ctx, { type:'line', data:{ labels:days, datasets:[{label:'Tomato (₹/q)',data:days.map(()=>randomBetween(3500,5500)),borderColor:'#f97316',backgroundColor:'rgba(249,115,22,0.08)',tension:0.4,pointRadius:0,fill:true}] }, options:{...chartOpts} });
-}
-
-function renderDemandChart() {
-  const ctx = document.getElementById('demandChart');
-  if (!ctx || !window.Chart) return;
-  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  new Chart(ctx, { type:'bar', data:{ labels:days, datasets:[{label:'Demand Index',data:days.map(()=>randomInt(60,100)),backgroundColor:'rgba(13,148,136,0.6)',borderColor:'#0d9488',borderRadius:4}] }, options:{...chartOpts} });
-}
-
-function renderAdminCharts() {
-  const growthCtx = document.getElementById('adminGrowthChart');
-  const revCtx = document.getElementById('adminRevChart');
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul'];
-
-  if (growthCtx && window.Chart) {
-    new Chart(growthCtx, { type:'line', data:{ labels:months, datasets:[
-      {label:'Farmers',data:[38000,40200,42800,44100,46200,48500,50248],borderColor:'#22c55e',tension:0.4,fill:false,pointRadius:3},
-      {label:'Buyers',data:[800,920,1050,1100,1180,1240,1284],borderColor:'#06b6d4',tension:0.4,fill:false,pointRadius:3}
-    ]}, options:{...chartOpts} });
+  // Update Live Location badge if present
+  if (window.liveLocationState) {
+    window.liveLocationState.state = stateName;
+    const stData = INDIAN_STATE_MARKET_DATA[stateName];
+    if (stData && stData.activeMandis) {
+      window.liveLocationState.nearestMandi = stData.activeMandis.split(',')[0].trim();
+    }
   }
-  if (revCtx && window.Chart) {
-    new Chart(revCtx, { type:'doughnut', data:{ labels:['Certificates','Marketplace','Subscriptions','API'], datasets:[{data:[35,45,15,5],backgroundColor:['#16a34a','#0d9488','#f59e0b','#7c3aed'],borderWidth:0}] }, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#bbf7d0',font:{family:'Outfit',size:11}}}}} });
-  }
-}
 
-function renderAnalyticsCharts() {
-  const diseaseCtx = document.getElementById('diseaseChart');
-  const stateCtx = document.getElementById('stateChart');
-  const scansCtx = document.getElementById('scansChart');
-  const revCtx = document.getElementById('revTrendChart');
+  const liveBadge = document.querySelector('.live-loc-badge span');
+  if (liveBadge && window.liveLocationState) {
+    liveBadge.innerHTML = `📍 <strong>${stateName}</strong> • Nearest APMC: <strong>${window.liveLocationState.nearestMandi}</strong> (12 km)`;
+  }
 
-  if (diseaseCtx && window.Chart) {
-    new Chart(diseaseCtx, { type:'doughnut', data:{ labels:['Healthy','Leaf Blight','Powdery Mildew','Rust','Pests','Other'], datasets:[{data:[58,14,10,8,6,4],backgroundColor:['#16a34a','#f97316','#eab308','#ef4444','#8b5cf6','#6b7280'],borderWidth:0}] }, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#bbf7d0',font:{family:'Outfit',size:10}}}}} });
+  // Update Summary Pill stats
+  const stData = INDIAN_STATE_MARKET_DATA[stateName];
+  if (stData) {
+    const activeMandisEl = document.getElementById('stateActiveMandis');
+    if (activeMandisEl) activeMandisEl.textContent = stData.activeMandis;
+    const arrivalsEl = document.getElementById('stateDailyArrivals');
+    if (arrivalsEl) arrivalsEl.textContent = stData.arrivals;
+    const benchmarkEl = document.getElementById('stateBenchmarkRate');
+    if (benchmarkEl) benchmarkEl.textContent = `₹${stData.modalPrice.toLocaleString('en-IN')} ${stData.unit} (${stData.trendPct})`;
   }
-  if (stateCtx && window.Chart) {
-    const states = ['TN','MH','PB','UP','KA','AP','RJ','MP'];
-    new Chart(stateCtx, { type:'bar', data:{ labels:states, datasets:[{label:'Farmers',data:states.map(()=>randomInt(2000,9000)),backgroundColor:'rgba(22,163,74,0.6)',borderRadius:4}] }, options:{...chartOpts} });
+
+  // Re-draw both charts via canonical js/charts.js renderers
+  if (typeof window.renderPriceTrendChart === 'function') window.renderPriceTrendChart(stateName);
+  if (typeof window.renderDemandChart === 'function') window.renderDemandChart(stateName);
+
+  if (typeof showToast === 'function') {
+    showToast(`Switched graphs to ${stateName} APMC Mandi rates`, 'info', 1800);
   }
-  if (scansCtx && window.Chart) {
-    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul'];
-    new Chart(scansCtx, { type:'line', data:{ labels:months, datasets:[{label:'AI Scans',data:[180000,220000,280000,310000,380000,420000,490000],borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,0.08)',tension:0.4,fill:true,pointRadius:3}] }, options:{...chartOpts} });
-  }
-  if (revCtx && window.Chart) {
-    const months = ['Feb','Mar','Apr','May','Jun','Jul'];
-    new Chart(revCtx, { type:'line', data:{ labels:months, datasets:[{label:'Revenue (₹Cr)',data:[2.1,2.5,2.8,3.2,3.7,4.2],borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,0.08)',tension:0.4,fill:true,pointRadius:4}] }, options:{...chartOpts} });
-  }
-}
+};

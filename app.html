@@ -4,10 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgroSmartHub 3.0 — Dashboard</title>
-  <meta name="description" content="AgroSmartHub 3.0 AI Agriculture Dashboard" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌾%3C/text%3E%3C/svg%3E" />
+  <title>AGRI SMART HUB 🇮🇳 — Dashboard</title>
+  <meta name="description" content="AGRI SMART HUB 🇮🇳 National AI Agriculture & Digital Mandi Platform" />
+  <meta name="theme-color" content="#dc2626" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="img/agri-logo.svg" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,15 +20,15 @@
     rel="stylesheet" />
 
   <!-- Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- AgroSmartHub Supabase Browser Client -->
+  <script src="js/vendor/supabase.js"></script>
+  <!-- AGRI SMART HUB Supabase Browser Client -->
   <script src="js/supabase-client.js"></script>
 
   <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="js/vendor/chart.umd.min.js"></script>
 
   <!-- QR Code -->
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="js/vendor/qrcode.min.js"></script>
 
   <!-- CSS -->
   <link rel="stylesheet" href="css/style.css" />
@@ -42,7 +45,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: linear-gradient(135deg, #030a05, #071a0c, #0d2b16);
+      background: linear-gradient(135deg, #09090b, #120507, #1f070b);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -53,14 +56,14 @@
       width: 72px;
       height: 72px;
       border-radius: 20px;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 2.2rem;
       margin-bottom: 24px;
       animation: loadingPulse 1.5s ease-in-out infinite;
-      box-shadow: 0 0 40px rgba(22, 163, 74, .5);
+      box-shadow: 0 0 40px rgba(239, 68, 68, .5);
     }
 
     @keyframes loadingPulse {
@@ -68,19 +71,19 @@
       0%,
       100% {
         transform: scale(1);
-        box-shadow: 0 0 40px rgba(22, 163, 74, .5);
+        box-shadow: 0 0 40px rgba(239, 68, 68, .5);
       }
 
       50% {
         transform: scale(1.06);
-        box-shadow: 0 0 60px rgba(22, 163, 74, .8);
+        box-shadow: 0 0 60px rgba(239, 68, 68, .8);
       }
     }
 
     .loading-title {
       font-size: 1.4rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #4ade80, #2dd4bf);
+      background: linear-gradient(135deg, #f87171, #ff3366);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 8px;
@@ -98,14 +101,14 @@
       width: 220px;
       height: 3px;
       border-radius: 99px;
-      background: rgba(34, 197, 94, .1);
+      background: rgba(239, 68, 68, .1);
       overflow: hidden;
     }
 
     .loading-bar {
       height: 100%;
       border-radius: 99px;
-      background: linear-gradient(90deg, #16a34a, #2dd4bf);
+      background: linear-gradient(90deg, #ef4444, #ff3366);
       animation: loadBar 2s ease forwards;
     }
 
@@ -135,10 +138,10 @@
       position: sticky;
       top: 0;
       left: 0;
-      background: rgba(7, 26, 12, 0.85);
+      background: rgba(10, 10, 15, 0.96);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-right: 1px solid rgba(34, 197, 94, 0.1);
+      border-right: 1px solid rgba(239, 68, 68, 0.1);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -165,7 +168,7 @@
     /* Sidebar header */
     .sidebar-header {
       padding: 20px 16px 16px;
-      border-bottom: 1px solid rgba(34, 197, 94, .08);
+      border-bottom: 1px solid rgba(239, 68, 68, .08);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -183,18 +186,18 @@
       height: 36px;
       border-radius: 9px;
       flex-shrink: 0;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.1rem;
-      box-shadow: 0 0 16px rgba(22, 163, 74, .35);
+      box-shadow: 0 0 16px rgba(239, 68, 68, .35);
     }
 
     .sidebar-logo-text {
       font-size: .9rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #4ade80, #2dd4bf);
+      background: linear-gradient(135deg, #f87171, #ff3366);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       white-space: nowrap;
@@ -204,9 +207,9 @@
       width: 26px;
       height: 26px;
       border-radius: 6px;
-      background: rgba(34, 197, 94, .08);
-      border: 1px solid rgba(34, 197, 94, .15);
-      color: #4ade80;
+      background: rgba(239, 68, 68, .08);
+      border: 1px solid rgba(239, 68, 68, .15);
+      color: #f87171;
       cursor: pointer;
       font-size: .7rem;
       display: flex;
@@ -217,14 +220,14 @@
     }
 
     #sidebarToggle:hover {
-      background: rgba(34, 197, 94, .18);
-      border-color: rgba(34, 197, 94, .35);
+      background: rgba(239, 68, 68, .18);
+      border-color: rgba(239, 68, 68, .35);
     }
 
     /* User card */
     #sidebarUser {
       padding: 14px 16px;
-      border-bottom: 1px solid rgba(34, 197, 94, .06);
+      border-bottom: 1px solid rgba(239, 68, 68, .06);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -234,7 +237,7 @@
     }
 
     #sidebarUser:hover {
-      background: rgba(34, 197, 94, .04);
+      background: rgba(239, 68, 68, .04);
     }
 
     .user-avatar-sm {
@@ -248,7 +251,7 @@
       font-size: .85rem;
       font-weight: 700;
       color: #fff;
-      box-shadow: 0 0 12px rgba(22, 163, 74, .3);
+      box-shadow: 0 0 12px rgba(239, 68, 68, .3);
     }
 
     .user-info-sm {
@@ -273,10 +276,10 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22c55e;
+      background: #ef4444;
       flex-shrink: 0;
       animation: blink 2s ease-in-out infinite;
-      box-shadow: 0 0 6px #22c55e;
+      box-shadow: 0 0 6px #ef4444;
     }
 
     @keyframes blink {
@@ -303,7 +306,7 @@
     }
 
     #sidebarNav::-webkit-scrollbar-thumb {
-      background: rgba(34, 197, 94, .2);
+      background: rgba(239, 68, 68, .2);
       border-radius: 99px;
     }
 
@@ -330,7 +333,7 @@
       border-radius: 9px;
       border: none;
       background: transparent;
-      color: rgba(187, 247, 208, .65);
+      color: rgba(254, 202, 202, .65);
       font-family: 'Outfit', sans-serif;
       font-size: .83rem;
       font-weight: 500;
@@ -342,15 +345,15 @@
     }
 
     .nav-link-item:hover {
-      background: rgba(34, 197, 94, .08);
-      color: #f0fdf4;
+      background: rgba(239, 68, 68, .08);
+      color: #ffffff;
     }
 
     .nav-link-item.active {
-      background: linear-gradient(135deg, rgba(22, 163, 74, .2), rgba(13, 148, 136, .12));
-      color: #4ade80;
+      background: linear-gradient(135deg, rgba(239, 68, 68, .2), rgba(185, 28, 28, .12));
+      color: #f87171;
       font-weight: 600;
-      border: 1px solid rgba(34, 197, 94, .2);
+      border: 1px solid rgba(239, 68, 68, .2);
     }
 
     .nav-link-item.active::before {
@@ -362,7 +365,7 @@
       width: 3px;
       height: 18px;
       border-radius: 0 3px 3px 0;
-      background: #4ade80;
+      background: #f87171;
     }
 
     .nav-icon {
@@ -383,7 +386,7 @@
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 99px;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
       flex-shrink: 0;
     }
@@ -391,7 +394,7 @@
     /* Sidebar footer */
     .sidebar-footer {
       padding: 12px 16px;
-      border-top: 1px solid rgba(34, 197, 94, .06);
+      border-top: 1px solid rgba(239, 68, 68, .06);
       flex-shrink: 0;
     }
 
@@ -441,10 +444,10 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 28px;
-      background: rgba(7, 26, 12, .7);
+      background: rgba(10, 10, 15, 0.9);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(34, 197, 94, .08);
+      border-bottom: 1px solid rgba(239, 68, 68, .08);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -462,9 +465,9 @@
       width: 36px;
       height: 36px;
       border-radius: 8px;
-      border: 1px solid rgba(34, 197, 94, .15);
-      background: rgba(34, 197, 94, .06);
-      color: #4ade80;
+      border: 1px solid rgba(239, 68, 68, .15);
+      background: rgba(239, 68, 68, .06);
+      color: #f87171;
       cursor: pointer;
       font-size: 1.1rem;
       align-items: center;
@@ -501,7 +504,7 @@
       padding: 7px 14px;
       border-radius: 10px;
       background: rgba(0, 0, 0, .35);
-      border: 1px solid rgba(34, 197, 94, .12);
+      border: 1px solid rgba(239, 68, 68, .12);
       font-size: .83rem;
       color: rgba(107, 114, 128, .7);
       cursor: pointer;
@@ -509,15 +512,15 @@
     }
 
     .topbar-search:hover {
-      border-color: rgba(34, 197, 94, .3);
-      color: rgba(187, 247, 208, .8);
+      border-color: rgba(239, 68, 68, .3);
+      color: rgba(254, 202, 202, .8);
     }
 
     .topbar-search input {
       background: none;
       border: none;
       outline: none;
-      color: #f0fdf4;
+      color: #ffffff;
       font-family: 'Outfit', sans-serif;
       font-size: .83rem;
       width: 160px;
@@ -533,9 +536,9 @@
       width: 38px;
       height: 38px;
       border-radius: 9px;
-      border: 1px solid rgba(34, 197, 94, .12);
+      border: 1px solid rgba(239, 68, 68, .12);
       background: rgba(0, 0, 0, .25);
-      color: rgba(187, 247, 208, .7);
+      color: rgba(254, 202, 202, .7);
       cursor: pointer;
       font-size: 1rem;
       display: flex;
@@ -545,9 +548,9 @@
     }
 
     .topbar-icon-btn:hover {
-      background: rgba(34, 197, 94, .1);
-      border-color: rgba(34, 197, 94, .3);
-      color: #4ade80;
+      background: rgba(239, 68, 68, .1);
+      border-color: rgba(239, 68, 68, .3);
+      color: #f87171;
     }
 
     .topbar-notif-badge {
@@ -580,12 +583,12 @@
       font-weight: 700;
       color: #fff;
       cursor: pointer;
-      border: 2px solid rgba(34, 197, 94, .25);
+      border: 2px solid rgba(239, 68, 68, .25);
       transition: .2s ease;
     }
 
     #topbarAvatar:hover {
-      border-color: rgba(34, 197, 94, .6);
+      border-color: rgba(239, 68, 68, .6);
       transform: scale(1.06);
     }
 
@@ -595,7 +598,7 @@
       height: 26px;
       border-radius: 13px;
       background: rgba(0, 0, 0, .3);
-      border: 1px solid rgba(34, 197, 94, .2);
+      border: 1px solid rgba(239, 68, 68, .2);
       position: relative;
       cursor: pointer;
       transition: .3s ease;
@@ -609,7 +612,7 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -636,7 +639,7 @@
     }
 
     #pageContent::-webkit-scrollbar-thumb {
-      background: rgba(34, 197, 94, .2);
+      background: rgba(239, 68, 68, .2);
       border-radius: 99px;
     }
 
@@ -671,8 +674,8 @@
       gap: 12px;
       padding: 12px 18px;
       border-radius: 10px;
-      background: rgba(12, 25, 16, .95);
-      border: 1px solid rgba(34, 197, 94, .2);
+      background: rgba(12, 12, 18, .95);
+      border: 1px solid rgba(239, 68, 68, .2);
       box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
       min-width: 260px;
       max-width: 360px;
@@ -789,16 +792,16 @@
       --bg-800: #eef2f5;
       --surface-1: #ffffff;
       --surface-2: #f0f4f7;
-      --border: rgba(22, 163, 74, .15);
+      --border: rgba(239, 68, 68, .15);
       --text-primary: #111827;
       --text-secondary: #1f2937;
       --text-muted: #6b7280;
       --glass-bg: rgba(255, 255, 255, 0.7);
-      --glass-border: rgba(22, 163, 74, .15);
+      --glass-border: rgba(239, 68, 68, .15);
     }
 
     [data-theme="light"] body {
-      background: #f0fdf4;
+      background: #ffffff;
     }
 
     [data-theme="light"] #sidebar {
@@ -834,8 +837,8 @@
     .farmer-profile-card {
       padding: 28px 24px;
       border-radius: 16px;
-      background: rgba(15, 31, 20, .7);
-      border: 1px solid rgba(34, 197, 94, .12);
+      background: rgba(14, 14, 20, .7);
+      border: 1px solid rgba(239, 68, 68, .12);
       backdrop-filter: blur(20px);
       text-align: center;
       margin-bottom: 20px;
@@ -852,7 +855,7 @@
       font-size: 1.8rem;
       font-weight: 700;
       color: #fff;
-      box-shadow: 0 0 30px rgba(22, 163, 74, .4);
+      box-shadow: 0 0 30px rgba(239, 68, 68, .4);
     }
 
     .profile-name {
@@ -884,30 +887,30 @@
     }
 
     .badge-verified {
-      background: rgba(22, 163, 74, .15);
-      border: 1px solid rgba(22, 163, 74, .3);
-      color: #4ade80;
+      background: rgba(239, 68, 68, .15);
+      border: 1px solid rgba(239, 68, 68, .3);
+      color: #f87171;
     }
 
     .badge-organic {
-      background: rgba(13, 148, 136, .15);
-      border: 1px solid rgba(13, 148, 136, .3);
-      color: #2dd4bf;
+      background: rgba(185, 28, 28, .15);
+      border: 1px solid rgba(185, 28, 28, .3);
+      color: #ef4444;
     }
 
     .profile-stats {
       display: flex;
       justify-content: space-around;
       padding: 16px 0;
-      border-top: 1px solid rgba(34, 197, 94, .1);
-      border-bottom: 1px solid rgba(34, 197, 94, .1);
+      border-top: 1px solid rgba(239, 68, 68, .1);
+      border-bottom: 1px solid rgba(239, 68, 68, .1);
       margin-bottom: 16px;
     }
 
     .profile-stat-num {
       font-size: 1.2rem;
       font-weight: 800;
-      color: #4ade80;
+      color: #f87171;
     }
 
     .profile-stat-label {
@@ -939,9 +942,9 @@
     }
 
     .status-active {
-      background: rgba(22, 163, 74, .15);
-      color: #4ade80;
-      border: 1px solid rgba(22, 163, 74, .2);
+      background: rgba(239, 68, 68, .15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, .2);
     }
 
     .status-pending {
@@ -966,9 +969,9 @@
     .btn-xs {
       padding: 5px 12px;
       border-radius: 6px;
-      border: 1px solid rgba(34, 197, 94, .25);
-      background: rgba(22, 163, 74, .1);
-      color: #4ade80;
+      border: 1px solid rgba(239, 68, 68, .25);
+      background: rgba(239, 68, 68, .1);
+      color: #f87171;
       font-family: 'Outfit', sans-serif;
       font-size: .72rem;
       font-weight: 600;
@@ -977,8 +980,8 @@
     }
 
     .btn-xs:hover {
-      background: rgba(22, 163, 74, .2);
-      border-color: rgba(34, 197, 94, .5);
+      background: rgba(239, 68, 68, .2);
+      border-color: rgba(239, 68, 68, .5);
     }
 
     .btn-xs.danger {
@@ -995,19 +998,19 @@
       padding: 10px 24px;
       border: none;
       border-radius: 10px;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
       font-family: 'Outfit', sans-serif;
       font-size: .875rem;
       font-weight: 700;
       cursor: pointer;
       transition: .25s ease;
-      box-shadow: 0 4px 16px rgba(22, 163, 74, .3);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, .3);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(22, 163, 74, .45);
+      box-shadow: 0 8px 24px rgba(239, 68, 68, .45);
     }
 
     /* ─── TABLES ─── */
@@ -1030,13 +1033,13 @@
       text-transform: uppercase;
       letter-spacing: .08em;
       color: rgba(107, 114, 128, .8);
-      border-bottom: 1px solid rgba(34, 197, 94, .1);
+      border-bottom: 1px solid rgba(239, 68, 68, .1);
       white-space: nowrap;
     }
 
     .admin-table td {
       padding: 12px 14px;
-      border-bottom: 1px solid rgba(34, 197, 94, .06);
+      border-bottom: 1px solid rgba(239, 68, 68, .06);
       vertical-align: middle;
     }
 
@@ -1045,7 +1048,7 @@
     }
 
     .admin-table tr:hover td {
-      background: rgba(22, 163, 74, .03);
+      background: rgba(239, 68, 68, .03);
     }
 
     .price-table {
@@ -1062,16 +1065,16 @@
       text-transform: uppercase;
       letter-spacing: .06em;
       color: rgba(107, 114, 128, .7);
-      border-bottom: 1px solid rgba(34, 197, 94, .1);
+      border-bottom: 1px solid rgba(239, 68, 68, .1);
     }
 
     .price-table td {
       padding: 10px 12px;
-      border-bottom: 1px solid rgba(34, 197, 94, .05);
+      border-bottom: 1px solid rgba(239, 68, 68, .05);
     }
 
     .price-up-td {
-      color: #4ade80;
+      color: #f87171;
       font-weight: 700;
     }
 
@@ -1090,8 +1093,8 @@
     .chart-card {
       padding: 20px;
       border-radius: 14px;
-      background: rgba(15, 31, 20, .6);
-      border: 1px solid rgba(34, 197, 94, .1);
+      background: rgba(14, 14, 20, .6);
+      border: 1px solid rgba(239, 68, 68, .1);
       backdrop-filter: blur(20px);
     }
 
@@ -1099,7 +1102,7 @@
       font-size: .82rem;
       font-weight: 700;
       margin-bottom: 14px;
-      color: rgba(187, 247, 208, .8);
+      color: rgba(254, 202, 202, .8);
     }
 
     .chart-canvas {
@@ -1123,8 +1126,8 @@
     .metric-card {
       padding: 18px;
       border-radius: 14px;
-      background: rgba(15, 31, 20, .6);
-      border: 1px solid rgba(34, 197, 94, .08);
+      background: rgba(14, 14, 20, .6);
+      border: 1px solid rgba(239, 68, 68, .08);
       backdrop-filter: blur(20px);
       transition: .3s ease;
       position: relative;
@@ -1138,13 +1141,13 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: var(--card-color, #16a34a);
+      background: var(--card-color, #ef4444);
       opacity: .5;
     }
 
     .metric-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(34, 197, 94, .2);
+      border-color: rgba(239, 68, 68, .2);
       box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
     }
 
@@ -1167,8 +1170,8 @@
     }
 
     .change-up {
-      background: rgba(22, 163, 74, .15);
-      color: #4ade80;
+      background: rgba(239, 68, 68, .15);
+      color: #f87171;
     }
 
     .change-down {
@@ -1185,13 +1188,13 @@
       font-size: 1.5rem;
       font-weight: 800;
       margin-bottom: 2px;
-      color: var(--card-color, #f0fdf4);
+      color: var(--card-color, #ffffff);
     }
 
     .metric-label {
       font-size: .72rem;
       font-weight: 600;
-      color: rgba(187, 247, 208, .7);
+      color: rgba(254, 202, 202, .7);
     }
 
     .metric-sub {
@@ -1207,18 +1210,18 @@
       gap: 12px;
       padding: 12px;
       border-radius: 10px;
-      border: 1px solid rgba(34, 197, 94, .06);
+      border: 1px solid rgba(239, 68, 68, .06);
       transition: .2s ease;
       cursor: pointer;
     }
 
     .notif-item:hover {
-      background: rgba(34, 197, 94, .04);
+      background: rgba(239, 68, 68, .04);
     }
 
     .notif-item.unread {
-      border-color: rgba(34, 197, 94, .15);
-      background: rgba(22, 163, 74, .04);
+      border-color: rgba(239, 68, 68, .15);
+      background: rgba(239, 68, 68, .04);
     }
 
     .notif-icon {
@@ -1239,7 +1242,7 @@
 
     .notif-desc {
       font-size: .75rem;
-      color: rgba(187, 247, 208, .65);
+      color: rgba(254, 202, 202, .65);
       margin-top: 2px;
     }
 
@@ -1253,10 +1256,10 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #4ade80;
+      background: #f87171;
       flex-shrink: 0;
       margin-top: 6px;
-      box-shadow: 0 0 6px #4ade80;
+      box-shadow: 0 0 6px #f87171;
     }
 
     /* ─── PRODUCTS ─── */
@@ -1269,8 +1272,8 @@
     .product-card {
       border-radius: 12px;
       overflow: hidden;
-      background: rgba(15, 31, 20, .6);
-      border: 1px solid rgba(34, 197, 94, .1);
+      background: rgba(14, 14, 20, .6);
+      border: 1px solid rgba(239, 68, 68, .1);
       transition: .3s ease;
       cursor: pointer;
     }
@@ -1302,7 +1305,7 @@
     .product-price {
       font-size: 1rem;
       font-weight: 800;
-      color: #4ade80;
+      color: #f87171;
     }
 
     .product-farmer {
@@ -1318,9 +1321,9 @@
       padding: 2px 8px;
       border-radius: 99px;
       margin-top: 8px;
-      background: rgba(22, 163, 74, .15);
-      color: #4ade80;
-      border: 1px solid rgba(22, 163, 74, .2);
+      background: rgba(239, 68, 68, .15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, .2);
     }
 
     .btn-add-cart {
@@ -1329,7 +1332,7 @@
       margin-top: 10px;
       border-radius: 8px;
       border: none;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
       font-family: 'Outfit', sans-serif;
       font-size: .78rem;
@@ -1340,7 +1343,7 @@
 
     .btn-add-cart:hover {
       transform: scale(1.02);
-      box-shadow: 0 4px 16px rgba(22, 163, 74, .35);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, .35);
     }
 
     /* ─── WEATHER WIDGET ─── */
@@ -1351,8 +1354,8 @@
       gap: 20px;
       padding: 20px 24px;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(22, 163, 74, .12), rgba(13, 148, 136, .08));
-      border: 1px solid rgba(34, 197, 94, .15);
+      background: linear-gradient(135deg, rgba(239, 68, 68, .12), rgba(185, 28, 28, .08));
+      border: 1px solid rgba(239, 68, 68, .15);
       backdrop-filter: blur(20px);
     }
 
@@ -1369,14 +1372,14 @@
     .weather-big-temp {
       font-size: 2rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #4ade80, #2dd4bf);
+      background: linear-gradient(135deg, #f87171, #ff3366);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .weather-condition {
       font-size: .85rem;
-      color: rgba(187, 247, 208, .7);
+      color: rgba(254, 202, 202, .7);
       margin-top: 2px;
     }
 
@@ -1410,7 +1413,7 @@
     .weather-detail-value {
       font-size: .9rem;
       font-weight: 700;
-      color: #f0fdf4;
+      color: #ffffff;
     }
 
     /* ─── IoT ─── */
@@ -1424,8 +1427,8 @@
     .iot-card {
       padding: 16px;
       border-radius: 12px;
-      background: rgba(15, 31, 20, .6);
-      border: 1px solid rgba(34, 197, 94, .08);
+      background: rgba(14, 14, 20, .6);
+      border: 1px solid rgba(239, 68, 68, .08);
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -1433,7 +1436,7 @@
     }
 
     .iot-card:hover {
-      border-color: rgba(34, 197, 94, .25);
+      border-color: rgba(239, 68, 68, .25);
       transform: translateY(-3px);
     }
 
@@ -1478,7 +1481,7 @@
     }
 
     .iot-status.normal {
-      color: #4ade80;
+      color: #f87171;
     }
 
     .iot-status.warn {
@@ -1496,24 +1499,24 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #22c55e;
+      background: #ef4444;
       animation: blink 1.5s ease-in-out infinite;
     }
 
     /* ─── AI DETECTION ─── */
     .upload-zone-lg {
-      border: 2px dashed rgba(34, 197, 94, .25);
+      border: 2px dashed rgba(239, 68, 68, .25);
       border-radius: 16px;
       padding: 48px 24px;
       text-align: center;
       cursor: pointer;
       transition: .3s ease;
-      background: rgba(22, 163, 74, .04);
+      background: rgba(239, 68, 68, .04);
     }
 
     .upload-zone-lg:hover {
-      border-color: rgba(34, 197, 94, .5);
-      background: rgba(22, 163, 74, .08);
+      border-color: rgba(239, 68, 68, .5);
+      background: rgba(239, 68, 68, .08);
     }
 
     .upload-zone-lg input[type=file] {
@@ -1521,15 +1524,15 @@
     }
 
     .upload-zone-lg.dragging {
-      border-color: #4ade80;
-      background: rgba(22, 163, 74, .12);
+      border-color: #f87171;
+      background: rgba(239, 68, 68, .12);
     }
 
     .ai-result-card {
       padding: 24px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(22, 163, 74, .1), rgba(13, 148, 136, .06));
-      border: 1px solid rgba(34, 197, 94, .2);
+      background: linear-gradient(135deg, rgba(239, 68, 68, .1), rgba(185, 28, 28, .06));
+      border: 1px solid rgba(239, 68, 68, .2);
     }
 
     .ai-progress-bar {
@@ -1543,7 +1546,7 @@
     .ai-progress-fill {
       height: 100%;
       border-radius: 99px;
-      background: linear-gradient(90deg, #16a34a, #2dd4bf);
+      background: linear-gradient(90deg, #ef4444, #ff3366);
       transition: width 1s ease;
     }
 
@@ -1572,7 +1575,7 @@
       left: 50%;
       width: 100%;
       height: 2px;
-      background: linear-gradient(90deg, rgba(34, 197, 94, .3), rgba(13, 148, 136, .3));
+      background: linear-gradient(90deg, rgba(239, 68, 68, .3), rgba(185, 28, 28, .3));
       z-index: 0;
     }
 
@@ -1585,20 +1588,20 @@
       align-items: center;
       justify-content: center;
       font-size: 1.1rem;
-      border: 2px solid rgba(34, 197, 94, .3);
-      background: rgba(15, 31, 20, .8);
+      border: 2px solid rgba(239, 68, 68, .3);
+      background: rgba(14, 14, 20, .8);
       transition: .3s ease;
     }
 
     .sc-icon-wrap.done {
-      background: linear-gradient(135deg, #16a34a, #0d9488);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       border-color: transparent;
-      box-shadow: 0 0 16px rgba(22, 163, 74, .4);
+      box-shadow: 0 0 16px rgba(239, 68, 68, .4);
     }
 
     .sc-icon-wrap.active {
-      border-color: #4ade80;
-      box-shadow: 0 0 20px rgba(34, 197, 94, .5);
+      border-color: #f87171;
+      box-shadow: 0 0 20px rgba(239, 68, 68, .5);
       animation: activePulse 2s ease-in-out infinite;
     }
 
@@ -1606,18 +1609,18 @@
 
       0%,
       100% {
-        box-shadow: 0 0 20px rgba(34, 197, 94, .5)
+        box-shadow: 0 0 20px rgba(239, 68, 68, .5)
       }
 
       50% {
-        box-shadow: 0 0 35px rgba(34, 197, 94, .8)
+        box-shadow: 0 0 35px rgba(239, 68, 68, .8)
       }
     }
 
     .sc-label {
       font-size: .7rem;
       font-weight: 600;
-      color: rgba(187, 247, 208, .7);
+      color: rgba(254, 202, 202, .7);
       margin-top: 8px;
       text-align: center;
     }
@@ -1632,8 +1635,8 @@
     .cert-card {
       padding: 24px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(22, 163, 74, .06), rgba(13, 148, 136, .04));
-      border: 1px solid rgba(34, 197, 94, .12);
+      background: linear-gradient(135deg, rgba(239, 68, 68, .06), rgba(185, 28, 28, .04));
+      border: 1px solid rgba(239, 68, 68, .12);
       margin-bottom: 16px;
       display: flex;
       gap: 20px;
@@ -1645,7 +1648,7 @@
       width: 60px;
       height: 60px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1653,7 +1656,7 @@
       font-weight: 900;
       color: #fff;
       flex-shrink: 0;
-      box-shadow: 0 0 20px rgba(22, 163, 74, .4);
+      box-shadow: 0 0 20px rgba(239, 68, 68, .4);
     }
 
     .cert-info {
@@ -1680,17 +1683,250 @@
       align-items: flex-start;
     }
   </style>
+  <!-- Leaflet CSS & JS for Interactive India Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- AGRI SMART HUB Live Features -->
+  <script src="js/live-features.js"></script>
 </head>
 
 <body>
 
   <!-- ░░ LOADING SCREEN ░░ -->
   <div id="appLoading">
-    <div class="loading-logo">🌾</div>
-    <div class="loading-title">AgroSmartHub 3.0</div>
+    <div class="loading-logo" style="background:transparent;box-shadow:none;animation:none">
+    <img src="img/agri-logo.svg" alt="AGRI SMART HUB" style="width:64px;height:64px;filter:drop-shadow(0 0 20px rgba(239,68,68,0.8))" />
+  </div>
+    <div class="loading-title" style="font-weight:900;letter-spacing:-0.02em;background:linear-gradient(135deg,#ffffff,#fecaca,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent">AGRI SMART HUB 🇮🇳</div>
     <div class="loading-text" id="loadingText">Connecting to database…</div>
     <div class="loading-bar-wrap">
       <div class="loading-bar"></div>
+    </div>
+  </div>
+
+  <!-- ░░ APP USERNAME / LOGIN & REGISTER INTERFACE ░░ -->
+  <div id="appAuthOverlay" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(5, 5, 8, 0.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);align-items:center;justify-content:center;padding:16px;overflow-y:auto">
+    <div class="auth-panel" style="width:100%;max-width:480px;border-radius:24px;background:rgba(12, 12, 18, 0.98);border:1.5px solid rgba(239, 68, 68, 0.3);box-shadow:0 30px 80px rgba(0,0,0,0.85),0 0 30px rgba(239,68,68,0.15);padding:28px;position:relative">
+      
+      <!-- Top Bar: Logo & Language -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div class="auth-logo" style="display:flex;align-items:center;gap:10px">
+          <div style="width:34px;height:34px;display:flex;align-items:center;justify-content:center">
+            <img src="img/agri-logo.svg" alt="AGRI SMART HUB" style="width:32px;height:32px;filter:drop-shadow(0 0 8px rgba(239,68,68,0.7))" />
+          </div>
+          <span class="auth-logo-text" style="font-size:1.05rem;font-weight:900;letter-spacing:-0.01em;background:linear-gradient(135deg,#ffffff,#fecaca,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent">AGRI SMART HUB 🇮🇳</span>
+        </div>
+        <select id="appLoginLangSelect" onchange="changeLanguage(this.value)" style="padding:5px 10px;border-radius:8px;background:#050508;border:1px solid rgba(239,68,68,0.3);color:rgba(254, 202, 202,0.9);font-size:0.72rem;cursor:pointer;font-family:'Outfit',sans-serif">
+          <option value="en">🌐 English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        </select>
+      </div>
+
+      <!-- Auth Switcher Tabs (Sign In vs Register) -->
+      <div class="auth-mode-tabs" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(0,0,0,0.5);padding:4px;border-radius:12px;margin-bottom:20px;border:1px solid rgba(239,68,68,0.2)">
+        <button id="authTabLogin" onclick="switchAuthMode('login')" style="padding:10px;border-radius:8px;border:none;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#ffffff;font-weight:800;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Outfit',sans-serif;transition:all .15s">
+          <span>🔑</span> Sign In
+        </button>
+        <button id="authTabRegister" onclick="switchAuthMode('register')" style="padding:10px;border-radius:8px;border:none;background:transparent;color:rgba(254,202,202,0.7);font-weight:700;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Outfit',sans-serif;transition:all .15s">
+          <span>📝</span> Register Account
+        </button>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 1: SIGN IN VIEW
+      ══════════════════════════════════════════════════════ -->
+      <div id="authSignInView">
+        <h2 class="auth-title" style="font-size:1.35rem;font-weight:900;text-align:center;margin-bottom:4px;color:#ffffff">Welcome Back</h2>
+        <p class="auth-sub" style="font-size:0.8rem;color:rgba(254, 202, 202,0.65);text-align:center;margin-bottom:20px">Sign in with your username or registered email</p>
+
+        <!-- Username or Email Field -->
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label" for="loginEmail" style="display:block;font-size:0.75rem;font-weight:700;color:rgba(254, 202, 202,0.8);margin-bottom:6px">Username or Email Address</label>
+          <div class="form-input-wrap" style="position:relative">
+            <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:0.95rem">👤</span>
+            <input class="form-input" type="text" id="loginEmail" placeholder="Username or email (e.g. sanjay, ramu, admin)" autocomplete="username email" style="width:100%;padding:11px 14px 11px 38px;border-radius:10px;background:#050508;border:1px solid rgba(239,68,68,0.3);color:#ffffff;font-size:0.88rem;outline:none;font-family:'Outfit',sans-serif" />
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label" for="loginPassword" style="display:block;font-size:0.75rem;font-weight:700;color:rgba(254, 202, 202,0.8);margin-bottom:6px">Password</label>
+          <div class="form-input-wrap" style="position:relative">
+            <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:0.95rem">🔒</span>
+            <input class="form-input" type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')handleLogin()" style="width:100%;padding:11px 38px 11px 38px;border-radius:10px;background:#050508;border:1px solid rgba(239,68,68,0.3);color:#ffffff;font-size:0.88rem;outline:none;font-family:'Outfit',sans-serif" />
+            <button class="pw-toggle" onclick="togglePw('loginPassword')" type="button" aria-label="Toggle password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(254, 202, 202,0.6);cursor:pointer">👁</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:0.78rem">
+          <label style="display:flex;align-items:center;gap:6px;color:rgba(254, 202, 202,0.7);cursor:pointer">
+            <input type="checkbox" style="accent-color:#ef4444" id="rememberMe" checked /> <span>Remember Me</span>
+          </label>
+          <a href="#" onclick="showForgot()" style="color:#f87171;text-decoration:none">Forgot password?</a>
+        </div>
+
+        <!-- Sign In Button -->
+        <button class="btn-auth-submit" onclick="handleLogin()" id="loginSubmitBtn" style="width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;font-weight:800;font-size:.9rem;cursor:pointer;box-shadow:0 0 20px rgba(239,68,68,0.4);font-family:'Outfit',sans-serif">
+          <span id="loginBtnText">Sign In 🔑</span>
+          <span id="loginSpinner" class="spinner" style="display:none"></span>
+        </button>
+
+        <!-- Google Sign In -->
+        <div class="auth-divider" style="display:flex;align-items:center;margin:16px 0;gap:8px">
+          <div style="flex:1;height:1px;background:rgba(239,68,68,0.15)"></div>
+          <span style="font-size:0.75rem;color:rgba(254, 202, 202,0.5)">or sign in with Google</span>
+          <div style="flex:1;height:1px;background:rgba(239,68,68,0.15)"></div>
+        </div>
+
+        <button class="social-btn" onclick="handleGoogleLogin()" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(239,68,68,0.25);background:rgba(239,68,68,0.08);color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.82rem;cursor:pointer;font-family:'Outfit',sans-serif">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <!-- Switch to Register Link -->
+        <p style="text-align:center;font-size:0.8rem;color:rgba(254, 202, 202,0.65);margin-top:20px;margin-bottom:0">
+          New to AGRI SMART HUB? <a href="#" onclick="switchAuthMode('register')" style="color:#f87171;font-weight:700;text-decoration:none">Register as Farmer, Buyer or Admin →</a>
+        </p>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 2: REGISTER VIEW (Farmer, Buyer, Admin)
+      ══════════════════════════════════════════════════════ -->
+      <div id="authRegisterView" style="display:none">
+        <h2 style="font-size:1.3rem;font-weight:900;text-align:center;margin-bottom:4px;color:#ffffff">Create Account</h2>
+        <p style="font-size:0.78rem;color:rgba(254, 202, 202,0.65);text-align:center;margin-bottom:16px">Choose your role and register your details</p>
+
+        <!-- Role Selector Chips -->
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(254,202,202,0.7);text-transform:uppercase;margin-bottom:6px">Select Account Type:</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+            <button type="button" class="reg-role-btn active" data-role="farmer" onclick="selectRegRole('farmer')" style="padding:8px;border-radius:8px;border:1px solid #ef4444;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#ffffff;font-size:0.75rem;font-weight:800;cursor:pointer;font-family:'Outfit',sans-serif">
+              🧑‍🌾 Farmer
+            </button>
+            <button type="button" class="reg-role-btn" data-role="buyer" onclick="selectRegRole('buyer')" style="padding:8px;border-radius:8px;border:1px solid rgba(239,68,68,0.2);background:rgba(0,0,0,0.35);color:rgba(254,202,202,0.7);font-size:0.75rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif">
+              🛒 Buyer
+            </button>
+            <button type="button" class="reg-role-btn" data-role="admin" onclick="selectRegRole('admin')" style="padding:8px;border-radius:8px;border:1px solid rgba(239,68,68,0.2);background:rgba(0,0,0,0.35);color:rgba(254,202,202,0.7);font-size:0.75rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif">
+              🧑‍💼 Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Universal Fields -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          <div>
+            <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(254,202,202,0.7);margin-bottom:4px">Full Name *</label>
+            <input type="text" id="regFullName" placeholder="e.g. Sanjay Naidu" style="width:100%;padding:9px 12px;border-radius:8px;background:#050508;border:1px solid rgba(239,68,68,0.25);color:#fff;font-size:0.82rem;outline:none;font-family:'Outfit',sans-serif" />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(254,202,202,0.7);margin-bottom:4px">Choose Username *</label>
+            <input type="text" id="regUsername" placeholder="e.g. sanjay, naidu_07" style="width:100%;padding:9px 12px;border-radius:8px;background:#050508;border:1px solid rgba(239,68,68,0.25);color:#fff;font-size:0.82rem;outline:none;font-family:'Outfit',sans-serif" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          <div>
+            <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(254,202,202,0.7);margin-bottom:4px">Email Address *</label>
+            <input type="email" id="regEmail" placeholder="sanjay@farmer.com" style="width:100%;padding:9px 12px;border-radius:8px;background:#050508;border:1px solid rgba(239,68,68,0.25);color:#fff;font-size:0.82rem;outline:none;font-family:'Outfit',sans-serif" />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(254,202,202,0.7);margin-bottom:4px">Mobile Number *</label>
+            <input type="tel" id="regMobile" placeholder="94401 12233" style="width:100%;padding:9px 12px;border-radius:8px;background:#050508;border:1px solid rgba(239,68,68,0.25);color:#fff;font-size:0.82rem;outline:none;font-family:'Outfit',sans-serif" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          <div>
+            <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(254,202,202,0.7);margin-bottom:4px">Password *</label>
+            <input type="password" id="regPassword" placeholder="••••••••" style="width:100%;padding:9px 12px;border-radius:8px;background:#050508;border:1px solid rgba(239,68,68,0.25);color:#fff;font-size:0.82rem;outline:none;font-family:'Outfit',sans-serif" />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(254,202,202,0.7);margin-bottom:4px">Confirm Password *</label>
+            <input type="password" id="regConfirmPassword" placeholder="••••••••" style="width:100%;padding:9px 12px;border-radius:8px;background:#050508;border:1px solid rgba(239,68,68,0.25);color:#fff;font-size:0.82rem;outline:none;font-family:'Outfit',sans-serif" />
+          </div>
+        </div>
+
+        <!-- ── Dynamic Role-Specific Fields ── -->
+        <!-- Farmer Fields -->
+        <div id="roleFarmerFields" style="background:rgba(0,0,0,0.3);padding:10px;border-radius:10px;border:1px solid rgba(239,68,68,0.18);margin-bottom:12px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+            <div>
+              <label style="display:block;font-size:0.68rem;color:#9ca3af;font-weight:700;margin-bottom:3px">Farm / Estate Name</label>
+              <input type="text" id="regFarmName" placeholder="Kshatriya Organic Farm" style="width:100%;padding:7px 10px;border-radius:6px;background:#050508;border:1px solid rgba(239,68,68,0.2);color:#fff;font-size:0.78rem;outline:none" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.68rem;color:#9ca3af;font-weight:700;margin-bottom:3px">Land Size</label>
+              <input type="text" id="regLandSize" placeholder="15.0 Acres" style="width:100%;padding:7px 10px;border-radius:6px;background:#050508;border:1px solid rgba(239,68,68,0.2);color:#fff;font-size:0.78rem;outline:none" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div>
+              <label style="display:block;font-size:0.68rem;color:#9ca3af;font-weight:700;margin-bottom:3px">State & District</label>
+              <input type="text" id="regState" placeholder="Andhra Pradesh, Tirupati" style="width:100%;padding:7px 10px;border-radius:6px;background:#050508;border:1px solid rgba(239,68,68,0.2);color:#fff;font-size:0.78rem;outline:none" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.68rem;color:#9ca3af;font-weight:700;margin-bottom:3px">Primary Crop</label>
+              <input type="text" id="regPrimaryCrop" placeholder="Turmeric / Basmati Paddy" style="width:100%;padding:7px 10px;border-radius:6px;background:#050508;border:1px solid rgba(239,68,68,0.2);color:#fff;font-size:0.78rem;outline:none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Buyer Fields -->
+        <div id="roleBuyerFields" style="display:none;background:rgba(0,0,0,0.3);padding:10px;border-radius:10px;border:1px solid rgba(56,189,248,0.25);margin-bottom:12px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+            <div>
+              <label style="display:block;font-size:0.68rem;color:#9ca3af;font-weight:700;margin-bottom:3px">Company / Trading Firm</label>
+              <input type="text" id="regBuyerCompany" placeholder="Vashi APMC Wholesale Corp" style="width:100%;padding:7px 10px;border-radius:6px;background:#050508;border:1px solid rgba(56,189,248,0.3);color:#fff;font-size:0.78rem;outline:none" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.68rem;color:#9ca3af;font-weight:700;margin-bottom:3px">State & City</label>
+              <input type="text" id="regBuyerState" placeholder="Maharashtra, Mumbai" style="width:100%;padding:7px 10px;border-radius:6px;background:#050508;border:1px solid rgba(56,189,248,0.3);color:#fff;font-size:0.78rem;outline:none" />
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.68rem;color:#9ca3af;font-weight:700;margin-bottom:3px">Procurement Target (Crops)</label>
+            <input type="text" id="regBuyerCity" placeholder="Organic Spices, Basmati Grains, Red Onions" style="width:100%;padding:7px 10px;border-radius:6px;background:#050508;border:1px solid rgba(56,189,248,0.3);color:#fff;font-size:0.78rem;outline:none" />
+          </div>
+        </div>
+
+        <!-- Admin Fields -->
+        <div id="roleAdminFields" style="display:none;background:rgba(0,0,0,0.3);padding:10px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);margin-bottom:12px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div>
+              <label style="display:block;font-size:0.68rem;color:#9ca3af;font-weight:700;margin-bottom:3px">Department / Bureau</label>
+              <input type="text" id="regAdminDept" placeholder="APMC Mandi Operations & Audit" style="width:100%;padding:7px 10px;border-radius:6px;background:#050508;border:1px solid rgba(168,85,247,0.3);color:#fff;font-size:0.78rem;outline:none" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.68rem;color:#9ca3af;font-weight:700;margin-bottom:3px">Admin Security Passkey</label>
+              <input type="password" id="regAdminPasskey" placeholder="AGRI-ADMIN-2025" value="AGRI-ADMIN-2025" style="width:100%;padding:7px 10px;border-radius:6px;background:#050508;border:1px solid rgba(168,85,247,0.3);color:#fff;font-size:0.78rem;outline:none" />
+            </div>
+          </div>
+        </div>
+
+        <button onclick="handleRegisterAccount()" style="width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;font-weight:800;font-size:.9rem;cursor:pointer;box-shadow:0 0 20px rgba(239,68,68,0.4);font-family:'Outfit',sans-serif">
+          Register Account & Sign In 🚀
+        </button>
+
+        <div class="auth-divider" style="display:flex;align-items:center;margin:14px 0;gap:8px">
+          <div style="flex:1;height:1px;background:rgba(239,68,68,0.15)"></div>
+          <span style="font-size:0.72rem;color:rgba(254, 202, 202,0.5)">or quick register with Google</span>
+          <div style="flex:1;height:1px;background:rgba(239,68,68,0.15)"></div>
+        </div>
+
+        <button type="button" class="social-btn" onclick="handleGoogleLogin(window.currentRegRole)" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(239,68,68,0.25);background:rgba(239,68,68,0.08);color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.82rem;cursor:pointer;font-family:'Outfit',sans-serif">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <p style="text-align:center;font-size:0.8rem;color:rgba(254, 202, 202,0.65);margin-top:14px;margin-bottom:0">
+          Already registered? <a href="#" onclick="switchAuthMode('login')" style="color:#f87171;font-weight:700;text-decoration:none">Sign In to your account →</a>
+        </p>
+      </div>
+
     </div>
   </div>
 
@@ -1706,8 +1942,10 @@
       <!-- Logo -->
       <div class="sidebar-header">
         <div class="sidebar-logo">
-          <div class="sidebar-logo-icon">🌾</div>
-          <span class="sidebar-logo-text">AgroSmartHub</span>
+          <div style="width:34px;height:34px;display:flex;align-items:center;justify-content:center">
+    <img src="img/agri-logo.svg" alt="AGRI SMART HUB" style="width:32px;height:32px;filter:drop-shadow(0 0 8px rgba(239,68,68,0.7))" />
+  </div>
+          <span class="sidebar-logo-text" style="font-size:0.95rem;font-weight:900;letter-spacing:-0.02em;background:linear-gradient(135deg,#ffffff,#fecaca,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent">AGRI SMART HUB 🇮🇳</span>
         </div>
         <button id="sidebarToggle" aria-label="Collapse sidebar" title="Collapse">◀</button>
       </div>
@@ -1715,7 +1953,7 @@
       <!-- User -->
       <div id="sidebarUser" onclick="navigateTo('profile')" aria-label="User profile" role="button">
         <!-- Populated by JS -->
-        <div class="user-avatar-sm" style="background:#16a34a">🌾</div>
+        <div class="user-avatar-sm" style="background:#ef4444">🌾</div>
         <div class="user-info-sm">
           <div class="user-name-sm">Loading…</div>
           <span class="user-role-sm">Connecting</span>
@@ -1730,7 +1968,7 @@
 
       <!-- Footer -->
       <div class="sidebar-footer">
-        <div class="sidebar-version">v3.0.0 • Supabase Connected</div>
+        <div class="sidebar-version">BHARAT AGRI-STACK • Supabase Connected</div>
         <button class="btn-sidebar-logout" onclick="handleLogout()">
           <span>🚪</span><span class="nav-text">Sign Out</span>
         </button>
@@ -1751,7 +1989,14 @@
             <div id="topbarSub">Loading…</div>
           </div>
         </div>
-        <div class="topbar-right">
+        <div class="topbar-right" style="display:flex;align-items:center;gap:12px">
+    <div id="topbarLiveLoc" class="live-loc-badge" onclick="window.detectLiveLocation()" style="cursor:pointer;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);padding:5px 12px;border-radius:99px;font-size:0.72rem;color:#fecaca;display:flex;align-items:center">
+      <span>📍 Detecting Location...</span>
+    </div>
+    <button onclick="window.openGoogleSearchModal()" style="display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.35);color:#f87171;font-size:0.75rem;font-weight:700;cursor:pointer">
+      <svg width="14" height="14" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <span>Google Search</span>
+    </button>
           <!-- Search -->
           <div class="topbar-search" role="search">
             <span>🔍</span>
@@ -1760,12 +2005,20 @@
           </div>
 
           <!-- Language -->
+          <!-- Theme Selector (Obsidian Red vs Black & White Monochrome) -->
+          <select id="themeSelect" onchange="window.setAppTheme(this.value)" class="theme-select-input"
+            style="padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.45);border:1.5px solid rgba(239, 68, 68,.35);color:#fecaca;font-family:'Outfit',sans-serif;font-size:.74rem;font-weight:700;cursor:pointer">
+            <option value="obsidian-red" selected>🖤 Obsidian Red (Default)</option>
+            <option value="monochrome-bw">⚪ Black & White (Monochrome)</option>
+          </select>
           <select id="langSelect" onchange="changeLanguage(this.value)"
-            style="padding:7px 10px;border-radius:8px;background:rgba(0,0,0,.3);border:1px solid rgba(34,197,94,.12);color:rgba(187,247,208,.8);font-family:'Outfit',sans-serif;font-size:.75rem;cursor:pointer">
-            <option value="en">🌐 EN</option>
-            <option value="ta">தமிழ்</option>
-            <option value="te">తెలుగు</option>
-            <option value="hi">हिन्दी</option>
+            style="padding:7px 10px;border-radius:8px;background:rgba(0,0,0,.3);border:1px solid rgba(239, 68, 68,.25);color:rgba(254, 202, 202,.9);font-family:'Outfit',sans-serif;font-size:.75rem;cursor:pointer">
+            <option value="en">🌐 English (EN)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
           </select>
 
           <!-- Dark/Light toggle -->
@@ -1803,16 +2056,26 @@
   <!-- 1. Supabase client init -->
   <script>
     var SUPABASE_URL = 'https://mekkljheshjekexwpnso.supabase.co';
-    var SUPABASE_ANON_KEY = 'sb_publishable_seByaonj9SbXE9wOW0yLew_UVwVcsVC';
-    var BACKEND_URL = window.location.protocol === 'file:' ? 'http://localhost:5000' : window.location.protocol + '//' + window.location.hostname + ':5000';
+    var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1la2tsamhlc2hqZWtleHdwbnNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1NzkwMDYsImV4cCI6MjA5OTE1NTAwNn0.Get9ubjdWljwue76eKSZrK5PTJO5LJ_zH_H7EBrdxC8';
+    var BACKEND_URL = window.BACKEND_URL || (typeof window.resolveAshBackendUrl === 'function'
+      ? window.resolveAshBackendUrl()
+      : (window.location.protocol === 'file:' || window.location.hostname === 'appassets.androidplatform.net'
+          ? 'https://agrismarthub.onrender.com'
+          : (window.location.protocol === 'https:' || window.location.hostname.endsWith('.onrender.com') || window.location.port === '' || window.location.port === '5000' || window.location.port === '10000'
+              ? window.location.origin
+              : window.location.protocol + '//' + window.location.hostname + ':5000')));
+    window.BACKEND_URL = BACKEND_URL;
 
-    let supabaseClient;
-    try {
-      supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-    } catch (e) { console.warn('Supabase:', e); }
+    var supabaseClient = window.supabaseClient || null;
+    if (!supabaseClient) {
+      try {
+        supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+        if (supabaseClient) window.supabaseClient = supabaseClient;
+      } catch (e) { console.warn('Supabase:', e); }
+    }
 
     // Session helper - defined in data.js now, but keep this fallback just in case
-    var Session = {
+    var Session = window.Session || {
       set: (k, v) => localStorage.setItem(`ash_${k}`, JSON.stringify(v)),
       get: (k) => { try { return JSON.parse(localStorage.getItem(`ash_${k}`)); } catch (e) { return null; } },
       del: (k) => localStorage.removeItem(`ash_${k}`),
@@ -1820,15 +2083,18 @@
     };
 
     // Token helper
-    const getToken = () => localStorage.getItem('ash_token') || '';
-    const authHeaders = () => ({
+    var getToken = () => localStorage.getItem('ash_token') || '';
+    var authHeaders = () => ({
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${getToken()}`
     });
   </script>
 
-  <!-- 2. Mock data -->
+  <!-- 2. Mock & Database Engine -->
+  <script src="js/indian-i18n.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/db-manager.js"></script>
 
   <!-- 3. Main app (dashboard, router, pages) -->
   <script src="js/app.js"></script>
@@ -1845,24 +2111,27 @@
   <!-- 5. App extras -->
   <script>
     // ─── TOAST ───
-    let toastContainer;
-    function getToastContainer() {
-      if (!toastContainer) {
-        toastContainer = document.createElement('div');
-        toastContainer.className = 'toast-container';
-        document.body.appendChild(toastContainer);
+    if (typeof window.showToast !== 'function') {
+      var toastContainer;
+      function getToastContainer() {
+        if (!toastContainer) {
+          toastContainer = document.createElement('div');
+          toastContainer.className = 'toast-container';
+          document.body.appendChild(toastContainer);
+        }
+        return toastContainer;
       }
-      return toastContainer;
-    }
-    function showToast(msg, type = 'success', duration = 3500) {
-      const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
-      const container = getToastContainer();
-      const toast = document.createElement('div');
-      toast.className = `toast ${type}`;
-      toast.innerHTML = `<span class="toast-icon">${icons[type] || 'ℹ️'}</span><span class="toast-msg">${msg}</span><button class="toast-close" onclick="this.parentElement.remove()">✕</button>`;
-      container.appendChild(toast);
-      setTimeout(() => toast.style.opacity = '0', duration - 400);
-      setTimeout(() => toast.remove(), duration);
+      function showToast(msg, type = 'success', duration = 3500) {
+        const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+        const container = getToastContainer();
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `<span class="toast-icon">${icons[type] || 'ℹ️'}</span><span class="toast-msg">${msg}</span><button class="toast-close" onclick="this.parentElement.remove()">✕</button>`;
+        container.appendChild(toast);
+        setTimeout(() => toast.style.opacity = '0', duration - 400);
+        setTimeout(() => toast.remove(), duration);
+      }
+      window.showToast = showToast;
     }
 
     // Helpers like capitalize, randomInt etc are defined in app.js and data.js
@@ -1878,19 +2147,18 @@
     const savedTheme = localStorage.getItem('ash_theme');
     if (savedTheme) document.documentElement.dataset.theme = savedTheme;
 
-    // ─── LANGUAGE ───
-    const langMap = {
-      en: { dashboard: 'Dashboard', aiDetection: 'AI Crop Health', iotMonitor: 'IoT Monitor' },
-      ta: { dashboard: 'டாஷ்போர்டு', aiDetection: 'AI பயிர் ஆரோக்யம்', iotMonitor: 'IoT கண்காணிப்பு' },
-      te: { dashboard: 'డాష్‌బోర్డ్', aiDetection: 'AI పంట ఆరోగ్యం', iotMonitor: 'IoT పర్యవేక్షణ' },
-      hi: { dashboard: 'डैशबोर्ड', aiDetection: 'AI फसल स्वास्थ्य', iotMonitor: 'IoT निगरानी' }
-    };
+    // ─── REAL MULTILINGUAL LANGUAGE ENGINE ───
     function changeLanguage(lang) {
-      localStorage.setItem('ash_lang', lang);
-      showToast(`Language changed`, 'success', 2000);
+      if (typeof switchLanguage === 'function') {
+        switchLanguage(lang);
+      } else {
+        localStorage.setItem('ash_lang', lang);
+      }
     }
+    window.changeLanguage = changeLanguage;
     const savedLang = localStorage.getItem('ash_lang') || 'en';
-    document.getElementById('langSelect').value = savedLang;
+    if (document.getElementById('langSelect')) document.getElementById('langSelect').value = savedLang;
+    if (document.getElementById('appLoginLangSelect')) document.getElementById('appLoginLangSelect').value = savedLang;
 
     // ─── GLOBAL SEARCH ───
     function handleGlobalSearch(e) {
@@ -1936,24 +2204,43 @@
       }, 600);
     }
 
-    // ─── PRODUCT CARD BUILDER ───
+    // ─── REALISTIC PRODUCT CARD BUILDER ───
     function buildProductCard(p) {
       return `
-      <div class="product-card">
-        <div class="product-img">${p.emoji}</div>
-        <div class="product-body">
-          <div class="product-name">${p.name}</div>
-          <div class="product-price">₹${p.price}/${p.unit}</div>
-          <div class="product-farmer">👨‍🌾 ${p.farmer} · ${p.location}</div>
-          <div class="product-badge">🏅 AI Certified — Grade ${p.grade}</div>
-          <button class="btn-add-cart" onclick="addToCart('${p.id}')">🛒 Add to Cart</button>
+      <div class="product-card glass-card" style="border-radius:14px;overflow:hidden;border:1px solid rgba(239,68,68,0.22);display:flex;flex-direction:column;background:rgba(12,12,18,0.85);transition:transform .2s ease,box-shadow .2s ease" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(0,0,0,0.6)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+        <div style="height:150px;position:relative;background:#050508;overflow:hidden">
+          ${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />` : ''}
+          <div style="position:absolute;inset:0;display:${p.image ? 'none' : 'flex'};align-items:center;justify-content:center;font-size:3.5rem">
+            ${p.emoji || '🌾'}
+          </div>
+          <div style="position:absolute;top:8px;left:8px;background:rgba(10,10,15,0.88);backdrop-filter:blur(6px);border:1px solid rgba(239,68,68,0.4);border-radius:99px;padding:3px 8px;font-size:.65rem;font-weight:800;color:#f87171">
+            🏅 AI Certified · Grade ${p.grade || 'A+'}
+          </div>
+          <div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.75);padding:2px 8px;border-radius:6px;font-size:.65rem;font-weight:700;color:#4ade80">
+            Stock: ${p.quantity} ${p.unit}
+          </div>
+        </div>
+        <div class="product-body" style="padding:14px;display:flex;flex-direction:column;flex:1">
+          <div class="product-name" style="font-weight:800;font-size:.9rem;color:#ffffff;margin-bottom:4px">${p.name}</div>
+          <div class="product-farmer" style="font-size:.75rem;color:#fca5a5;margin-bottom:2px">👨‍🌾 ${p.farmer} · 📍 ${p.location}</div>
+          ${p.certificate_id ? `<div style="font-size:.68rem;color:#9ca3af;margin-bottom:8px">Cert: ${p.certificate_id}</div>` : '<div style="margin-bottom:8px"></div>'}
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(239,68,68,0.12)">
+            <div class="product-price" style="font-size:1.15rem;font-weight:900;color:#f87171">₹${p.price}<span style="font-size:.72rem;color:#9ca3af">/${p.unit}</span></div>
+            <button class="btn-add-cart" onclick="window.openAddToCartModal('${p.id}')" style="padding:8px 14px;border-radius:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);border:none;color:#fff;font-weight:700;font-size:.78rem;cursor:pointer">
+              🛒 Add to Cart
+            </button>
+          </div>
         </div>
       </div>
     `;
     }
 
     function addToCart(id) {
-      showToast('Added to cart! 🛒', 'success', 2000);
+      if (typeof window.openAddToCartModal === 'function') {
+        window.openAddToCartModal(id);
+      } else {
+        showToast('Adding to cart... 🛒', 'success', 2000);
+      }
     }
 
     // ─── WEATHER ───
@@ -1981,19 +2268,31 @@
     // ─── LOGOUT ───
     async function handleLogout() {
       try {
-        if (supabaseClient) await supabaseClient.auth.signOut();
+        const sb = window.supabaseClient || (typeof supabaseClient !== 'undefined' ? supabaseClient : null);
+        if (sb) await sb.auth.signOut();
       } catch (e) { }
-      Session.del('user');
+      if (typeof Session !== 'undefined') Session.del('user');
+      localStorage.removeItem('ash_user');
       localStorage.removeItem('ash_token');
-      showToast('Signed out. See you soon! 👋', 'success', 2000);
-      setTimeout(() => window.location.href = 'index.html', 1200);
+      currentUser = null;
+      showToast('Signed out. See you soon! 👋', 'info', 2000);
+
+      const shell = document.getElementById('appShell');
+      const loginOverlay = document.getElementById('appAuthOverlay');
+      if (loginOverlay) {
+        if (shell) shell.style.display = 'none';
+        loginOverlay.style.display = 'flex';
+      } else {
+        setTimeout(() => window.location.href = 'index.html', 800);
+      }
     }
 
     // ─── SUPABASE REAL-TIME DATA ───
     function initSupabaseRealtime() {
-      if (!supabaseClient) return;
+      const sb = window.supabaseClient || (typeof supabaseClient !== 'undefined' ? supabaseClient : null);
+      if (!sb) return;
       // Listen for real-time product inserts
-      const channel = supabaseClient
+      const channel = sb
         .channel('products-changes')
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'products' }, (payload) => {
           showToast(`New product listed: ${(payload.new && payload.new.name) ? payload.new.name : 'Unknown'}`, 'info');
@@ -2001,7 +2300,7 @@
         .subscribe();
 
       // IoT sensor data
-      const iotChannel = supabaseClient
+      const iotChannel = sb
         .channel('iot-sensors')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'iot_readings' }, (payload) => {
           updateIoTDisplay(payload.new);
@@ -2025,120 +2324,14 @@
       });
     }
 
-    // ─── CHART DEFAULTS ───
-    Chart.defaults.color = '#9ca3af';
-    Chart.defaults.borderColor = 'rgba(34,197,94,0.08)';
-    Chart.defaults.font.family = "'Outfit', sans-serif";
-
-    function makeChart(id, type, labels, data, opts = {}) {
-      const canvas = document.getElementById(id);
-      if (!canvas) return;
-      const existingChart = Chart.getChart(canvas);
-      if (existingChart) existingChart.destroy();
-      const gradient = canvas.getContext('2d').createLinearGradient(0, 0, 0, 200);
-      gradient.addColorStop(0, 'rgba(22,163,74,0.35)');
-      gradient.addColorStop(1, 'rgba(22,163,74,0.02)');
-
-      return new Chart(canvas, {
-        type,
-        data: {
-          labels,
-          datasets: [{
-            data,
-            borderColor: '#16a34a',
-            backgroundColor: type === 'line' ? gradient : opts.colors || [
-              '#16a34a', '#0d9488', '#f59e0b', '#7c3aed', '#06b6d4', '#f97316'
-            ],
-            borderWidth: 2,
-            fill: true,
-            tension: 0.4,
-            pointRadius: 4,
-            pointHoverRadius: 6,
-            pointBackgroundColor: '#16a34a',
-            ...opts.datasetOpts
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: opts.legend || false },
-            tooltip: {
-              backgroundColor: 'rgba(12,25,16,.95)',
-              borderColor: 'rgba(34,197,94,.25)',
-              borderWidth: 1,
-              titleFont: { family: "'Outfit',sans-serif", weight: '600' },
-              bodyFont: { family: "'Outfit',sans-serif" },
-              padding: 10
-            }
-          },
-          scales: type !== 'pie' && type !== 'doughnut' ? {
-            x: { grid: { color: 'rgba(34,197,94,.06)', drawBorder: false }, ticks: { font: { size: 10 } } },
-            y: { grid: { color: 'rgba(34,197,94,.06)', drawBorder: false }, ticks: { font: { size: 10 } }, beginAtZero: true }
-          } : {},
-          ...opts.chartOpts
-        }
-      });
-    }
-
-    function renderRevenueChart() {
-      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const rev = [8200, 12400, 9800, 15600, 11200, 18900, 14300];
-      makeChart('revenueChart', 'line', days, rev);
-    }
-    function renderHealthTrendChart() {
-      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const health = [78, 82, 80, 85, 88, 84, 91];
-      makeChart('healthChart', 'line', days, health, {
-        datasetOpts: {
-          borderColor: '#2dd4bf', pointBackgroundColor: '#2dd4bf',
-          backgroundColor: (() => {
-            // inline gradient workaround
-            return 'rgba(13,148,136,0.15)';
-          })()
-        }
-      });
-    }
-    function renderMonthlyChart() {
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
-      const rev = [42000, 38000, 55000, 48000, 62000, 58000, 71000];
-      makeChart('monthlyRevChart', 'bar', months, rev, { datasetOpts: { borderRadius: 6, backgroundColor: 'rgba(22,163,74,.6)' } });
-    }
-    function renderCropPieChart() {
-      makeChart('cropRevChart', 'doughnut', ['Tomato', 'Onion', 'Maize', 'Others'], [45, 25, 20, 10], { legend: true, colors: ['#16a34a', '#0d9488', '#f59e0b', '#7c3aed'] });
-    }
-    function renderPriceTrendChart() {
-      const days = Array.from({ length: 30 }, (_, i) => `D${i + 1}`);
-      const prices = days.map((_, i) => 2000 + Math.sin(i * .5) * 300 + randomInt(-100, 200));
-      makeChart('priceTrendChart', 'line', days, prices);
-    }
-    function renderDemandChart() {
-      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const demand = [65, 72, 58, 80, 88, 94, 76];
-      makeChart('demandChart', 'bar', days, demand, { datasetOpts: { borderRadius: 6, backgroundColor: 'rgba(13,148,136,.6)' } });
-    }
-    function renderAdminCharts() {
-      makeChart('adminGrowthChart', 'line', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
-        [8400, 11200, 14800, 18200, 22400, 28900, 35000]);
-      makeChart('adminRevChart', 'doughnut', ['Certs', 'Orders', 'Premium', 'Ads'],
-        [35, 40, 15, 10], { legend: true, colors: ['#16a34a', '#0d9488', '#7c3aed', '#f59e0b'] });
-    }
-    function renderAnalyticsCharts() {
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-      makeChart('analyticsRevChart', 'bar', months, [42, 55, 48, 62, 58, 71], { datasetOpts: { borderRadius: 6, backgroundColor: 'rgba(22,163,74,.6)' } });
-      makeChart('analyticsDiseaseChart', 'pie', ['Leaf Disease', 'Pest Attack', 'Healthy', 'Deficiency'], [35, 20, 30, 15], { legend: true, colors: ['#ef4444', '#f97316', '#16a34a', '#f59e0b'] });
-      makeChart('analyticsFarmerChart', 'line', months, [320, 410, 480, 540, 620, 700]);
-      makeChart('analyticsWeatherChart', 'line', months, [28, 30, 34, 33, 31, 29], { datasetOpts: { borderColor: '#06b6d4', pointBackgroundColor: '#06b6d4', backgroundColor: 'rgba(6,182,212,.12)' } });
-    }
-
-    // ─── ANALYTICS PAGE ───
+    // ─── ANALYTICS PAGE (Charts powered by js/charts.js) ───
     function renderAnalytics(container) {
       updateTopbar('Analytics', 'Platform insights & trends');
       container.innerHTML = `
       <div class="dashboard-grid" style="margin-bottom:24px">
         ${[
-          { icon: '💰', label: 'Total Revenue', value: '₹4.2Cr', change: '+22% MoM', color: '#16a34a' },
-          { icon: '🧑‍🌾', label: 'Active Farmers', value: '50,248', change: '+124 today', color: '#0d9488' },
+          { icon: '💰', label: 'Total Revenue', value: '₹4.2Cr', change: '+22% MoM', color: '#ef4444' },
+          { icon: '🧑‍🌾', label: 'Active Farmers', value: '50,248', change: '+124 today', color: '#dc2626' },
           { icon: '🔬', label: 'AI Scans', value: '2,847', change: 'Today', color: '#7c3aed' },
           { icon: '🏅', label: 'Certs Issued', value: '18,492', change: 'This month', color: '#f59e0b' }
         ].map(m => `
@@ -2149,12 +2342,12 @@
           </div>`).join('')}
       </div>
       <div class="chart-grid" style="margin-bottom:24px">
-        <div class="chart-card"><div class="chart-card-title">📈 Monthly Revenue</div><canvas id="analyticsRevChart" class="chart-canvas" height="180"></canvas></div>
-        <div class="chart-card"><div class="chart-card-title">🔬 Disease Distribution</div><canvas id="analyticsDiseaseChart" class="chart-canvas" height="180"></canvas></div>
+        <div class="chart-card"><div class="chart-card-title">📈 Monthly Revenue</div><div class="chart-canvas-wrap" style="position:relative;height:210px"><canvas id="analyticsRevChart" class="chart-canvas" height="210"></canvas></div></div>
+        <div class="chart-card"><div class="chart-card-title">🔬 Disease Distribution</div><div class="chart-canvas-wrap" style="position:relative;height:210px"><canvas id="analyticsDiseaseChart" class="chart-canvas" height="210"></canvas></div></div>
       </div>
       <div class="chart-grid">
-        <div class="chart-card"><div class="chart-card-title">🧑‍🌾 Farmer Growth</div><canvas id="analyticsFarmerChart" class="chart-canvas" height="180"></canvas></div>
-        <div class="chart-card"><div class="chart-card-title">🌡️ Avg Temperature Trend</div><canvas id="analyticsWeatherChart" class="chart-canvas" height="180"></canvas></div>
+        <div class="chart-card"><div class="chart-card-title">🧑‍🌾 Farmer Growth</div><div class="chart-canvas-wrap" style="position:relative;height:210px"><canvas id="analyticsFarmerChart" class="chart-canvas" height="210"></canvas></div></div>
+        <div class="chart-card"><div class="chart-card-title">🌡️ Avg Temperature Trend</div><div class="chart-canvas-wrap" style="position:relative;height:210px"><canvas id="analyticsWeatherChart" class="chart-canvas" height="210"></canvas></div></div>
       </div>
     `;
       setTimeout(renderAnalyticsCharts, 100);
@@ -2172,7 +2365,7 @@
       <div style="max-width:720px">
         <div class="glass-card" style="padding:20px;margin-bottom:24px">
           <h3 style="font-size:.9rem;font-weight:700;margin-bottom:12px">📢 Share with the Community</h3>
-          <textarea style="width:100%;min-height:80px;padding:12px;background:rgba(0,0,0,.3);border:1.5px solid rgba(34,197,94,.15);border-radius:10px;color:#f0fdf4;font-family:'Outfit',sans-serif;font-size:.85rem;resize:vertical;outline:none" placeholder="Post a question, share a tip, or upload a photo…"></textarea>
+          <textarea style="width:100%;min-height:80px;padding:12px;background:rgba(0,0,0,.3);border:1.5px solid rgba(239, 68, 68,.15);border-radius:10px;color:#ffffff;font-family:'Outfit',sans-serif;font-size:.85rem;resize:vertical;outline:none" placeholder="Post a question, share a tip, or upload a photo…"></textarea>
           <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
             <button class="btn-xs" onclick="showToast('Photo upload coming soon!','info')">📸 Photo</button>
             <button class="btn-xs" onclick="showToast('Video upload coming soon!','info')">🎬 Video</button>
@@ -2182,18 +2375,18 @@
         ${posts.map(p => `
           <div class="glass-card" style="padding:20px;margin-bottom:14px">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-              <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#16a34a,#0d9488);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:#fff">${p.user[0]}</div>
+              <div style="width:38px;height:38px;border-radius:10px;background: linear-gradient(135deg, #ef4444, #b91c1c);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:#fff">${p.user[0]}</div>
               <div>
-                <div style="font-size:.85rem;font-weight:700">${p.user} <span style="font-size:.7rem;padding:2px 8px;background:rgba(22,163,74,.12);color:#4ade80;border-radius:99px;margin-left:4px">${p.role}</span></div>
+                <div style="font-size:.85rem;font-weight:700">${p.user} <span style="font-size:.7rem;padding:2px 8px;background:rgba(239, 68, 68,.12);color:#f87171;border-radius:99px;margin-left:4px">${p.role}</span></div>
                 <div style="font-size:.7rem;color:rgba(107,114,128,.7)">${p.time}</div>
               </div>
               <span style="margin-left:auto;font-size:1.5rem">${p.emoji}</span>
             </div>
-            <p style="font-size:.87rem;line-height:1.7;color:rgba(187,247,208,.85)">${p.q}</p>
+            <p style="font-size:.87rem;line-height:1.7;color:rgba(254, 202, 202,.85)">${p.q}</p>
             <div style="display:flex;gap:16px;margin-top:12px;font-size:.78rem;color:rgba(107,114,128,.7)">
               <button style="background:none;border:none;color:rgba(107,114,128,.7);cursor:pointer;display:flex;align-items:center;gap:5px;font-family:'Outfit',sans-serif;font-size:.78rem" onclick="showToast('Liked!','success',1500)">❤️ ${p.likes}</button>
               <button style="background:none;border:none;color:rgba(107,114,128,.7);cursor:pointer;display:flex;align-items:center;gap:5px;font-family:'Outfit',sans-serif;font-size:.78rem" onclick="showToast('Opening replies…','info',1500)">💬 ${p.replies} Replies</button>
-              <button style="background:none;border:none;color:#4ade80;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.78rem;margin-left:auto" onclick="showToast('Opening expert chat…','info',1500)">Ask Expert →</button>
+              <button style="background:none;border:none;color:#f87171;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.78rem;margin-left:auto" onclick="showToast('Opening expert chat…','info',1500)">Ask Expert →</button>
             </div>
           </div>
         `).join('')}
@@ -2209,9 +2402,9 @@
         <div class="glass-card" style="padding:32px;text-align:center">
           <div style="font-size:3rem;margin-bottom:16px">🏅</div>
           <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:8px">Certificate Verification</h2>
-          <p style="font-size:.82rem;color:rgba(187,247,208,.65);margin-bottom:24px">Enter a certificate ID to verify its authenticity</p>
+          <p style="font-size:.82rem;color:rgba(254, 202, 202,.65);margin-bottom:24px">Enter a certificate ID to verify its authenticity</p>
           <div style="display:flex;gap:10px;margin-bottom:20px">
-            <input type="text" id="certVerifyInput" class="form-input" placeholder="e.g. CERT-2025-TN-001842" style="flex:1;padding:11px 14px;background:rgba(0,0,0,.3);border:1.5px solid rgba(34,197,94,.15);border-radius:10px;color:#f0fdf4;font-family:'Outfit',sans-serif;outline:none" />
+            <input type="text" id="certVerifyInput" class="form-input" placeholder="e.g. CERT-2025-TN-001842" style="flex:1;padding:11px 14px;background:rgba(0,0,0,.3);border:1.5px solid rgba(239, 68, 68,.15);border-radius:10px;color:#ffffff;font-family:'Outfit',sans-serif;outline:none" />
             <button class="btn-primary" style="padding:11px 20px;font-size:.85rem" onclick="verifyCertificate()">Verify</button>
           </div>
           <div id="certVerifyResult"></div>
@@ -2226,18 +2419,18 @@
       const id = document.getElementById('certVerifyInput').value.trim();
       const result = document.getElementById('certVerifyResult');
       if (!id) { showToast('Enter a certificate ID', 'error'); return; }
-      result.innerHTML = `<div style="color:rgba(187,247,208,.65);font-size:.82rem">🔍 Verifying…</div>`;
+      result.innerHTML = `<div style="color:rgba(254, 202, 202,.65);font-size:.82rem">🔍 Verifying…</div>`;
       setTimeout(() => {
         result.innerHTML = `
-        <div style="padding:16px;border-radius:10px;background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.25);text-align:left">
-          <div style="font-size:.75rem;color:#4ade80;font-weight:700;margin-bottom:8px">✅ CERTIFICATE VERIFIED — AUTHENTIC</div>
+        <div style="padding:16px;border-radius:10px;background:rgba(239, 68, 68,.1);border:1px solid rgba(239, 68, 68,.25);text-align:left">
+          <div style="font-size:.75rem;color:#f87171;font-weight:700;margin-bottom:8px">✅ CERTIFICATE VERIFIED — AUTHENTIC</div>
           <div style="font-size:.82rem;display:grid;grid-template-columns:1fr 1fr;gap:8px">
             <div><span style="color:rgba(107,114,128,.7)">Cert ID:</span> <strong>${id || 'CERT-2025-TN-001842'}</strong></div>
-            <div><span style="color:rgba(107,114,128,.7)">Grade:</span> <strong style="color:#4ade80">A+</strong></div>
+            <div><span style="color:rgba(107,114,128,.7)">Grade:</span> <strong style="color:#f87171">A+</strong></div>
             <div><span style="color:rgba(107,114,128,.7)">Farmer:</span> <strong>Ramu Kumar</strong></div>
             <div><span style="color:rgba(107,114,128,.7)">Score:</span> <strong>94%</strong></div>
             <div><span style="color:rgba(107,114,128,.7)">Crop:</span> <strong>🍅 Organic Tomato</strong></div>
-            <div><span style="color:rgba(107,114,128,.7)">Status:</span> <strong style="color:#4ade80">Certified for Sale</strong></div>
+            <div><span style="color:rgba(107,114,128,.7)">Status:</span> <strong style="color:#f87171">Certified for Sale</strong></div>
           </div>
           <div style="margin-top:10px;font-size:.68rem;color:rgba(107,114,128,.6);font-family:'JetBrains Mono',monospace">Blockchain: 0x4d3f…a8c2 · Verified on Ethereum Mainnet</div>
         </div>
@@ -2249,7 +2442,7 @@
     function renderNotifications(container) {
       updateTopbar('Notifications', 'All alerts & updates');
       if (typeof ASH === 'undefined' || !ASH.notifications) {
-        container.innerHTML = `<div class="glass-card" style="padding:24px;text-align:center;color:rgba(187,247,208,.6)">Loading notifications…</div>`;
+        container.innerHTML = `<div class="glass-card" style="padding:24px;text-align:center;color:rgba(254, 202, 202,.6)">Loading notifications…</div>`;
         return;
       }
       document.getElementById('notifBadge').style.display = 'none';
@@ -2294,13 +2487,21 @@
     `;
     }
 
+    // Register PWA Service Worker on HTTP/HTTPS (Render & local server)
+    if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.hostname !== 'appassets.androidplatform.net') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
     // ─── INIT SUPABASE AFTER BOOT ───
     // (Called from app.js bootApp after everything loads)
     window._afterBoot = () => {
       initSupabaseRealtime();
       // Sync auth from Supabase
-      if (supabaseClient) {
-        supabaseClient.auth.getSession().then(({ data }) => {
+      const sb = window.supabaseClient || (typeof supabaseClient !== 'undefined' ? supabaseClient : null);
+      if (sb) {
+        sb.auth.getSession().then(({ data }) => {
           if (data && data.session) {
             const token = data.session.access_token;
             localStorage.setItem('ash_token', token);
@@ -2310,6 +2511,85 @@
     };
   </script>
 
+
+<!-- Floating Google Agri Search Button -->
+<button onclick="window.openGoogleSearchModal()" style="position:fixed;bottom:24px;right:24px;z-index:99;padding:11px 20px;border-radius:99px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#ffffff;border:1.5px solid rgba(255,255,255,0.2);box-shadow:0 8px 30px rgba(239,68,68,0.6);font-family:'Outfit',sans-serif;font-weight:700;font-size:0.85rem;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform 0.2s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='none'">
+  <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#fff" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#fff" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#fff" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#fff" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+  <span>Google Agri Search</span>
+</button>
+
+
+  <!-- Cart Slide-over Drawer -->
+  <div id="cartDrawer" style="display:none;position:fixed;right:0;top:0;height:100vh;width:380px;max-width:90vw;background:rgba(10,10,15,0.98);backdrop-filter:blur(24px);border-left:1px solid rgba(239,68,68,0.25);z-index:9990;padding:24px;overflow-y:auto;box-shadow:-10px 0 40px rgba(0,0,0,0.7)">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(239,68,68,0.15);margin-bottom:20px">
+      <h3 style="font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:8px;color:#ffffff">
+        <span>🛒</span> Shopping Cart
+      </h3>
+      <button onclick="toggleCart()" style="background:rgba(255,255,255,0.08);border:none;width:32px;height:32px;border-radius:50%;color:#f8fafc;cursor:pointer;font-size:.9rem">✕</button>
+    </div>
+    <div id="cartContent"></div>
+  </div>
+
+  <!-- Razorpay / UPI Payment Simulation Modal -->
+  <div id="checkoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);z-index:9999;align-items:center;justify-content:center;padding:16px">
+    <div class="glass-card" style="max-width:480px;width:100%;padding:28px;border-radius:20px;border:1px solid rgba(239,68,68,0.3);position:relative;background:#0c0c14">
+      <button onclick="closeCheckoutModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer">✕</button>
+      
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+        <div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);display:flex;align-items:center;justify-content:center;font-size:1.2rem">💳</div>
+        <div>
+          <h3 style="font-size:1.15rem;font-weight:800;color:#ffffff">Direct APMC Checkout</h3>
+          <div style="font-size:.72rem;color:rgba(254,202,202,0.7)">Razorpay + NPCI Instant UPI Escrow Settlement</div>
+        </div>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.35);padding:14px;border-radius:12px;margin-bottom:16px;border:1px solid rgba(239,68,68,0.15)">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:.82rem">
+          <span style="color:#9ca3af">Order Total:</span>
+          <strong id="modalTotalAmt" style="color:#f87171;font-size:1.05rem">₹0</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.75rem;color:rgba(254,202,202,0.7)">
+          <span>Direct to Farmer Account:</span>
+          <span id="modalFarmerName">Verified Farmer</span>
+        </div>
+      </div>
+
+      <!-- Payment Method Tabs -->
+      <div style="margin-bottom:16px">
+        <label style="font-size:.7rem;font-weight:700;color:#9ca3af;text-transform:uppercase;margin-bottom:6px;display:block">Select Payment Option</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <button class="pay-tab-btn active" id="payTabUPI" onclick="switchPayTab('upi')" style="padding:10px;border-radius:8px;border:1px solid #f87171;background:rgba(239,68,68,0.15);color:#f87171;font-weight:700;font-size:.78rem;cursor:pointer">📱 UPI / QR</button>
+          <button class="pay-tab-btn" id="payTabCard" onclick="switchPayTab('card')" style="padding:10px;border-radius:8px;border:1px solid rgba(239,68,68,0.15);background:rgba(0,0,0,0.25);color:rgba(254,202,202,0.7);font-weight:700;font-size:.78rem;cursor:pointer">🏦 NEFT / RTGS</button>
+          <button class="pay-tab-btn" id="payTabCOD" onclick="switchPayTab('cod')" style="padding:10px;border-radius:8px;border:1px solid rgba(239,68,68,0.15);background:rgba(0,0,0,0.25);color:rgba(254,202,202,0.7);font-weight:700;font-size:.78rem;cursor:pointer">🚚 Mandi COD</button>
+        </div>
+      </div>
+
+      <!-- UPI Tab Content -->
+      <div id="payContentUPI" style="text-align:center;padding:12px;background:rgba(0,0,0,0.25);border-radius:12px;margin-bottom:20px">
+        <div id="modalQrCode" style="display:inline-block;padding:10px;background:white;border-radius:10px;margin-bottom:10px"></div>
+        <div style="font-size:.72rem;color:rgba(254,202,202,0.7)">Scan using GPay, PhonePe, Paytm, or BHIM UPI</div>
+        <div style="font-size:.78rem;font-weight:700;color:#f87171;margin-top:4px">UPI ID: agri.smart.hub@okaxis</div>
+      </div>
+
+      <!-- Bank Tab Content -->
+      <div id="payContentCard" style="display:none;padding:14px;background:rgba(0,0,0,0.25);border-radius:12px;margin-bottom:20px;font-size:.78rem">
+        <div style="margin-bottom:6px"><span style="color:#9ca3af">Bank:</span> <strong>State Bank of India (SBI)</strong></div>
+        <div style="margin-bottom:6px"><span style="color:#9ca3af">Account:</span> <strong>AGRI SMART HUB ESCROW A/C</strong></div>
+        <div style="margin-bottom:6px"><span style="color:#9ca3af">A/C No:</span> <strong>408192847291</strong></div>
+        <div><span style="color:#9ca3af">IFSC:</span> <strong>SBIN0001234</strong></div>
+      </div>
+
+      <!-- COD Tab Content -->
+      <div id="payContentCOD" style="display:none;padding:14px;background:rgba(0,0,0,0.25);border-radius:12px;margin-bottom:20px;font-size:.78rem;color:#fca5a5">
+        📦 <strong>Mandi Cash on Delivery:</strong> Pay at the APMC terminal or farm-gate upon physical grade inspection & moisture validation.
+      </div>
+
+      <button id="paySubmitBtn" onclick="processPayment()" style="width:100%;padding:14px;background:linear-gradient(135deg,#ef4444,#b91c1c);border:none;border-radius:12px;color:white;font-family:'Outfit',sans-serif;font-weight:800;font-size:.9rem;cursor:pointer">
+        Authorize & Generate E-Way Bill 📦
+      </button>
+    </div>
+  </div>
+  
 </body>
 
 </html>

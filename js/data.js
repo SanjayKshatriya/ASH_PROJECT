@@ -1,16 +1,17 @@
 // ============================================================
-// AgroSmartHub 3.0 — Mock Data & Constants
+// AGRI SMART HUB — Mock Data & Constants
 // ============================================================
 
 const ASH = {
   // ─── APP CONFIG ───
-  version: '3.0.0',
-  name: 'AgroSmartHub',
+  version: 'Bharat Edition',
+  name: 'AGRI SMART HUB',
 
   // ─── DEMO USERS ───
   users: {
     farmer: {
       id: 'F-20241001',
+      username: 'ramu',
       name: 'Ramu Kumar',
       email: 'ramu@farmer.com',
       password: 'farmer123',
@@ -27,14 +28,65 @@ const ASH = {
       farmingType: 'Organic',
       gps: '11.0168° N, 76.9558° E',
       avatar: 'RK',
-      avatarColor: '#16a34a',
+      avatarColor: '#ef4444',
       verified: true,
       certCount: 18,
       totalSales: 284500,
       rating: 4.8
     },
+    naidu: {
+      id: 'F-20240001',
+      username: 'naidu',
+      name: 'NAIDU SANJAY KSHATRIYA',
+      email: 'naidusanjay070@gmail.com',
+      password: 'farmer123',
+      role: 'farmer',
+      mobile: '+91 94401 12233',
+      state: 'Andhra Pradesh',
+      district: 'Tirupati',
+      aadhaar: '9876 5432 1001',
+      farmName: 'Kshatriya Precision Organic Estate',
+      landSize: '25.0 Acres (Survey Nos. 142/A & 143/B)',
+      soilType: 'Rich Alluvial & Red Sandy Loam (pH 6.8)',
+      irrigationType: 'Solar Powered Drip System with Automated Fertigation',
+      primaryCrop: 'Organic Salem Turmeric & Royal Basmati Rice (Pusa 1121)',
+      farmingType: 'APEDA Certified Vedic Organic',
+      gps: '13.6288° N, 79.4192° E',
+      avatar: 'NK',
+      avatarColor: '#ef4444',
+      verified: true,
+      certCount: 22,
+      totalSales: 540000,
+      rating: 4.95
+    },
+    sanjay: {
+      id: 'F-20240002',
+      username: 'sanjay',
+      name: 'NAIDU SANJAY KSHATRIYA',
+      email: 'pesikamkalyan44@gmail.com',
+      password: 'farmer123',
+      role: 'farmer',
+      mobile: '+91 94405 56677',
+      state: 'Andhra Pradesh',
+      district: 'Tirupati',
+      aadhaar: '9876 5432 1002',
+      farmName: 'Kshatriya Precision Organic Estate',
+      landSize: '25.0 Acres (Survey Nos. 142/A & 143/B)',
+      soilType: 'Rich Alluvial & Red Sandy Loam (pH 6.8)',
+      irrigationType: 'Solar Powered Drip System with Automated Fertigation',
+      primaryCrop: 'Organic Salem Turmeric & Royal Basmati Rice (Pusa 1121)',
+      farmingType: 'APEDA Certified Vedic Organic',
+      gps: '13.6288° N, 79.4192° E',
+      avatar: 'SK',
+      avatarColor: '#ef4444',
+      verified: true,
+      certCount: 22,
+      totalSales: 540000,
+      rating: 4.95
+    },
     buyer: {
       id: 'B-20240302',
+      username: 'priya',
       name: 'Priya Krishnaswamy',
       email: 'priya@buyer.com',
       password: 'buyer123',
@@ -48,20 +100,24 @@ const ASH = {
     },
     admin: {
       id: 'A-00001',
+      username: 'admin',
       name: 'Admin User',
       email: 'admin@agrismarthub.com',
       password: 'admin123',
       role: 'admin',
+      mobile: '+91 9000000001',
       avatar: 'AU',
       avatarColor: '#7c3aed',
       verified: true
     },
     expert: {
       id: 'E-20240801',
+      username: 'expert',
       name: 'Dr. Suresh Patel',
       email: 'expert@agri.com',
       password: 'expert123',
       role: 'expert',
+      mobile: '+91 9111111111',
       specialization: 'Soil Science & Crop Protection',
       qualification: 'PhD Agriculture, IARI',
       avatar: 'SP',
@@ -88,8 +144,10 @@ const ASH = {
       ]},
       { section: 'Discover', items: [
         { id: 'market-prices', label: 'Market Prices', icon: '📈', badge: null },
-        { id: 'supply-chain', label: 'Supply Chain', icon: '🗺️', badge: null },
+        { id: 'supply-chain', label: 'Live India Map', icon: '🗺️', badge: 'Live' },
+        { id: 'google-search', label: 'Google Search', icon: '🔍', badge: 'Live' },
         { id: 'community', label: 'Community', icon: '👥', badge: null },
+        { id: 'database', label: 'Database Studio', icon: '🗄️', badge: 'Live' },
         { id: 'notifications', label: 'Notifications', icon: '🔔', badge: '5' },
       ]}
     ],
@@ -102,6 +160,7 @@ const ASH = {
       ]},
       { section: 'Tools', items: [
         { id: 'verify-cert', label: 'Verify Certificate', icon: '✅', badge: null },
+        { id: 'database', label: 'Database Studio', icon: '🗄️', badge: 'Live' },
         { id: 'notifications', label: 'Notifications', icon: '🔔', badge: '2' },
       ]}
     ],
@@ -113,7 +172,8 @@ const ASH = {
         { id: 'approve-certs', label: 'Approve Certs', icon: '🏅', badge: '7' },
         { id: 'manage-orders', label: 'Orders', icon: '📦', badge: null },
       ]},
-      { section: 'Analytics', items: [
+      { section: 'System & Analytics', items: [
+        { id: 'database', label: 'Database Studio', icon: '🗄️', badge: 'Active' },
         { id: 'analytics', label: 'Analytics', icon: '📊', badge: null },
         { id: 'reports', label: 'Reports', icon: '📋', badge: null },
       ]}
@@ -123,6 +183,7 @@ const ASH = {
         { id: 'dashboard', label: 'Dashboard', icon: '🏠', badge: null },
         { id: 'consultations', label: 'Consultations', icon: '📋', badge: '4' },
         { id: 'approve-certs', label: 'Review Certs', icon: '🏅', badge: '7' },
+        { id: 'database', label: 'Database Studio', icon: '🗄️', badge: 'Live' },
         { id: 'community', label: 'Community', icon: '👥', badge: null },
       ]}
     ]
@@ -142,39 +203,190 @@ const ASH = {
 
   // ─── TESTIMONIALS ───
   testimonials: [
-    { name: 'Arjun Reddy', location: 'Andhra Pradesh', role: 'Paddy Farmer', avatar: 'AR', avatarColor: '#16a34a', stars: 5, text: '"AgroSmartHub\'s AI detected early blight on my paddy crop before it could spread. I saved 40% more yield this season thanks to timely treatment recommendations!"' },
+    { name: 'Arjun Reddy', location: 'Andhra Pradesh', role: 'Paddy Farmer', avatar: 'AR', avatarColor: '#ef4444', stars: 5, text: '"AGRI SMART HUB\'s AI detected early blight on my paddy crop before it could spread. I saved 40% more yield this season thanks to timely treatment recommendations!"' },
     { name: 'Meena Devi', location: 'Rajasthan', role: 'Cotton Farmer', avatar: 'MD', avatarColor: '#0d9488', stars: 5, text: '"The IoT sensors alert me instantly when soil moisture drops. I no longer over-irrigate. Saved ₹25,000 on water bills in one season. Incredible platform!"' },
-    { name: 'Suresh Patil', location: 'Maharashtra', role: 'Soybean Farmer', avatar: 'SP', avatarColor: '#2563eb', stars: 5, text: '"Got my organic certification through AgroSmartHub and premium buyers started paying 35% more. The supply chain tracking gives buyers confidence in my produce."' },
+    { name: 'Suresh Patil', location: 'Maharashtra', role: 'Soybean Farmer', avatar: 'SP', avatarColor: '#2563eb', stars: 5, text: '"Got my organic certification through AGRI SMART HUB and premium buyers started paying 35% more. The supply chain tracking gives buyers confidence in my produce."' },
     { name: 'Lakshmi Bai', location: 'Tamil Nadu', role: 'Vegetable Farmer', avatar: 'LB', avatarColor: '#7c3aed', stars: 5, text: '"The market price prediction told me to wait 2 weeks before selling my tomatoes. I did, and earned ₹18,000 more than my neighbors who sold early!"' },
     { name: 'Rahul Sharma', location: 'Punjab', role: 'Wheat Farmer', avatar: 'RS', avatarColor: '#ea580c', stars: 5, text: '"Registration was simple even for a farmer like me who is not tech-savvy. The OTP login and multilingual support in Hindi made everything easy."' },
-    { name: 'Prabhavati', location: 'Karnataka', role: 'Horticulture Farmer', avatar: 'PR', avatarColor: '#db2777', stars: 4, text: '"Excellent platform for connecting with buyers directly without middlemen. My income has increased by 60% since joining AgroSmartHub 3.0!"' }
+    { name: 'Prabhavati', location: 'Karnataka', role: 'Horticulture Farmer', avatar: 'PR', avatarColor: '#db2777', stars: 4, text: '"Excellent platform for connecting with buyers directly without middlemen. My income has increased by 60% since joining AGRI SMART HUB!"' }
   ],
 
   // ─── PRODUCTS ───
   products: [
-    { id: 'P001', emoji: '🍅', name: 'Organic Tomatoes', farmer: 'Ramu Kumar', location: 'Coimbatore, TN', price: 45, unit: 'kg', quantity: 500, grade: 'A', certified: true, category: 'vegetables', desc: 'Fresh organic tomatoes grown using drip irrigation. No pesticides used.' },
-    { id: 'P002', emoji: '🌾', name: 'Basmati Rice (Grade 1)', farmer: 'Arjun Reddy', location: 'Nellore, AP', price: 120, unit: 'kg', quantity: 2000, grade: 'A', certified: true, category: 'grains', desc: 'Premium basmati rice with natural aroma. Traditionally grown.' },
-    { id: 'P003', emoji: '🧅', name: 'Red Onion', farmer: 'Meena Devi', location: 'Nashik, MH', price: 28, unit: 'kg', quantity: 800, grade: 'B', certified: true, category: 'vegetables', desc: 'Fresh red onions harvested last week. Excellent storage quality.' },
-    { id: 'P004', emoji: '🥔', name: 'Kufri Potato', farmer: 'Suresh Patil', location: 'Shimla, HP', price: 35, unit: 'kg', quantity: 1200, grade: 'A', certified: false, category: 'vegetables', desc: 'Mountain grown potatoes with excellent flavor and texture.' },
-    { id: 'P005', emoji: '🌽', name: 'Sweet Corn (Hybrid)', farmer: 'Rahul Sharma', location: 'Ludhiana, PB', price: 22, unit: 'kg', quantity: 600, grade: 'A', certified: true, category: 'grains', desc: 'Super sweet hybrid corn variety. Perfect for fresh consumption.' },
-    { id: 'P006', emoji: '🍌', name: 'Robusta Banana', farmer: 'Lakshmi Bai', location: 'Thanjavur, TN', price: 40, unit: 'dozen', quantity: 300, grade: 'A', certified: true, category: 'fruits', desc: 'Naturally ripened robusta bananas. Rich in potassium.' },
-    { id: 'P007', emoji: '🥦', name: 'Broccoli', farmer: 'Prabhavati', location: 'Ooty, TN', price: 80, unit: 'kg', quantity: 200, grade: 'A', certified: true, category: 'vegetables', desc: 'Fresh broccoli from Nilgiris. No pesticides.' },
-    { id: 'P008', emoji: '🫑', name: 'Capsicum (Mixed)', farmer: 'Ramu Kumar', location: 'Coimbatore, TN', price: 60, unit: 'kg', quantity: 150, grade: 'A', certified: true, category: 'vegetables', desc: 'Mixed colored capsicums. Red, yellow, and green.' },
-    { id: 'P009', emoji: '🌱', name: 'Organic Seeds Pack', farmer: 'Arjun Reddy', location: 'Nellore, AP', price: 250, unit: 'pack', quantity: 100, grade: 'A', certified: true, category: 'seeds', desc: 'Certified organic seed pack with 10 variety vegetables.' }
+    {
+      id: 'P000',
+      emoji: '🌿',
+      name: 'Vedic Organic Turmeric (Alleppey 5.2% Curcumin)',
+      farmer: 'NAIDU SANJAY KSHATRIYA',
+      location: 'Tirupati, AP',
+      price: 185,
+      unit: 'kg',
+      quantity: 1200,
+      grade: 'A+ Export',
+      certified: true,
+      category: 'spices',
+      certificate_id: 'APEDA-NPOP-2025-9921',
+      desc: '100% Certified organic Salem & Alleppey variety turmeric, sun-dried on stone slabs. Lab tested 5.2% natural curcumin.',
+      image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600'
+    },
+    {
+      id: 'P000B',
+      emoji: '🌾',
+      name: 'Royal Basmati Rice (Pusa 1121 Organic)',
+      farmer: 'NAIDU SANJAY KSHATRIYA',
+      location: 'Tirupati, AP',
+      price: 135,
+      unit: 'kg',
+      quantity: 3500,
+      grade: 'A+ Export',
+      certified: true,
+      category: 'grains',
+      certificate_id: 'APEDA-NPOP-2025-9922',
+      desc: 'Traditionally aged 18 months royal basmati grain with 8.4mm cooked elongation. High natural aroma and zero chemical residues.',
+      image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600'
+    },
+    {
+      id: 'P001',
+      emoji: '🍅',
+      name: 'Organic Vine-Ripened Tomatoes',
+      farmer: 'Ramu Kumar',
+      location: 'Coimbatore, TN',
+      price: 38,
+      unit: 'kg',
+      quantity: 800,
+      grade: 'A',
+      certified: true,
+      category: 'vegetables',
+      certificate_id: 'CERT-TN-2025-1048',
+      desc: 'Fresh organic desi table tomatoes grown using automated micro-drip fertigation. Zero chemical pesticides used.',
+      image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600'
+    },
+    {
+      id: 'P002',
+      emoji: '🧅',
+      name: 'Nashik Red Organic Onion (Lasalgaon)',
+      farmer: 'Meena Devi',
+      location: 'Nashik, MH',
+      price: 28,
+      unit: 'kg',
+      quantity: 2400,
+      grade: 'A',
+      certified: true,
+      category: 'vegetables',
+      certificate_id: 'CERT-MH-2025-4421',
+      desc: 'Export-grade medium pungency red onions harvested from Lasalgaon belt. Cured in shaded aerated storage for long shelf-life.',
+      image: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=600'
+    },
+    {
+      id: 'P003',
+      emoji: '🌶️',
+      name: 'Guntur Teja Stemless Dry Red Chilli',
+      farmer: 'Arjun Reddy',
+      location: 'Guntur, AP',
+      price: 215,
+      unit: 'kg',
+      quantity: 1500,
+      grade: 'A+ Export',
+      certified: true,
+      category: 'spices',
+      certificate_id: 'CERT-AP-2025-7842',
+      desc: 'High SHU pungent Teja chillies sorted, destemmed, and moisture-controlled to 9.5% for international spices export standards.',
+      image: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=600'
+    },
+    {
+      id: 'P004',
+      emoji: '🥔',
+      name: 'Mountain Kufri Jyoti Potato',
+      farmer: 'Suresh Patil',
+      location: 'Shimla, HP',
+      price: 32,
+      unit: 'kg',
+      quantity: 1800,
+      grade: 'A',
+      certified: true,
+      category: 'vegetables',
+      certificate_id: 'CERT-HP-2025-3312',
+      desc: 'Firm, high-starch mountain grown potatoes from high altitude organic terraced farms in Shimla hills.',
+      image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600'
+    },
+    {
+      id: 'P005',
+      emoji: '🌽',
+      name: 'Hybrid Sweet Golden Corn',
+      farmer: 'Rahul Sharma',
+      location: 'Ludhiana, PB',
+      price: 24,
+      unit: 'kg',
+      quantity: 900,
+      grade: 'A',
+      certified: true,
+      category: 'grains',
+      certificate_id: 'CERT-PB-2025-9014',
+      desc: 'Juicy, high-brix sweet corn cobs harvested in early morning hours to preserve peak sweetness and kernel firmness.',
+      image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600'
+    },
+    {
+      id: 'P006',
+      emoji: '🍌',
+      name: 'Naturally Ripened Robusta Bananas',
+      farmer: 'Lakshmi Bai',
+      location: 'Thanjavur, TN',
+      price: 45,
+      unit: 'dozen',
+      quantity: 450,
+      grade: 'A',
+      certified: true,
+      category: 'fruits',
+      certificate_id: 'CERT-TN-2025-2291',
+      desc: 'Traditional ripening chamber ethylene-free fruit clusters. Rich in bio-available potassium and dietary fiber.',
+      image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600'
+    },
+    {
+      id: 'P007',
+      emoji: '🥦',
+      name: 'Nilgiris Fresh Green Broccoli',
+      farmer: 'Prabhavati',
+      location: 'Ooty, TN',
+      price: 75,
+      unit: 'kg',
+      quantity: 350,
+      grade: 'A',
+      certified: true,
+      category: 'vegetables',
+      certificate_id: 'CERT-TN-2025-6671',
+      desc: 'Cool-climate organic broccoli florets harvested daily at Nilgiris high-altitude bio-reserves.',
+      image: 'https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c?w=600'
+    },
+    {
+      id: 'P008',
+      emoji: '🥭',
+      name: 'Banganapalle Organic Mangoes (GI Tagged)',
+      farmer: 'NAIDU SANJAY KSHATRIYA',
+      location: 'Tirupati, AP',
+      price: 160,
+      unit: 'kg',
+      quantity: 1100,
+      grade: 'A+ Export',
+      certified: true,
+      category: 'fruits',
+      certificate_id: 'APEDA-NPOP-2025-9923',
+      desc: 'Geographical Indication (GI) tagged royal Andhra Banganapalle mangoes, tree-ripened without calcium carbide.',
+      image: 'https://images.unsplash.com/photo-1553279768-865429fa0078?w=600'
+    }
   ],
 
   // ─── IoT SENSORS ───
   sensors: [
-    { id: 'temp', label: 'Temperature', emoji: '🌡️', unit: '°C', min: 15, max: 40, normal: [20, 32], value: 26.4 },
-    { id: 'humidity', label: 'Humidity', emoji: '💧', unit: '%', min: 20, max: 100, normal: [40, 80], value: 72 },
-    { id: 'soil_moisture', label: 'Soil Moisture', emoji: '🌱', unit: '%', min: 0, max: 100, normal: [30, 70], value: 58 },
-    { id: 'soil_ph', label: 'Soil pH', emoji: '⚗️', unit: 'pH', min: 4, max: 9, normal: [5.5, 7.5], value: 6.4 },
-    { id: 'light', label: 'Light Intensity', emoji: '☀️', unit: 'lux', min: 0, max: 100000, normal: [10000, 80000], value: 42000 },
-    { id: 'rainfall', label: 'Rainfall', emoji: '🌧️', unit: 'mm', min: 0, max: 200, normal: [0, 80], value: 12 },
-    { id: 'wind', label: 'Wind Speed', emoji: '🌬️', unit: 'km/h', min: 0, max: 80, normal: [0, 40], value: 8 },
-    { id: 'water_tank', label: 'Water Tank', emoji: '🪣', unit: '%', min: 0, max: 100, normal: [20, 95], value: 76 },
-    { id: 'co2', label: 'CO₂ Level', emoji: '🫧', unit: 'ppm', min: 300, max: 2000, normal: [350, 800], value: 412 },
-    { id: 'air_quality', label: 'Air Quality', emoji: '🌿', unit: 'AQI', min: 0, max: 300, normal: [0, 100], value: 38 }
+    { id: 'soil_moisture_root', label: 'Soil Moisture (Root Zone 30cm)', emoji: '🌱', unit: '%', min: 0, max: 100, normal: [35, 75], value: 56.4 },
+    { id: 'soil_moisture_deep', label: 'Sub-soil Moisture (Deep 60cm)', emoji: '💧', unit: '%', min: 0, max: 100, normal: [40, 80], value: 62.1 },
+    { id: 'soil_nitrogen', label: 'Soil Nitrogen (N)', emoji: '🧪', unit: 'kg/ha', min: 50, max: 400, normal: [180, 320], value: 242.0 },
+    { id: 'soil_phosphorus', label: 'Soil Phosphorus (P)', emoji: '⚗️', unit: 'kg/ha', min: 10, max: 100, normal: [25, 65], value: 44.5 },
+    { id: 'soil_potassium', label: 'Soil Potassium (K)', emoji: '⚡', unit: 'kg/ha', min: 50, max: 500, normal: [180, 350], value: 285.0 },
+    { id: 'soil_ph', label: 'Soil pH Level', emoji: '🌡️', unit: 'pH', min: 4, max: 9, normal: [6.0, 7.5], value: 6.8 },
+    { id: 'temp_canopy', label: 'Canopy Air Temperature', emoji: '☀️', unit: '°C', min: 10, max: 45, normal: [20, 35], value: 29.2 },
+    { id: 'ambient_humidity', label: 'Ambient Relative Humidity', emoji: '💨', unit: '%', min: 15, max: 100, normal: [45, 80], value: 64.0 },
+    { id: 'solar_battery', label: 'Solar Battery Storage', emoji: '🔋', unit: 'V', min: 9, max: 15, normal: [11.5, 13.8], value: 12.8 },
+    { id: 'lora_rssi', label: 'LoRa Gateway Telemetry RSSI', emoji: '📡', unit: 'dBm', min: -120, max: -40, normal: [-95, -50], value: -72.0 }
   ],
 
   // ─── AI DISEASE DATABASE ───
@@ -215,12 +427,12 @@ const ASH = {
 
   // ─── SUPPLY CHAIN NODES ───
   supplyNodes: [
-    { id: 1, name: 'Farm Collection', location: "Ramu's Farm, Coimbatore", status: 'done', time: 'Jul 8, 09:00 AM', emoji: '🌾', lat: 11.0168, lng: 76.9558 },
-    { id: 2, name: 'Quality Check', location: 'AgroSmartHub Lab, Coimbatore', status: 'done', time: 'Jul 8, 11:30 AM', emoji: '🔬', lat: 11.0218, lng: 76.9668 },
-    { id: 3, name: 'Cold Storage', location: 'FreshPro Warehouse, Coimbatore', status: 'done', time: 'Jul 8, 02:00 PM', emoji: '🏭', lat: 11.0118, lng: 76.9458 },
-    { id: 4, name: 'In Transit', location: 'On route to Bangalore', status: 'active', time: 'Jul 9, 06:00 AM', emoji: '🚛', lat: 12.2958, lng: 76.6394 },
-    { id: 5, name: 'Distribution Center', location: 'FreshMart DC, Bangalore', status: 'pending', time: 'Expected Jul 9, 04:00 PM', emoji: '🏪', lat: 12.9716, lng: 77.5946 },
-    { id: 6, name: 'Delivered', location: "Buyer's Location, Bangalore", status: 'pending', time: 'Expected Jul 10, 10:00 AM', emoji: '✅', lat: 12.9352, lng: 77.6245 }
+    { id: 1, name: 'Farm Harvest & Seal', location: 'Kshatriya Estate, Tirupati, AP', status: 'done', time: 'Today 06:00 AM', emoji: '🌾', lat: 13.6288, lng: 79.4192, note: 'Harvested 180 Qtl Grade-A Organic Turmeric' },
+    { id: 2, name: 'APMC Packhouse & Agmark Grading', location: 'Kurnool APMC Cold Packhouse, AP', status: 'done', time: 'Today 10:30 AM', emoji: '🔬', lat: 15.8281, lng: 78.0373, note: 'Quality Grade A+ • APEDA NPOP Verified' },
+    { id: 3, name: 'NH-44 Hyderabad Gateway Check', location: 'FASTag Toll Plaza, Shamshabad, TS', status: 'done', time: 'Today 02:45 PM', emoji: '⚡', lat: 17.2403, lng: 78.4294, note: 'E-Way Bill EWB-784910284729 Active' },
+    { id: 4, name: 'Reefer Truck In-Transit', location: 'Solapur-Pune Expressway (NH-65)', status: 'active', time: 'Today 08:30 PM', emoji: '🚛', lat: 17.6599, lng: 75.9064, note: 'Tata Signa AP-39 TX 7842 • Temp: 4.8°C' },
+    { id: 5, name: 'Vashi Mega Terminal APMC', location: 'Turbhe Cold Hub, Navi Mumbai, MH', status: 'pending', time: 'Tomorrow 04:00 AM', emoji: '🏪', lat: 19.0760, lng: 73.0030, note: 'Dock Slot #14 Reserved' },
+    { id: 6, name: 'Retail Aggregator Delivery', location: 'FreshMart National DC, Mumbai, MH', status: 'pending', time: 'Tomorrow 08:30 AM', emoji: '✅', lat: 19.1136, lng: 72.8697, note: 'Automated Invoice Clearance' }
   ],
 
   // ─── ADMIN DATA ───
@@ -234,18 +446,18 @@ const ASH = {
   ],
 
   pendingCerts: [
-    { id: 'CERT-TN-2024-0901', farmer: 'Ramu Kumar', crop: 'Tomato', grade: 'A', date: 'Jul 8, 2025', score: 94 },
-    { id: 'CERT-AP-2024-0902', farmer: 'Arjun Reddy', crop: 'Paddy', grade: 'A+', date: 'Jul 8, 2025', score: 97 },
-    { id: 'CERT-MH-2024-0903', farmer: 'Suresh Patil', crop: 'Soybean', grade: 'B', date: 'Jul 9, 2025', score: 78 },
-    { id: 'CERT-RJ-2024-0904', farmer: 'Meena Devi', crop: 'Cotton', grade: 'A', date: 'Jul 9, 2025', score: 88 }
+    { id: 'CERT-AP-2026-8941', farmer: 'NAIDU SANJAY KSHATRIYA', crop: 'Organic Salem Turmeric', grade: 'A+ Export', date: 'Today, 2026', score: 98.2, authority: 'APEDA NPOP & FSSAI Jaivik Bharat' },
+    { id: 'CERT-AP-2026-8942', farmer: 'NAIDU SANJAY KSHATRIYA', crop: 'Royal Basmati Rice (Pusa-1121)', grade: 'A+', date: 'Yesterday', score: 97.4, authority: 'Agmark Grade-A Special' },
+    { id: 'CERT-TN-2026-4102', farmer: 'Ramu Kumar', crop: 'Table Tomato (Shivam F1)', grade: 'A', date: '3 days ago', score: 95.0, authority: 'TNAU Tested Residue-Free' },
+    { id: 'CERT-MH-2026-6719', farmer: 'Suresh Patil', crop: 'Yellow Soybean (JS-335)', grade: 'A', date: '4 days ago', score: 96.0, authority: 'NPOP Organic India' }
   ],
 
   // ─── COMMUNITY POSTS ───
   communityPosts: [
-    { id: 1, author: 'Ramu Kumar', role: 'Farmer', avatar: 'RK', avatarColor: '#16a34a', time: '2h ago', content: 'My tomato plants have yellow leaves despite regular watering. Could this be nutrient deficiency or overwatering? Anyone faced this issue? The lower leaves are turning yellow first.', likes: 24, replies: 8, tags: ['tomato', 'yellowing', 'help'] },
+    { id: 1, author: 'Ramu Kumar', role: 'Farmer', avatar: 'RK', avatarColor: '#ef4444', time: '2h ago', content: 'My tomato plants have yellow leaves despite regular watering. Could this be nutrient deficiency or overwatering? Anyone faced this issue? The lower leaves are turning yellow first.', likes: 24, replies: 8, tags: ['tomato', 'yellowing', 'help'] },
     { id: 2, author: 'Dr. Suresh Patel', role: 'Agricultural Expert', avatar: 'SP', avatarColor: '#2563eb', time: '3h ago', content: '✅ EXPERT TIP: For tomato yellowing starting from lower leaves — this is classic Nitrogen deficiency OR overwatering. Check soil moisture first with a meter. If >70%, reduce watering. If normal, apply Urea foliar spray @2% concentration. Results in 5-7 days.', likes: 67, replies: 15, tags: ['expert-advice', 'tomato', 'nutrition'] },
     { id: 3, author: 'Arjun Reddy', role: 'Farmer', avatar: 'AR', avatarColor: '#0d9488', time: '5h ago', content: 'The AI Crop Health scanner saved my paddy crop! It detected Blast disease at 4% spread stage. I never would have noticed it. After applying tricyclazole, my crop is now 97% healthy. 10/10 platform! 🙏', likes: 142, replies: 31, tags: ['success-story', 'paddy', 'AI'] },
-    { id: 4, author: 'Meena Devi', role: 'Farmer', avatar: 'MD', avatarColor: '#7c3aed', time: '8h ago', content: 'Government scheme alert! PM Kisan Samman Nidhi - last date for registration extended to July 31st. Make sure you register before that. The AgroSmartHub team can help with documentation. 📢', likes: 89, replies: 22, tags: ['government-scheme', 'PM-Kisan', 'alert'] }
+    { id: 4, author: 'Meena Devi', role: 'Farmer', avatar: 'MD', avatarColor: '#7c3aed', time: '8h ago', content: 'Government scheme alert! PM Kisan Samman Nidhi - last date for registration extended to July 31st. Make sure you register before that. The AGRI SMART HUB team can help with documentation. 📢', likes: 89, replies: 22, tags: ['government-scheme', 'PM-Kisan', 'alert'] }
   ],
 
   // ─── ADVISOR RECOMMENDATIONS ───
@@ -290,3 +502,13 @@ var Session = {
   del: (key) => { try { localStorage.removeItem(`ash_${key}`); } catch(e){} },
   clear: () => { try { localStorage.removeItem('ash_user'); } catch(e){} }
 };
+
+if (typeof window !== 'undefined') {
+  window.ASH = ASH;
+  window.Session = Session;
+}
+if (typeof globalThis !== 'undefined') {
+  globalThis.ASH = ASH;
+  globalThis.Session = Session;
+}
+

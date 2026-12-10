@@ -1,5 +1,5 @@
 // ============================================================
-// AgroSmartHub 3.0 — Main App Router & Dashboard Renderer
+// AGRI SMART HUB — Main App Router & Dashboard Renderer
 // ============================================================
 
 let currentUser = null;
@@ -8,47 +8,157 @@ let sidebarCollapsed = false;
 
 // ─── BOOT ───
 window.addEventListener('DOMContentLoaded', () => {
-  currentUser = Session.get('user');
+  initAppSession();
+});
+
+async function initAppSession() {
+  const hash = window.location.hash || '';
+  const search = window.location.search || '';
+  const oauthErrorMatch = (hash + '&' + search).match(/error_description=([^&]+)/);
+  if (oauthErrorMatch && typeof showToast === 'function') {
+    const errMsg = decodeURIComponent(oauthErrorMatch[1].replace(/\+/g, ' '));
+    showToast(`Google Sign-In error: ${errMsg}`, 'error', 4000);
+    try { window.history.replaceState(null, document.title, window.location.pathname); } catch (_) {}
+  }
+
+  const isOAuthRedirect = hash.includes('access_token=') || hash.includes('id_token=') || search.includes('code=');
+
+  if (isOAuthRedirect) {
+    const loading = document.getElementById('appLoading');
+    if (loading) {
+      loading.style.display = 'flex';
+      const loadTxt = document.getElementById('loadingText') || loading.querySelector('p');
+      if (loadTxt) loadTxt.textContent = 'Verifying Google authentication...';
+    }
+
+    try {
+      if (window.supabaseClientReady) await window.supabaseClientReady;
+      if (window.supabaseClient) {
+        const { data: { session } } = await window.supabaseClient.auth.getSession();
+        if (session?.user) {
+          const u = session.user;
+          const meta = u.user_metadata || {};
+          const name = meta.full_name || meta.name || (u.email ? u.email.split('@')[0] : 'Google User');
+          let pendingRole = '';
+          try {
+            pendingRole = localStorage.getItem('ash_pending_google_role') || '';
+            if (pendingRole) localStorage.removeItem('ash_pending_google_role');
+          } catch (_) {}
+          const role = meta.role || pendingRole || 'farmer';
+          const cleanUsername = (u.email ? u.email.split('@')[0] : 'user').toLowerCase().replace(/[^a-z0-9_]/g, '_');
+          const formattedUser = {
+            id: u.id,
+            email: u.email || '',
+            username: cleanUsername,
+            name: name,
+            role: role,
+            auth_provider: 'google',
+            mobile: meta.mobile || '+91 9440199999',
+            state: meta.state || 'Andhra Pradesh',
+            district: meta.district || '',
+            farmName: role === 'farmer' ? `${name}'s Farm` : '',
+            companyName: role === 'buyer' ? `${name} Trading Co` : '',
+            avatar: meta.avatar_url || name.substring(0, 2).toUpperCase(),
+            avatarColor: role === 'buyer' ? '#38bdf8' : role === 'expert' ? '#60a5fa' : '#ef4444',
+            certCount: role === 'farmer' ? 1 : 0,
+            totalSales: 0,
+            verified: true,
+            last_login_at: new Date().toISOString()
+          };
+
+          if (typeof Session !== 'undefined') Session.set('user', formattedUser);
+          localStorage.setItem('ash_user', JSON.stringify(formattedUser));
+          localStorage.setItem('ash_token', session.access_token);
+          currentUser = formattedUser;
+          window.currentUser = formattedUser;
+
+          try {
+            let saved = JSON.parse(localStorage.getItem('ash_google_accounts') || '[]');
+            saved = saved.filter(a => a.email !== formattedUser.email);
+            saved.unshift(formattedUser);
+            if (saved.length > 5) saved = saved.slice(0, 5);
+            localStorage.setItem('ash_google_accounts', JSON.stringify(saved));
+          } catch (_) {}
+
+          try {
+            window.history.replaceState(null, document.title, window.location.pathname);
+          } catch (_) {}
+
+          if (typeof showToast === 'function') {
+            showToast(`Google Sign-In successful! Welcome, ${name}! 🌾`, 'success');
+          }
+        }
+      }
+    } catch (oauthErr) {
+      console.warn('OAuth redirect check notice:', oauthErr);
+    }
+  }
+
+  currentUser = (typeof Session !== 'undefined') ? Session.get('user') : null;
   if (!currentUser) {
     const saved = localStorage.getItem('ash_user');
     if (saved) {
       try { currentUser = JSON.parse(saved); } catch (_) {}
     }
   }
-  if (!currentUser) {
-    showToast('Please sign in to access your account', 'error');
-    setTimeout(() => { window.location.href = 'index.html'; }, 1200);
-    return;
-  }
-  bootApp();
-});
 
-function bootApp() {
   const loading = document.getElementById('appLoading');
   const shell = document.getElementById('appShell');
-  const msgs = [
-    'Connecting to Supabase…',
-    'Initializing AI modules…',
-    'Loading IoT sensors…',
-    'Fetching market data…',
-    'Setting up dashboard…'
-  ];
-  let i = 0;
-  const txtEl = document.getElementById('loadingText');
-  const interval = setInterval(() => {
-    if (i < msgs.length) { if (txtEl) txtEl.textContent = msgs[i++]; }
-  }, 380);
-  setTimeout(() => {
-    clearInterval(interval);
+  const loginOverlay = document.getElementById('appAuthOverlay');
+
+  if (!currentUser) {
     if (loading) loading.style.display = 'none';
-    if (shell)   shell.style.display = 'flex';
-    renderSidebar();
-    renderTopbar();
-    navigateTo('dashboard');
-    initSidebarToggle();
-    // Trigger Supabase real-time & post-boot setup
-    if (typeof window._afterBoot === 'function') window._afterBoot();
-  }, 2200);
+    if (shell) shell.style.display = 'none';
+    if (loginOverlay) {
+      loginOverlay.style.display = 'flex';
+      if (typeof switchAuthMode === 'function') switchAuthMode('login');
+      const userInp = document.getElementById('loginEmail');
+      if (userInp) userInp.focus();
+    } else {
+      showToast('Please sign in to access your account', 'error');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+    }
+    return;
+  }
+
+  if (loginOverlay) loginOverlay.style.display = 'none';
+  bootApp();
+}
+
+function bootApp() {
+  if (!currentUser) {
+    currentUser = (typeof Session !== 'undefined') ? Session.get('user') : null;
+    if (!currentUser) {
+      try { currentUser = JSON.parse(localStorage.getItem('ash_user')); } catch (_) {}
+    }
+    if (!currentUser && window.currentUser) currentUser = window.currentUser;
+  }
+  if (!currentUser) {
+    const loading = document.getElementById('appLoading');
+    const shell = document.getElementById('appShell');
+    const loginOverlay = document.getElementById('appAuthOverlay');
+    if (loading) loading.style.display = 'none';
+    if (shell) shell.style.display = 'none';
+    if (loginOverlay) {
+      loginOverlay.style.display = 'flex';
+      if (typeof switchAuthMode === 'function') switchAuthMode('login');
+    }
+    return;
+  }
+
+  const loading = document.getElementById('appLoading');
+  const shell = document.getElementById('appShell');
+  const loginOverlay = document.getElementById('appAuthOverlay');
+  if (loginOverlay) loginOverlay.style.display = 'none';
+  if (loading) loading.style.display = 'none';
+  if (shell) shell.style.display = 'flex';
+
+  try { renderSidebar(); } catch(e) { console.warn('renderSidebar warning:', e); }
+  try { renderTopbar(); } catch(e) { console.warn('renderTopbar warning:', e); }
+  const dest = (currentUser.role === 'buyer') ? 'marketplace' : (currentUser.role === 'admin' ? 'analytics' : 'dashboard');
+  try { navigateTo(dest); } catch(e) { console.warn('navigateTo warning:', e); }
+  try { initSidebarToggle(); } catch(e) { console.warn('initSidebarToggle warning:', e); }
+  try { if (typeof window._afterBoot === 'function') window._afterBoot(); } catch(e) {}
 }
 
 // ─── AVATAR HELPER ───
@@ -70,14 +180,22 @@ function getAvatarHtml(userObj) {
 
 // ─── SIDEBAR ───
 function renderSidebar() {
-  const role = currentUser.role;
-  const nav = ASH.navConfig[role] || ASH.navConfig.farmer;
+  if (!currentUser) {
+    try { currentUser = JSON.parse(localStorage.getItem('ash_user')); } catch(_) {}
+    if (!currentUser && window.currentUser) currentUser = window.currentUser;
+  }
+  if (!currentUser) return;
+  const role = currentUser.role || 'farmer';
+  const ashData = (typeof ASH !== 'undefined' ? ASH : window.ASH) || {};
+  const navConfig = ashData.navConfig || {};
+  const nav = navConfig[role] || navConfig.farmer || [];
+  const t = (k, fb) => (typeof INDIAN_I18N !== 'undefined' ? INDIAN_I18N.t(k, fb) : fb);
 
   // User Info
   const userEl = document.getElementById('sidebarUser');
   if (userEl) {
     userEl.innerHTML = `
-      <div class="user-avatar-sm" style="background:${currentUser.avatarColor||'#16a34a'};overflow:hidden;display:flex;align-items:center;justify-content:center">${getAvatarHtml(currentUser)}</div>
+      <div class="user-avatar-sm" style="background:${currentUser.avatarColor||'#ef4444'};overflow:hidden;display:flex;align-items:center;justify-content:center">${getAvatarHtml(currentUser)}</div>
       <div class="user-info-sm">
         <div class="user-name-sm">${currentUser.name}</div>
         <span class="user-role-sm">${capitalize(currentUser.role)}</span>
@@ -90,13 +208,15 @@ function renderSidebar() {
   if (!navEl) return;
   let html = '';
   nav.forEach(section => {
-    html += `<div class="nav-section"><div class="nav-section-title">${section.section}</div>`;
+    const secTitle = t(section.section.toLowerCase(), section.section);
+    html += `<div class="nav-section"><div class="nav-section-title">${secTitle}</div>`;
     section.items.forEach(item => {
       const badge = item.badge ? `<span class="nav-badge">${item.badge}</span>` : '';
+      const translatedLabel = t(item.id, item.label);
       html += `
-        <button class="nav-link-item" id="nav-${item.id}" onclick="navigateTo('${item.id}')">
+        <button class="nav-link-item ${item.id === currentPage ? 'active' : ''}" id="nav-${item.id}" onclick="navigateTo('${item.id}')">
           <span class="nav-icon">${item.icon}</span>
-          <span class="nav-text">${item.label}</span>
+          <span class="nav-text">${translatedLabel}</span>
           ${badge}
         </button>`;
     });
@@ -129,6 +249,11 @@ function toggleMobileSidebar() {
 
 // ─── TOPBAR ───
 function renderTopbar() {
+  if (!currentUser) {
+    try { currentUser = JSON.parse(localStorage.getItem('ash_user')); } catch(_) {}
+    if (!currentUser && window.currentUser) currentUser = window.currentUser;
+  }
+  if (!currentUser) return;
   const avatar = document.getElementById('topbarAvatar');
   if (avatar) {
     avatar.style.overflow = 'hidden';
@@ -138,7 +263,7 @@ function renderTopbar() {
       avatar.style.background = 'transparent';
     } else {
       avatar.textContent = getAvatarHtml(currentUser);
-      avatar.style.background = `linear-gradient(135deg, ${currentUser.avatarColor||'#16a34a'}, #0d9488)`;
+      avatar.style.background = `linear-gradient(135deg, ${currentUser.avatarColor||'#ef4444'}, #b91c1c)`;
     }
   }
 }
@@ -146,7 +271,8 @@ function renderTopbar() {
 function updateTopbar(title, sub = '') {
   const t = document.getElementById('topbarTitle');
   const s = document.getElementById('topbarSub');
-  if (t) t.textContent = title;
+  const localizedTitle = (typeof INDIAN_I18N !== 'undefined') ? INDIAN_I18N.t(currentPage, title) : title;
+  if (t) t.textContent = localizedTitle;
   if (s) s.textContent = sub ? `· ${sub}` : '';
 }
 
@@ -181,6 +307,7 @@ function navigateTo(page) {
     case 'revenue': renderRevenue(content); break;
     case 'market-prices': renderMarketPrices(content); break;
     case 'supply-chain': renderSupplyChain(content); break;
+    case 'google-search': if(window.openGoogleSearchModal) window.openGoogleSearchModal(); break;
     case 'community': renderCommunity(content); break;
     case 'notifications': renderNotifications(content); break;
     case 'analytics': renderAnalytics(content); break;
@@ -192,14 +319,23 @@ function navigateTo(page) {
     case 'verify-cert': renderVerifyCert(content); break;
     case 'consultations': renderConsultations(content); break;
     case 'reports': renderReports(content); break;
+    case 'database': renderDatabaseStudio(content); break;
     default: renderDashboard(content);
   }
 }
 
 // ─── DASHBOARD (Farmer) ───
 function renderDashboard(container) {
-  const role = currentUser.role;
-  updateTopbar('Dashboard', `Good ${getGreeting()}, ${currentUser.name.split(' ')[0]}!`);
+  if (!currentUser) {
+    try { currentUser = JSON.parse(localStorage.getItem('ash_user')); } catch(_) {}
+    if (!currentUser && window.currentUser) currentUser = window.currentUser;
+  }
+  if (!currentUser) {
+    initAppSession();
+    return;
+  }
+  const role = currentUser.role || 'farmer';
+  updateTopbar('Dashboard', `Good ${getGreeting()}, ${(currentUser.name || 'Farmer').split(' ')[0]}!`);
 
   if (role === 'admin') { renderAdminDashboard(container); return; }
   if (role === 'buyer') { renderBuyerDashboard(container); return; }
@@ -238,7 +374,7 @@ function renderDashboard(container) {
           {icon:'📈',label:'Market Prices',page:'market-prices'},
           {icon:'🤖',label:'AI Advisor',page:'advisor'}
         ].map(a => `
-          <button onclick="navigateTo('${a.page}')" style="display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(22,163,74,0.1);border:1px solid var(--border);border-radius:var(--radius-full);color:var(--green-400);font-family:Outfit,sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:var(--transition)" onmouseover="this.style.background='rgba(22,163,74,0.2)'" onmouseout="this.style.background='rgba(22,163,74,0.1)'">
+          <button onclick="navigateTo('${a.page}')" style="display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(239,68,68,0.1);border:1px solid var(--border);border-radius:var(--radius-full);color:#f87171;font-family:Outfit,sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:var(--transition)" onmouseover="this.style.background='rgba(239,68,68,0.2)'" onmouseout="this.style.background='rgba(239,68,68,0.1)'">
             <span>${a.icon}</span><span>${a.label}</span>
           </button>
         `).join('')}
@@ -249,11 +385,11 @@ function renderDashboard(container) {
     <div class="chart-grid" style="margin-bottom:24px">
       <div class="chart-card">
         <div class="chart-card-title">Revenue (Last 7 Days) <span style="font-size:.7rem;font-weight:500;color:var(--text-muted)">₹</span></div>
-        <canvas id="revenueChart" class="chart-canvas" height="180"></canvas>
+        <div class="chart-canvas-wrap" style="position:relative;height:200px"><canvas id="revenueChart" class="chart-canvas" height="200"></canvas></div>
       </div>
       <div class="chart-card">
         <div class="chart-card-title">Crop Health Trend</div>
-        <canvas id="healthChart" class="chart-canvas" height="180"></canvas>
+        <div class="chart-canvas-wrap" style="position:relative;height:200px"><canvas id="healthChart" class="chart-canvas" height="200"></canvas></div>
       </div>
     </div>
 
@@ -261,7 +397,7 @@ function renderDashboard(container) {
     <div class="glass-card" style="margin-bottom:24px;padding:20px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
         <h3 style="font-size:.9rem;font-weight:700">Recent Notifications</h3>
-        <button onclick="navigateTo('notifications')" style="font-size:.75rem;color:var(--green-400);background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">View All →</button>
+        <button onclick="navigateTo('notifications')" style="font-size:.75rem;color:#f87171;background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">View All →</button>
       </div>
       <div id="dashNotifs"></div>
     </div>
@@ -270,7 +406,7 @@ function renderDashboard(container) {
     <div class="glass-card" style="padding:20px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
         <h3 style="font-size:.9rem;font-weight:700">📈 Today's Market Prices</h3>
-        <button onclick="navigateTo('market-prices')" style="font-size:.75rem;color:var(--green-400);background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">View All →</button>
+        <button onclick="navigateTo('market-prices')" style="font-size:.75rem;color:#f87171;background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">View All →</button>
       </div>
       <table class="price-table">
         <thead><tr><th>Crop</th><th>Price</th><th>Change</th><th>Market</th></tr></thead>
@@ -289,33 +425,42 @@ function renderDashboard(container) {
   `;
 
   // Simulate weather
-  simulateWeather();
-  renderDashboardMetrics();
-  renderDashNotifs();
-  renderRevenueChart();
-  renderHealthTrendChart();
+  if (typeof simulateWeather === 'function') simulateWeather();
+  if (typeof renderDashboardMetrics === 'function') renderDashboardMetrics();
+  if (typeof renderDashNotifs === 'function') renderDashNotifs();
+  if (typeof renderRevenueChart === 'function') {
+    try { renderRevenueChart(); } catch (e) { console.warn('Revenue chart warning:', e); }
+  }
+  if (typeof renderHealthTrendChart === 'function') {
+    try { renderHealthTrendChart(); } catch (e) { console.warn('Health chart warning:', e); }
+  }
 }
 
 function renderDashboardMetrics() {
   const grid = document.getElementById('metricsGrid');
   if (!grid) return;
+  const isNaidu = currentUser.username === 'naidu' || currentUser.username === 'sanjay';
+  const totalRev = isNaidu ? 540000 : (currentUser.totalSales || 284500);
+
   const metrics = [
-    { icon: '💰', label: 'Total Revenue', value: fmtCurrency(currentUser.totalSales || 284500), change: '+18%', changeType: 'up', color: '#16a34a', sub: 'This season' },
-    { icon: '📦', label: 'Orders Received', value: '23', change: '+3 today', changeType: 'up', color: '#0d9488', sub: '5 pending' },
-    { icon: '🏅', label: 'Certificates', value: String(currentUser.certCount || 18), change: 'All verified', changeType: 'neu', color: '#f59e0b', sub: 'AI + Expert approved' },
-    { icon: '🌾', label: 'Active Crops', value: '3', change: 'Healthy', changeType: 'up', color: '#22c55e', sub: 'Tomato, Maize, Onion' },
-    { icon: '⭐', label: 'Farmer Rating', value: String(currentUser.rating || 4.8) + '/5', change: '+0.2 this month', changeType: 'up', color: '#f97316', sub: '47 reviews' },
-    { icon: '🌡️', label: 'Avg Soil Health', value: '82%', change: '+4%', changeType: 'up', color: '#06b6d4', sub: 'IoT reading' }
+    { icon: '💰', label: 'Total Revenue', value: fmtCurrency(totalRev), change: '+24.5%', changeType: 'up', color: '#ef4444', sub: 'APMC & Export Realized' },
+    { icon: '📦', label: 'Orders Received', value: '23', change: '5 in transit', changeType: 'up', color: '#f87171', sub: 'ITC & FreshMart Dispatches' },
+    { icon: '🏅', label: 'Quality Certificates', value: String(currentUser.certCount || (isNaidu ? 22 : 18)), change: 'APEDA Verified', changeType: 'neu', color: '#f59e0b', sub: 'NPOP & Jaivik Bharat (FSSAI)' },
+    { icon: '🌾', label: 'Active Crops', value: isNaidu ? 'Turmeric & Rice' : 'Tomato & Maize', change: 'Grade A+', changeType: 'up', color: '#ef4444', sub: isNaidu ? '25 Acres Cultivated' : '12.5 Acres Cultivated' },
+    { icon: '⭐', label: 'Farmer Rating', value: String(currentUser.rating || 4.95) + ' / 5', change: 'Top 1% Farmer', changeType: 'up', color: '#f59e0b', sub: '47 Verified Buyer Reviews' },
+    { icon: '🌡️', label: 'IoT Soil & Vitality', value: '88%', change: '+4.2%', changeType: 'up', color: '#ef4444', sub: 'NPK & Moisture Calibrated' }
   ];
+
   grid.innerHTML = metrics.map(m => `
-    <div class="metric-card" style="--card-color:${m.color}">
-      <div class="metric-header">
-        <span class="metric-icon">${m.icon}</span>
-        <span class="metric-change change-${m.changeType}">${m.change}</span>
+    <div class="metric-card" style="background:rgba(14,14,22,0.9);border:1.5px solid rgba(239,68,68,0.22);box-shadow:0 8px 24px rgba(0,0,0,0.6);position:relative;overflow:hidden">
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ef4444,#ff3366)"></div>
+      <div class="metric-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span class="metric-icon" style="font-size:1.4rem">${m.icon}</span>
+        <span class="metric-change" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:99px">${m.change}</span>
       </div>
-      <div class="metric-value">${m.value}</div>
-      <div class="metric-label">${m.label}</div>
-      <div class="metric-sub">${m.sub}</div>
+      <div class="metric-value" style="font-size:1.65rem;font-weight:900;color:#ffffff;letter-spacing:-0.02em;margin-bottom:4px">${m.value}</div>
+      <div class="metric-label" style="font-size:0.75rem;color:#fecaca;font-weight:600">${m.label}</div>
+      <div class="metric-sub" style="font-size:0.68rem;color:#9ca3af;margin-top:2px">${m.sub}</div>
     </div>
   `).join('');
 }
@@ -343,12 +488,12 @@ function renderAdminDashboard(container) {
   container.innerHTML = `
     <div class="dashboard-grid" style="margin-bottom:24px">
       ${[
-        {icon:'🧑‍🌾',label:'Total Farmers',value:'50,248',change:'+124 today',color:'#16a34a'},
-        {icon:'🛒',label:'Total Buyers',value:'1,284',change:'+18 today',color:'#0d9488'},
+        {icon:'🧑‍🌾',label:'Total Farmers',value:'50,248',change:'+124 today',color:'#ef4444'},
+        {icon:'🛒',label:'Total Buyers',value:'1,284',change:'+18 today',color:'#b91c1c'},
         {icon:'📦',label:'Active Orders',value:'3,847',change:'↑ 12%',color:'#f59e0b'},
         {icon:'🏅',label:'Certs Issued',value:'18,492',change:'7 pending',color:'#7c3aed'},
         {icon:'💰',label:'Platform Revenue',value:'₹4.2Cr',change:'+22% MoM',color:'#06b6d4'},
-        {icon:'🔬',label:'AI Scans Today',value:'2,847',change:'98.4% accuracy',color:'#22c55e'}
+        {icon:'🔬',label:'AI Scans Today',value:'2,847',change:'98.4% accuracy',color:'#ef4444'}
       ].map(m => `
         <div class="metric-card" style="--card-color:${m.color}">
           <div class="metric-header"><span class="metric-icon">${m.icon}</span><span class="metric-change change-up">${m.change}</span></div>
@@ -361,18 +506,18 @@ function renderAdminDashboard(container) {
     <div class="chart-grid" style="margin-bottom:24px">
       <div class="chart-card">
         <div class="chart-card-title">Platform Growth</div>
-        <canvas id="adminGrowthChart" height="180"></canvas>
+        <div class="chart-canvas-wrap" style="position:relative;height:200px"><canvas id="adminGrowthChart" height="200"></canvas></div>
       </div>
       <div class="chart-card">
         <div class="chart-card-title">Revenue Distribution</div>
-        <canvas id="adminRevChart" height="180"></canvas>
+        <div class="chart-canvas-wrap" style="position:relative;height:200px"><canvas id="adminRevChart" height="200"></canvas></div>
       </div>
     </div>
 
     <div class="glass-card" style="padding:20px;margin-bottom:24px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
         <h3 style="font-size:.9rem;font-weight:700">🧑‍🌾 Recent Farmers</h3>
-        <button onclick="navigateTo('manage-farmers')" style="font-size:.75rem;color:var(--green-400);background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">Manage All →</button>
+        <button onclick="navigateTo('manage-farmers')" style="font-size:.75rem;color:#f87171;background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">Manage All →</button>
       </div>
       <div class="admin-table-wrap">
         <table class="admin-table">
@@ -385,7 +530,7 @@ function renderAdminDashboard(container) {
                 <td>${f.state}</td>
                 <td>🌾 ${f.crop}</td>
                 <td>🏅 ${f.certs}</td>
-                <td style="font-weight:700;color:var(--green-400)">${f.revenue}</td>
+                <td style="font-weight:700;color:#f87171">${f.revenue}</td>
                 <td><span class="status-badge status-${f.status}">${f.status === 'active' ? '✅ Active' : '⏳ Pending'}</span></td>
               </tr>
             `).join('')}
@@ -397,16 +542,16 @@ function renderAdminDashboard(container) {
     <div class="glass-card" style="padding:20px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
         <h3 style="font-size:.9rem;font-weight:700">🏅 Pending Certificate Approvals (${ASH.pendingCerts.length})</h3>
-        <button onclick="navigateTo('approve-certs')" style="font-size:.75rem;color:var(--green-400);background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">View All →</button>
+        <button onclick="navigateTo('approve-certs')" style="font-size:.75rem;color:#f87171;background:none;border:none;cursor:pointer;font-family:Outfit,sans-serif">View All →</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
         ${ASH.pendingCerts.map(c => `
-          <div style="display:flex;align-items:center;gap:16px;padding:12px;background:rgba(22,163,74,0.04);border:1px solid var(--border);border-radius:var(--radius-sm)">
+          <div style="display:flex;align-items:center;gap:16px;padding:12px;background:rgba(239,68,68,0.04);border:1px solid var(--border);border-radius:var(--radius-sm)">
             <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted)">${c.id}</span>
             <span style="font-weight:600;flex:1">${c.farmer}</span>
             <span>🌾 ${c.crop}</span>
-            <span class="cert-grade-badge" style="font-size:.7rem;padding:2px 8px;background:rgba(22,163,74,0.15);color:var(--green-400);border-radius:var(--radius-full)">Grade ${c.grade}</span>
-            <span style="font-size:.8rem;font-weight:700;color:var(--green-400)">${c.score}%</span>
+            <span class="cert-grade-badge" style="font-size:.7rem;padding:2px 8px;background:rgba(239,68,68,0.15);color:#f87171;border-radius:var(--radius-full)">Grade ${c.grade}</span>
+            <span style="font-size:.8rem;font-weight:700;color:#f87171">${c.score}%</span>
             <button class="btn-xs" onclick="approveCert('${c.id}',this)">✅ Approve</button>
             <button class="btn-xs danger" onclick="rejectCert('${c.id}',this)">❌ Reject</button>
           </div>
@@ -415,7 +560,9 @@ function renderAdminDashboard(container) {
     </div>
   `;
   setTimeout(() => {
-    renderAdminCharts();
+    if (typeof renderAdminCharts === 'function') {
+      try { renderAdminCharts(); } catch(e) { console.warn('Admin charts warning:', e); }
+    }
   }, 100);
 }
 
@@ -425,8 +572,8 @@ function renderBuyerDashboard(container) {
   container.innerHTML = `
     <div class="dashboard-grid" style="margin-bottom:24px">
       ${[
-        {icon:'📦',label:'Active Orders',value:'4',change:'2 in transit',color:'#16a34a'},
-        {icon:'✅',label:'Completed Orders',value:'28',change:'This month',color:'#0d9488'},
+        {icon:'📦',label:'Active Orders',value:'4',change:'2 in transit',color:'#ef4444'},
+        {icon:'✅',label:'Completed Orders',value:'28',change:'This month',color:'#b91c1c'},
         {icon:'💰',label:'Total Spent',value:'₹1.84L',change:'+₹12,400 this week',color:'#f59e0b'},
         {icon:'⭐',label:'Avg Quality Score',value:'94%',change:'Excellent',color:'#7c3aed'}
       ].map(m => `
@@ -458,8 +605,8 @@ function renderExpertDashboard(container) {
     <div class="dashboard-grid" style="margin-bottom:24px">
       ${[
         {icon:'📋',label:'Consultations',value:'342',change:'+8 today',color:'#2563eb'},
-        {icon:'🏅',label:'Certs Reviewed',value:'89',change:'7 pending',color:'#16a34a'},
-        {icon:'👥',label:'Community Posts',value:'156',change:'12 unanswered',color:'#0d9488'},
+        {icon:'🏅',label:'Certs Reviewed',value:'89',change:'7 pending',color:'#ef4444'},
+        {icon:'👥',label:'Community Posts',value:'156',change:'12 unanswered',color:'#b91c1c'},
         {icon:'⭐',label:'Expert Rating',value:'4.9/5',change:'Excellent',color:'#f59e0b'}
       ].map(m => `
         <div class="metric-card" style="--card-color:${m.color}">
@@ -472,10 +619,10 @@ function renderExpertDashboard(container) {
     <div class="glass-card" style="padding:20px;margin-bottom:24px">
       <h3 style="font-size:.9rem;font-weight:700;margin-bottom:16px">📋 Pending Certificate Reviews</h3>
       ${ASH.pendingCerts.map(c => `
-        <div style="display:flex;align-items:center;gap:16px;padding:12px;background:rgba(22,163,74,0.04);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:16px;padding:12px;background:rgba(239,68,68,0.04);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted)">${c.id}</span>
           <span style="font-weight:600;flex:1">${c.farmer} — ${c.crop}</span>
-          <span style="font-size:.8rem;font-weight:700;color:var(--green-400)">${c.score}% Health</span>
+          <span style="font-size:.8rem;font-weight:700;color:#f87171">${c.score}% Health</span>
           <button class="btn-xs" onclick="approveCert('${c.id}',this)">✅ Approve</button>
           <button class="btn-xs danger">❌ Reject</button>
         </div>
@@ -501,7 +648,7 @@ function renderManageFarmers(container) {
               <td style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted)">${f.id}</td>
               <td style="font-weight:600">${f.name}</td><td>${f.state}</td>
               <td>🌾 ${f.crop}</td><td>🏅 ${f.certs}</td>
-              <td style="color:var(--green-400);font-weight:700">${f.revenue}</td>
+              <td style="color:#f87171;font-weight:700">${f.revenue}</td>
               <td style="color:var(--text-muted);font-size:.75rem">${f.joined}</td>
               <td><span class="status-badge status-${f.status}">${f.status === 'active' ? '✅ Active' : '⏳ Pending'}</span></td>
               <td><button class="btn-xs">View</button> <button class="btn-xs danger" style="margin-left:4px">Block</button></td>
@@ -522,8 +669,8 @@ function renderManageBuyers(container) {
         <table class="admin-table">
           <thead><tr><th>ID</th><th>Name</th><th>Company</th><th>State</th><th>Orders</th><th>Total Spent</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem">B-001</td><td style="font-weight:600">Priya Krishnaswamy</td><td>FreshMart Organics</td><td>Karnataka</td><td>32</td><td style="color:var(--green-400);font-weight:700">₹1.84L</td><td><span class="status-badge status-active">✅ Active</span></td></tr>
-            <tr><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem">B-002</td><td style="font-weight:600">Arun Kumar</td><td>AgriTrade Co.</td><td>Tamil Nadu</td><td>18</td><td style="color:var(--green-400);font-weight:700">₹92K</td><td><span class="status-badge status-active">✅ Active</span></td></tr>
+            <tr><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem">B-001</td><td style="font-weight:600">Priya Krishnaswamy</td><td>FreshMart Organics</td><td>Karnataka</td><td>32</td><td style="color:#f87171;font-weight:700">₹1.84L</td><td><span class="status-badge status-active">✅ Active</span></td></tr>
+            <tr><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem">B-002</td><td style="font-weight:600">Arun Kumar</td><td>AgriTrade Co.</td><td>Tamil Nadu</td><td>18</td><td style="color:#f87171;font-weight:700">₹92K</td><td><span class="status-badge status-active">✅ Active</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -538,17 +685,17 @@ function renderApproveCerts(container) {
       <h3 style="margin-bottom:16px">🏅 Pending Certificates (${ASH.pendingCerts.length})</h3>
       <div style="display:flex;flex-direction:column;gap:12px" id="pendingCertsList">
         ${ASH.pendingCerts.map(c => `
-          <div style="display:flex;align-items:center;gap:16px;padding:16px;background:rgba(22,163,74,0.04);border:1px solid var(--border);border-radius:var(--radius-md)">
+          <div style="display:flex;align-items:center;gap:16px;padding:16px;background:rgba(239,68,68,0.04);border:1px solid var(--border);border-radius:var(--radius-md)">
             <div style="flex:1">
               <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted)">${c.id}</div>
               <div style="font-weight:700;margin:4px 0">${c.farmer} — ${c.crop}</div>
               <div style="font-size:.75rem;color:var(--text-muted)">${c.date}</div>
             </div>
             <div style="text-align:center">
-              <div style="font-size:1.2rem;font-weight:800;color:var(--green-400)">${c.score}%</div>
+              <div style="font-size:1.2rem;font-weight:800;color:#f87171">${c.score}%</div>
               <div style="font-size:.65rem;color:var(--text-muted)">Health Score</div>
             </div>
-            <span style="padding:4px 12px;background:rgba(22,163,74,0.15);color:var(--green-400);border-radius:var(--radius-full);font-size:.75rem;font-weight:700">Grade ${c.grade}</span>
+            <span style="padding:4px 12px;background:rgba(239,68,68,0.15);color:#f87171;border-radius:var(--radius-full);font-size:.75rem;font-weight:700">Grade ${c.grade}</span>
             <div style="display:flex;gap:8px">
               <button class="btn-xs" onclick="approveCert('${c.id}',this)">✅ Approve</button>
               <button class="btn-xs danger" onclick="rejectCert('${c.id}',this)">❌ Reject</button>
@@ -582,7 +729,7 @@ function renderOrders(container) {
               <td style="font-weight:600">${o.product}</td>
               <td>${o.buyer}</td>
               <td style="color:var(--text-muted);font-size:.75rem">${o.date}</td>
-              <td style="font-weight:700;color:var(--green-400)">${o.amount}</td>
+              <td style="font-weight:700;color:#f87171">${o.amount}</td>
               <td><span class="status-badge status-${o.status}">${o.status === 'pending' ? '⏳ Pending' : o.status === 'active' ? '🚛 In Transit' : '✅ Delivered'}</span></td>
               <td><button class="btn-xs" onclick="navigateTo('supply-chain')">🗺️ Track</button></td>
             </tr>`).join('')}
@@ -599,8 +746,8 @@ function renderRevenue(container) {
   container.innerHTML = `
     <div class="dashboard-grid" style="margin-bottom:24px">
       ${[
-        {icon:'💰',label:'Total Revenue',value:fmtCurrency(currentUser.totalSales||284500),change:'+22%',color:'#16a34a'},
-        {icon:'📅',label:'This Month',value:'₹42,800',change:'+18%',color:'#0d9488'},
+        {icon:'💰',label:'Total Revenue',value:fmtCurrency(currentUser.totalSales||284500),change:'+22%',color:'#ef4444'},
+        {icon:'📅',label:'This Month',value:'₹42,800',change:'+18%',color:'#b91c1c'},
         {icon:'📦',label:'Orders Completed',value:'23',change:'+3',color:'#f59e0b'},
         {icon:'⭐',label:'Avg Order Value',value:'₹12,370',change:'+8%',color:'#7c3aed'}
       ].map(m => `
@@ -612,43 +759,116 @@ function renderRevenue(container) {
       `).join('')}
     </div>
     <div class="chart-grid">
-      <div class="chart-card"><div class="chart-card-title">Monthly Revenue</div><canvas id="monthlyRevChart" height="200"></canvas></div>
-      <div class="chart-card"><div class="chart-card-title">Revenue by Crop</div><canvas id="cropRevChart" height="200"></canvas></div>
+      <div class="chart-card"><div class="chart-card-title">Monthly Revenue</div><div class="chart-canvas-wrap" style="position:relative;height:210px"><canvas id="monthlyRevChart" height="210"></canvas></div></div>
+      <div class="chart-card"><div class="chart-card-title">Revenue by Crop</div><div class="chart-canvas-wrap" style="position:relative;height:210px"><canvas id="cropRevChart" height="210"></canvas></div></div>
     </div>
   `;
-  setTimeout(() => { renderMonthlyChart(); renderCropPieChart(); }, 100);
+  setTimeout(() => {
+    if (typeof renderMonthlyChart === 'function') {
+      try { renderMonthlyChart(); } catch(e) {}
+    }
+    if (typeof renderCropPieChart === 'function') {
+      try { renderCropPieChart(); } catch(e) {}
+    }
+  }, 100);
 }
 
 // ─── MARKET PRICES ───
 function renderMarketPrices(container) {
-  updateTopbar('Market Prices', 'Live commodity prices & predictions');
+  updateTopbar('Live India Market', 'Real-time APMC Mandi rates & e-NAM intelligence');
+
+  const curState = window.currentMarketState || (window.liveLocationState && window.liveLocationState.state) || 'Andhra Pradesh';
+  const stDataMap = (typeof INDIAN_STATE_MARKET_DATA !== 'undefined' ? INDIAN_STATE_MARKET_DATA : (window.INDIAN_STATE_MARKET_DATA || {}));
+  const activeData = stDataMap[curState] || {
+    primaryCrop: 'Guntur Teja Chilli',
+    unit: '₹/Qtl',
+    modalPrice: 21500,
+    trendPct: '+14.2%',
+    activeMandis: 'Guntur Yard, Madanapalle, Tirupati, Adoni',
+    arrivals: '14,200 Qtl/day'
+  };
+
   container.innerHTML = `
-    <div class="glass-card" style="padding:20px;margin-bottom:24px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-        <h3>📈 Live Market Prices</h3>
-        <span style="font-size:.75rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace">Last updated: ${new Date().toLocaleTimeString()}</span>
+    <!-- Live Location & Nearest Mandi Bar -->
+    <div style="margin-bottom:16px;padding:12px 18px;border-radius:12px;background:rgba(10,10,15,0.9);border:1px solid rgba(239,68,68,0.25);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div class="live-loc-badge" onclick="window.detectLiveLocation(() => renderMarketPrices(container))" style="cursor:pointer;color:#fecaca;font-size:0.8rem;font-weight:600;display:flex;align-items:center">
+        <span>📍 <strong>${window.liveLocationState.city}, ${curState}</strong> • Nearest APMC: <strong>${activeData.activeMandis.split(',')[0]}</strong> (${window.liveLocationState.mandiDistance || 12} km)</span>
       </div>
-      <table class="price-table">
-        <thead><tr><th>Crop</th><th>Price (₹/quintal)</th><th>Change</th><th>Market</th><th>AI Recommendation</th></tr></thead>
-        <tbody>
-          ${ASH.marketPrices.map(p => `
-            <tr>
-              <td style="font-weight:600">${p.emoji} ${p.crop}</td>
-              <td style="font-size:1rem;font-weight:800">₹${p.price.toLocaleString()}</td>
-              <td class="${p.change>=0?'price-up-td':'price-down-td'}" style="font-size:.9rem">${p.change>=0?'▲':'▼'} ${Math.abs(p.change)}%</td>
-              <td style="color:var(--text-muted)">${p.market}</td>
-              <td style="font-size:.75rem;color:${p.change>=2?'var(--green-400)':p.change<0?'var(--red-400)':'var(--amber-400)'}">${p.change>=2?'🟢 Best time to sell':p.change<0?'🔴 Hold — prices falling':'🟡 Wait 2-3 days'}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
+      <div style="display:flex;gap:8px">
+        <button onclick="window.detectLiveLocation(() => renderMarketPrices(container))" style="padding:6px 12px;border-radius:8px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#f87171;font-size:0.75rem;font-weight:700;cursor:pointer">
+          📍 Refresh GPS
+        </button>
+        <button onclick="window.openGoogleSearchModal()" style="padding:6px 12px;border-radius:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);border:none;color:#fff;font-size:0.75rem;font-weight:700;cursor:pointer">
+          🔍 Search Google
+        </button>
+      </div>
     </div>
+
+    <!-- State Filter Toolbar -->
+    <div style="margin-bottom:18px;padding:14px 18px;border-radius:14px;background:rgba(14,14,20,0.95);border:1px solid rgba(239,68,68,0.25);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:1.4rem">🇮🇳</span>
+        <div>
+          <div style="font-size:.85rem;font-weight:800;color:#ffffff">State-Wise Mandi Benchmark Filter</div>
+          <div style="font-size:.7rem;color:rgba(254,202,202,0.7)">Switch state to view authentic local APMC rates, arrivals & 30-day price trend</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px">
+        <label style="font-size:.75rem;font-weight:700;color:#fca5a5">State:</label>
+        <select id="marketStateSelect" onchange="window.switchMarketState(this.value)" style="padding:8px 14px;border-radius:10px;background:#050508;border:1px solid rgba(239,68,68,0.4);color:#ffffff;font-weight:700;font-size:.82rem;font-family:'Outfit',sans-serif;outline:none;cursor:pointer">
+          <option value="Andhra Pradesh" ${curState === 'Andhra Pradesh' ? 'selected' : ''}>🌾 Andhra Pradesh (Guntur / Tirupati)</option>
+          <option value="Tamil Nadu" ${curState === 'Tamil Nadu' ? 'selected' : ''}>🌱 Tamil Nadu (Erode / Coimbatore)</option>
+          <option value="Maharashtra" ${curState === 'Maharashtra' ? 'selected' : ''}>🧅 Maharashtra (Lasalgaon / Vashi)</option>
+          <option value="Karnataka" ${curState === 'Karnataka' ? 'selected' : ''}>🍅 Karnataka (Kolar / Davanagere)</option>
+          <option value="Punjab" ${curState === 'Punjab' ? 'selected' : ''}>🌾 Punjab (Khanna / Ludhiana)</option>
+          <option value="Gujarat" ${curState === 'Gujarat' ? 'selected' : ''}>🌿 Gujarat (Unjha / Rajkot)</option>
+          <option value="Madhya Pradesh" ${curState === 'Madhya Pradesh' ? 'selected' : ''}>🌱 Madhya Pradesh (Neemuch / Indore)</option>
+          <option value="Delhi" ${curState === 'Delhi' ? 'selected' : ''}>🏛️ Delhi NCR (Azadpur Central)</option>
+          <option value="Uttar Pradesh" ${curState === 'Uttar Pradesh' ? 'selected' : ''}>🥔 Uttar Pradesh (Agra / Kanpur)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active State Metrics Overview Cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-bottom:20px">
+      <div class="glass-card" style="padding:12px 16px;background:rgba(10,10,15,0.8);border-color:rgba(239,68,68,0.2)">
+        <div style="font-size:.68rem;color:#9ca3af;text-transform:uppercase;font-weight:700">Active Mandis</div>
+        <div id="stateActiveMandis" style="font-weight:800;font-size:.82rem;color:#ffffff;margin-top:3px">${activeData.activeMandis}</div>
+      </div>
+      <div class="glass-card" style="padding:12px 16px;background:rgba(10,10,15,0.8);border-color:rgba(239,68,68,0.2)">
+        <div style="font-size:.68rem;color:#9ca3af;text-transform:uppercase;font-weight:700">Daily Arrival Volume</div>
+        <div id="stateDailyArrivals" style="font-weight:800;font-size:.85rem;color:#fca5a5;margin-top:3px">${activeData.arrivals}</div>
+      </div>
+      <div class="glass-card" style="padding:12px 16px;background:rgba(10,10,15,0.8);border-color:rgba(239,68,68,0.2)">
+        <div style="font-size:.68rem;color:#9ca3af;text-transform:uppercase;font-weight:700">Modal Benchmark Rate</div>
+        <div id="stateBenchmarkRate" style="font-weight:800;font-size:.85rem;color:#4ade80;margin-top:3px">₹${activeData.modalPrice ? activeData.modalPrice.toLocaleString('en-IN') : '21,500'} ${activeData.unit} (${activeData.trendPct})</div>
+      </div>
+    </div>
+
+    <!-- Live Market Widget Container -->
+    <div id="appLiveMarketContainer" style="margin-bottom:24px"></div>
+
+    <!-- Charts Row -->
     <div class="chart-grid">
-      <div class="chart-card"><div class="chart-card-title">Price Trend — Tomato (30 Days)</div><canvas id="priceTrendChart" height="200"></canvas></div>
-      <div class="chart-card"><div class="chart-card-title">Demand Forecast — Next 7 Days</div><canvas id="demandChart" height="200"></canvas></div>
+      <div class="chart-card" style="background:rgba(12,12,18,0.9);border:1px solid rgba(239,68,68,0.2)">
+        <div class="chart-card-title" id="priceTrendTitle" style="color:#ffffff;font-weight:800">📊 Price Trend — ${curState} Benchmark (30-Day Analysis)</div>
+        <div class="chart-canvas-wrap" style="position:relative;height:220px"><canvas id="priceTrendChart" height="220"></canvas></div>
+      </div>
+      <div class="chart-card" style="background:rgba(12,12,18,0.9);border:1px solid rgba(239,68,68,0.2)">
+        <div class="chart-card-title" id="demandChartTitle" style="color:#ffffff;font-weight:800">📈 e-NAM Mandi Demand — ${curState} (Next 7 Days)</div>
+        <div class="chart-canvas-wrap" style="position:relative;height:220px"><canvas id="demandChart" height="220"></canvas></div>
+      </div>
     </div>
   `;
-  setTimeout(() => { renderPriceTrendChart(); renderDemandChart(); }, 100);
+
+  if (window.renderLiveMarketWidget) {
+    window.renderLiveMarketWidget('appLiveMarketContainer');
+  }
+  setTimeout(() => {
+    if (typeof renderPriceTrendChart === 'function') renderPriceTrendChart(curState);
+    if (typeof renderDemandChart === 'function') renderDemandChart(curState);
+  }, 100);
 }
 
 // ─── ADVISOR ───
@@ -656,7 +876,7 @@ function renderAdvisor(container) {
   updateTopbar('Smart AI Advisor', 'Personalized crop recommendations');
   container.innerHTML = `
     <div style="max-width:800px">
-      <div class="glass-card" style="padding:24px;margin-bottom:24px;background:linear-gradient(135deg,rgba(22,163,74,0.1),rgba(13,148,136,0.1));border-color:rgba(22,163,74,0.25)">
+      <div class="glass-card" style="padding:24px;margin-bottom:24px;background:linear-gradient(135deg,rgba(239,68,68,0.1),rgba(185,28,28,0.08));border-color:rgba(239,68,68,0.25)">
         <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
           <div style="font-size:2.5rem">🤖</div>
           <div>
@@ -669,10 +889,10 @@ function renderAdvisor(container) {
         </p>
       </div>
       ${ASH.advisorRecs.map(r => `
-        <div class="glass-card" style="padding:20px;margin-bottom:16px;border-left:3px solid ${r.priority==='high'?'var(--green-400)':r.priority==='medium'?'var(--amber-400)':'var(--text-muted)'}">
+        <div class="glass-card" style="padding:20px;margin-bottom:16px;border-left:3px solid ${r.priority==='high'?'#f87171':r.priority==='medium'?'var(--amber-400)':'var(--text-muted)'}">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
             <span style="font-size:.85rem;font-weight:700">${r.category}</span>
-            <span style="font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:var(--radius-full);background:${r.priority==='high'?'rgba(22,163,74,0.15)':r.priority==='medium'?'rgba(251,191,36,0.15)':'rgba(107,114,128,0.15)'};color:${r.priority==='high'?'var(--green-400)':r.priority==='medium'?'var(--amber-400)':'var(--text-muted)'}">${r.priority.toUpperCase()}</span>
+            <span style="font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:var(--radius-full);background:${r.priority==='high'?'rgba(239,68,68,0.15)':r.priority==='medium'?'rgba(251,191,36,0.15)':'rgba(107,114,128,0.15)'};color:${r.priority==='high'?'#f87171':r.priority==='medium'?'var(--amber-400)':'var(--text-muted)'}">${r.priority.toUpperCase()}</span>
           </div>
           <p style="font-size:.875rem;color:var(--text-secondary);line-height:1.7">${r.rec}</p>
         </div>
@@ -681,7 +901,7 @@ function renderAdvisor(container) {
         <h3 style="font-size:.9rem;font-weight:700;margin-bottom:12px">💬 Ask AI Anything</h3>
         <div style="display:flex;gap:12px">
           <input type="text" id="advisorInput" placeholder="E.g. What fertilizer is best for tomatoes in black soil?" style="flex:1" />
-          <button onclick="askAdvisor()" style="padding:10px 20px;background:linear-gradient(135deg,var(--green-600),var(--teal-600));border:none;border-radius:var(--radius-sm);color:white;font-family:Outfit,sans-serif;font-weight:600;cursor:pointer">Ask 🤖</button>
+          <button onclick="askAdvisor()" style="padding:10px 20px;background:linear-gradient(135deg,#ef4444,var(--teal-600));border:none;border-radius:var(--radius-sm);color:white;font-family:Outfit,sans-serif;font-weight:600;cursor:pointer">Ask 🤖</button>
         </div>
         <div id="advisorResponse" style="margin-top:16px;display:none"></div>
       </div>
@@ -697,8 +917,8 @@ function askAdvisor() {
   resp.innerHTML = `<div style="color:var(--text-muted);font-size:.8rem">🤖 Analyzing your question…</div>`;
   setTimeout(() => {
     resp.innerHTML = `
-      <div style="background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.2);border-radius:var(--radius-md);padding:16px">
-        <div style="font-size:.7rem;color:var(--green-400);font-weight:600;margin-bottom:8px">🤖 AI ADVISOR RESPONSE</div>
+      <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius-md);padding:16px">
+        <div style="font-size:.7rem;color:#f87171;font-weight:600;margin-bottom:8px">🤖 AI ADVISOR RESPONSE</div>
         <p style="font-size:.875rem;color:var(--text-secondary);line-height:1.7">
           Based on your question about "<em>${input.value}</em>" and your farm profile (Black soil, Drip irrigation, Tamil Nadu climate):<br><br>
           For optimal results, apply <strong>NPK 19:19:19 @ 5kg/acre</strong> as base dose, then switch to <strong>Potassium Nitrate 13:0:45 @ 3kg/acre</strong> during fruiting stage. Ensure soil pH is between 6.0-7.0 for maximum nutrient uptake. With your current drip system, fertigation is recommended for 70% efficiency improvement.
@@ -722,7 +942,7 @@ function renderConsultations(container) {
         {farmer:'Suresh Patil',crop:'Soybean',issue:'Low germination rate — soil pH issue',time:'4 hrs ago',urgent:false},
         {farmer:'Rahul Sharma',crop:'Wheat',issue:'Fertilizer schedule advice needed',time:'8 hrs ago',urgent:false}
       ].map(c => `
-        <div style="display:flex;align-items:center;gap:16px;padding:16px;background:rgba(22,163,74,0.04);border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:16px;padding:16px;background:rgba(239,68,68,0.04);border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:12px">
           <div style="font-size:1.5rem">🧑‍🌾</div>
           <div style="flex:1">
             <div style="font-weight:700">${c.farmer} <span style="font-size:.75rem;color:var(--text-muted)">· ${c.crop}</span></div>
@@ -771,7 +991,7 @@ function renderProfile(container) {
     <div style="display:grid;grid-template-columns:320px 1fr;gap:24px;max-width:1000px" id="profileGrid">
       <div>
         <div class="farmer-profile-card">
-          <div class="profile-avatar" style="background:linear-gradient(135deg,${currentUser.avatarColor||'#16a34a'},#0d9488);overflow:hidden;display:flex;align-items:center;justify-content:center">${getAvatarHtml(currentUser)}</div>
+          <div class="profile-avatar" style="background:linear-gradient(135deg,${currentUser.avatarColor||'#ef4444'},#b91c1c);overflow:hidden;display:flex;align-items:center;justify-content:center">${getAvatarHtml(currentUser)}</div>
           <div class="profile-name">${currentUser.name}</div>
           <div class="profile-id">${currentUser.id}</div>
           <div class="profile-badges">
@@ -837,7 +1057,7 @@ function renderProfile(container) {
   setTimeout(() => {
     const qrEl = document.getElementById('profileQRCode');
     if (qrEl && typeof QRCode !== 'undefined') {
-      QRCode.toCanvas(document.createElement('canvas'), `FARMER:${currentUser.id}|${currentUser.name}|${currentUser.state}`, {width:100, color:{dark:'#16a34a',light:'#ffffff'}}, (err, canvas) => {
+      QRCode.toCanvas(document.createElement('canvas'), `FARMER:${currentUser.id}|${currentUser.name}|${currentUser.state}`, {width:100, color:{dark:'#ef4444',light:'#ffffff'}}, (err, canvas) => {
         if (!err && qrEl) { qrEl.innerHTML = ''; qrEl.appendChild(canvas); }
       });
     }
@@ -855,7 +1075,7 @@ function renderVerifyCert(container) {
         <p style="font-size:.875rem;color:var(--text-muted);margin-bottom:24px">Enter a certificate ID to verify its authenticity and view details</p>
         <div style="display:flex;gap:12px;margin-bottom:24px">
           <input type="text" id="certVerifyInput" placeholder="Enter Certificate ID e.g. CERT-TN-2025-0847" style="flex:1" />
-          <button onclick="verifyCertID()" style="padding:10px 20px;background:linear-gradient(135deg,var(--green-600),var(--teal-600));border:none;border-radius:var(--radius-sm);color:white;font-family:Outfit,sans-serif;font-weight:600;cursor:pointer">Verify</button>
+          <button onclick="verifyCertID()" style="padding:10px 20px;background:linear-gradient(135deg,#ef4444,var(--teal-600));border:none;border-radius:var(--radius-sm);color:white;font-family:Outfit,sans-serif;font-weight:600;cursor:pointer">Verify</button>
         </div>
         <div id="verifyResult"></div>
       </div>
@@ -870,18 +1090,18 @@ function verifyCertID() {
   result.innerHTML = '<div style="color:var(--text-muted);font-size:.8rem">🔍 Verifying on blockchain…</div>';
   setTimeout(() => {
     result.innerHTML = `
-      <div style="background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.25);border-radius:var(--radius-md);padding:20px;text-align:left">
+      <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:var(--radius-md);padding:20px;text-align:left">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
           <span style="font-size:1.5rem">✅</span>
-          <div><div style="font-weight:800;color:var(--green-400)">VERIFIED — AUTHENTIC CERTIFICATE</div><div style="font-size:.75rem;color:var(--text-muted)">Blockchain confirmed</div></div>
+          <div><div style="font-weight:800;color:#f87171">VERIFIED — AUTHENTIC CERTIFICATE</div><div style="font-size:.75rem;color:var(--text-muted)">Blockchain confirmed</div></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.8rem">
           <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Certificate ID</div><div style="font-family:'JetBrains Mono',monospace;margin-top:2px">${id}</div></div>
           <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Farmer</div><div style="margin-top:2px;font-weight:700">Ramu Kumar</div></div>
           <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Crop</div><div style="margin-top:2px">🍅 Organic Tomato</div></div>
-          <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Grade</div><div style="margin-top:2px;color:var(--green-400);font-weight:700">A+ (96%)</div></div>
+          <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Grade</div><div style="margin-top:2px;color:#f87171;font-weight:700">A+ (96%)</div></div>
           <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Issue Date</div><div style="margin-top:2px">Jul 8, 2025</div></div>
-          <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Status</div><div style="margin-top:2px;color:var(--green-400)">✅ Certified for Sale</div></div>
+          <div><div style="color:var(--text-muted);font-size:.65rem;text-transform:uppercase;font-weight:700">Status</div><div style="margin-top:2px;color:#f87171">✅ Certified for Sale</div></div>
         </div>
       </div>
     `;
@@ -907,29 +1127,44 @@ function rejectCert(id, btn) {
 
 // ─── LOGOUT (overridden by app.html for Supabase signOut) ───
 function handleLogout() {
-  // Try Supabase sign-out first (handled in app.html's handleLogout)
   if (typeof window.supabaseClient !== 'undefined' && window.supabaseClient?.auth) {
     window.supabaseClient.auth.signOut().catch(() => {});
   }
-  Session.del('user');
+  if (typeof Session !== 'undefined') Session.del('user');
+  localStorage.removeItem('ash_user');
   localStorage.removeItem('ash_token');
+  currentUser = null;
+  window.currentUser = null;
   showToast('Logged out. See you soon! 🌾', 'success');
-  setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+  const shell = document.getElementById('appShell');
+  const loginOverlay = document.getElementById('appAuthOverlay');
+  if (loginOverlay) {
+    if (shell) shell.style.display = 'none';
+    loginOverlay.style.display = 'flex';
+    if (typeof switchAuthMode === 'function') switchAuthMode('login');
+  } else {
+    setTimeout(() => { window.location.href = 'index.html'; }, 800);
+  }
 }
 
 // ─── WEATHER SIMULATION ───
 function simulateWeather() {
-  const conditions = ['☀️ Sunny', '⛅ Partly Cloudy', '🌤️ Mostly Clear', '🌦️ Light Rain Expected'];
-  const icons = ['☀️', '⛅', '🌤️', '🌧️'];
-  const ci = randomInt(0, conditions.length - 1);
-  const temp = randomBetween(24, 34).toFixed(1);
+  const isAndhra = (currentUser && (currentUser.state === 'Andhra Pradesh' || currentUser.username === 'naidu' || currentUser.username === 'sanjay'));
+  const temp = isAndhra ? '31.2' : (currentUser && currentUser.state === 'Tamil Nadu' ? '28.6' : '29.4');
+  const cond = isAndhra ? '☀️ Clear Sky / Agromet Dry Spell' : '⛅ Partly Cloudy / Optimal Humidity';
+  const icon = isAndhra ? '☀️' : '⛅';
+  const humidity = isAndhra ? '58%' : '66%';
+  const wind = isAndhra ? '12 km/h (East-North-East)' : '9 km/h (Gentle Breeze)';
+  const rain = isAndhra ? '0.0 mm (No Rain Alert)' : '0.2 mm (Scattered)';
+  const uv = isAndhra ? '8 (Very High — Midday)' : '6 (Moderate)';
+
   if (document.getElementById('weatherTemp')) document.getElementById('weatherTemp').textContent = `${temp}°C`;
-  if (document.getElementById('weatherCond')) document.getElementById('weatherCond').textContent = conditions[ci];
-  if (document.getElementById('weatherIcon')) document.getElementById('weatherIcon').textContent = icons[ci];
-  if (document.getElementById('wHumidity')) document.getElementById('wHumidity').textContent = `${randomInt(55, 85)}%`;
-  if (document.getElementById('wWind')) document.getElementById('wWind').textContent = `${randomInt(5, 20)} km/h`;
-  if (document.getElementById('wRain')) document.getElementById('wRain').textContent = ci === 3 ? 'High chance' : `${randomInt(0, 15)}mm`;
-  if (document.getElementById('wUV')) document.getElementById('wUV').textContent = `${randomInt(4, 9)} (${randomInt(4,9) > 6 ? 'High' : 'Moderate'})`;
+  if (document.getElementById('weatherCond')) document.getElementById('weatherCond').textContent = cond;
+  if (document.getElementById('weatherIcon')) document.getElementById('weatherIcon').textContent = icon;
+  if (document.getElementById('wHumidity')) document.getElementById('wHumidity').textContent = humidity;
+  if (document.getElementById('wWind')) document.getElementById('wWind').textContent = wind;
+  if (document.getElementById('wRain')) document.getElementById('wRain').textContent = rain;
+  if (document.getElementById('wUV')) document.getElementById('wUV').textContent = uv;
 }
 
 // ─── HELPERS ───
@@ -971,6 +1206,222 @@ function buildProductCard(p) {
   `;
 }
 function addToCart(id) {
-  const p = ASH.products.find(x => x.id === id);
-  showToast(`${p?.name||'Product'} added to cart!`, 'success');
+  const p = (window.ASH_DB ? window.ASH_DB.getAll('products') : (ASH.products || [])).find(x => x.id === id);
+  if (typeof addToCartModule === 'function') {
+    addToCartModule(id);
+  } else {
+    showToast(`${p?.name||'Product'} added to cart! 🛒`, 'success');
+  }
 }
+
+// ══════════════════════════════════════════════════════════════
+// 🗄️ DATABASE STUDIO & DATA RECOVERY CENTER
+// ══════════════════════════════════════════════════════════════
+let currentDbTable = 'users';
+
+function renderDatabaseStudio(container) {
+  updateTopbar('Database Studio', 'Live Database Architecture, Tables & Data Recovery');
+
+  const stats = window.ASH_DB ? window.ASH_DB.getStats() : { users: 6, farms: 2, products: 12, certificates: 3, orders: 3, marketPrices: 10 };
+  const sbUrl = (window.supabaseClient && window.supabaseClient.supabaseUrl) || 'https://mekkljheshjekexwpnso.supabase.co';
+
+  container.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:24px">
+      
+      <!-- Top Connection Banner -->
+      <div class="glass-card" style="padding:24px;border:1px solid rgba(239,68,68,0.3);background:linear-gradient(135deg,rgba(239,68,68,0.12),rgba(185,28,28,0.08))">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+              <span style="font-size:1.8rem">🗄️</span>
+              <h2 style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em">AGRI SMART HUB Database Architecture</h2>
+              <span style="padding:3px 10px;border-radius:99px;background:rgba(239,68,68,0.2);color:#f87171;font-size:.7rem;font-weight:700;border:1px solid rgba(239,68,68,0.3)">PostgreSQL 15 + Hybrid Client DB</span>
+            </div>
+            <p style="font-size:.82rem;color:rgba(187,247,208,0.75);max-width:700px">
+              Connected Cloud: <code style="color:#f87171;font-family:'JetBrains Mono',monospace;background:rgba(0,0,0,0.3);padding:2px 6px;border-radius:4px">${sbUrl}</code> • Realtime Channel: <span style="color:#ef4444">Active</span>
+            </p>
+          </div>
+          
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn-primary" style="padding:9px 18px;font-size:.82rem" onclick="exportDbJson()">
+              📥 Export Backup (JSON)
+            </button>
+            <label class="btn-primary" style="padding:9px 18px;font-size:.82rem;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#f87171;cursor:pointer">
+              📤 Import Backup
+              <input type="file" id="dbImportInput" accept=".json" style="display:none" onchange="importDbJson(this)" />
+            </label>
+            <button class="btn-primary" style="padding:9px 18px;font-size:.82rem;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#f87171" onclick="resetDbData()">
+              🔄 Recover Canonical Seeds
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Stats Grid -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(170px, 1fr));gap:14px">
+        ${[
+          { key: 'users', label: 'Users & Farmers', icon: '👥', count: stats.users || 6, color: '#ef4444' },
+          { key: 'farms', label: 'Farms & Land', icon: '🌾', count: stats.farms || 2, color: '#b91c1c' },
+          { key: 'products', label: 'Produce Catalog', icon: '🌽', count: stats.products || 12, color: '#f59e0b' },
+          { key: 'certificates', label: 'Quality Certs', icon: '🏅', count: stats.certificates || 3, color: '#2563eb' },
+          { key: 'orders', label: 'Trade Orders', icon: '📦', count: stats.orders || 3, color: '#7c3aed' },
+          { key: 'marketPrices', label: 'APMC Mandi Rates', icon: '📈', count: stats.marketPrices || 10, color: '#ec4899' }
+        ].map(item => `
+          <div class="glass-card" style="padding:16px;cursor:pointer;border-color:${currentDbTable === item.key ? item.color : 'rgba(239,68,68,0.15)'};background:${currentDbTable === item.key ? 'rgba(239,68,68,0.12)' : 'rgba(14,14,20,0.6)'};transition:all .2s ease" onclick="switchDbTable('${item.key}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-size:1.5rem">${item.icon}</span>
+              <span style="font-size:1.3rem;font-weight:800;color:#f8fafc">${item.count}</span>
+            </div>
+            <div style="font-size:.8rem;font-weight:700;color:rgba(187,247,208,0.9)">${item.label}</div>
+            <div style="font-size:.68rem;color:rgba(107,114,128,0.8);margin-top:2px;font-family:'JetBrains Mono',monospace">public.${item.key}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Live Table Browser -->
+      <div class="glass-card" style="padding:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h3 style="font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px">
+              <span>📋 Table:</span>
+              <span style="color:#f87171;font-family:'JetBrains Mono',monospace">public.${currentDbTable}</span>
+            </h3>
+            <div style="font-size:.75rem;color:rgba(187,247,208,0.6);margin-top:2px">Viewing real recovered records with schema constraints</div>
+          </div>
+
+          <div style="display:flex;gap:10px;align-items:center">
+            <input type="text" id="dbSearch" placeholder="Filter rows…" onkeyup="filterDbTable(this.value)" style="padding:7px 12px;border-radius:8px;background:rgba(0,0,0,0.3);border:1px solid rgba(239,68,68,0.2);color:#f8fafc;font-size:.8rem;outline:none" />
+            <button class="btn-xs" onclick="switchDbTable(currentDbTable)">🔄 Refresh</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto" id="dbTableWrapper">
+          ${renderTableRowsHtml(currentDbTable)}
+        </div>
+      </div>
+
+      <!-- SQL Dialect & Schema Documentation Helper -->
+      <div class="glass-card" style="padding:20px;border-color:rgba(239,68,68,0.15)">
+        <h4 style="font-size:.88rem;font-weight:700;margin-bottom:8px">💡 Database Schema Quick Reference</h4>
+        <p style="font-size:.78rem;color:rgba(187,247,208,0.7);line-height:1.6">
+          The full SQL migration script is located at <code style="color:#f87171">database/schema.sql</code> and seed records at <code style="color:#f87171">database/seed_data.sql</code>. All 9 tables support PostgreSQL Row Level Security (RLS), Supabase Realtime, and Foreign Key cascades.
+        </p>
+      </div>
+
+    </div>
+  `;
+}
+
+function switchDbTable(tableName) {
+  currentDbTable = tableName;
+  const container = document.getElementById('pageContent');
+  if (container) renderDatabaseStudio(container);
+}
+
+function renderTableRowsHtml(table) {
+  const records = window.ASH_DB ? window.ASH_DB.getAll(table) : [];
+  if (!records || records.length === 0) {
+    return `<div style="padding:32px;text-align:center;color:rgba(187,247,208,0.5)">No records found in table [${table}]</div>`;
+  }
+
+  // Get visible keys
+  const sample = records[0];
+  const keys = Object.keys(sample).filter(k => k !== 'image' && k !== 'desc' && k !== 'content' && k !== 'raw_output').slice(0, 7);
+
+  return `
+    <table class="data-table" style="width:100%;border-collapse:collapse;font-size:.8rem">
+      <thead>
+        <tr style="border-bottom:1px solid rgba(239,68,68,0.2);background:rgba(239,68,68,0.06)">
+          ${keys.map(k => `<th style="padding:10px 14px;text-align:left;color:#f87171;font-weight:700;font-family:'JetBrains Mono',monospace;text-transform:uppercase;font-size:.68rem">${k}</th>`).join('')}
+        </tr>
+      </thead>
+      <tbody id="dbTableBody">
+        ${records.map(row => `
+          <tr style="border-bottom:1px solid rgba(239,68,68,0.08);transition:background .2s" onmouseover="this.style.background='rgba(239,68,68,0.06)'" onmouseout="this.style.background='transparent'">
+            ${keys.map(k => {
+              const val = row[k];
+              let displayVal = typeof val === 'object' && val !== null ? JSON.stringify(val) : String(val !== undefined && val !== null ? val : '—');
+              if (k === 'price') displayVal = `₹${val}`;
+              if (k === 'rating') displayVal = `⭐ ${val}`;
+              if (k === 'certified' || k === 'verified' || k === 'is_organic') displayVal = val ? '✅ Yes' : '❌ No';
+              return `<td style="padding:10px 14px;color:rgba(240,253,244,0.85);font-family:${k === 'id' || k === 'certId' || k === 'order_id' ? "'JetBrains Mono',monospace" : 'inherit'}">${displayVal}</td>`;
+            }).join('')}
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function filterDbTable(query) {
+  const q = query.toLowerCase();
+  const rows = document.querySelectorAll('#dbTableBody tr');
+  rows.forEach(r => {
+    const text = r.textContent.toLowerCase();
+    r.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+
+function exportDbJson() {
+  if (!window.ASH_DB) return;
+  const json = window.ASH_DB.exportJSON();
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `AGRI_SMART_HUB_Database_Backup_${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Database snapshot exported successfully! 📥', 'success');
+}
+
+function importDbJson(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    if (!window.ASH_DB) return;
+    const res = window.ASH_DB.importJSON(e.target.result);
+    if (res.success) {
+      showToast(`Restored ${res.count} tables from backup! 📤`, 'success');
+      const container = document.getElementById('pageContent');
+      if (container) renderDatabaseStudio(container);
+    } else {
+      showToast(res.error || 'Failed to parse database backup', 'error');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetDbData() {
+  if (confirm('Are you sure you want to reload all canonical recovered seed data? Any offline unsynced modifications will be reset.')) {
+    if (window.ASH_DB) {
+      window.ASH_DB.resetToDefault();
+      showToast('Database reset to canonical recovered seeds! 🌱', 'success');
+      const container = document.getElementById('pageContent');
+      if (container) renderDatabaseStudio(container);
+    }
+  }
+}
+
+// ─── THEME CONTROLLER (Obsidian Red vs Black & White Monochrome) ───
+window.setAppTheme = function(theme) {
+  const targetTheme = (theme === 'monochrome-bw') ? 'monochrome-bw' : 'obsidian-red';
+  document.documentElement.setAttribute('data-theme', targetTheme);
+  try { localStorage.setItem('ash_theme', targetTheme); } catch(e) {}
+
+  document.querySelectorAll('#themeSelect, .theme-select-input').forEach(sel => {
+    sel.value = targetTheme;
+  });
+
+  if (typeof showToast === 'function') {
+    showToast(targetTheme === 'monochrome-bw' ? '⚪ Clean Black & White Theme Activated' : '🖤 Obsidian Red Theme Activated', 'info');
+  }
+};
+
+// Initialize Theme on startup
+(function initTheme() {
+  let saved = 'obsidian-red';
+  try { saved = localStorage.getItem('ash_theme') || 'obsidian-red'; } catch(e) {}
+  document.documentElement.setAttribute('data-theme', saved);
+})();

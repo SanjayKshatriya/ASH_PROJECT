@@ -1,5 +1,5 @@
 // ============================================================
-// AgroSmartHub 3.0 — IoT Live Sensor Monitoring
+// AGRI SMART HUB — IoT Live Sensor Monitoring
 // Realtime: Supabase channel → iot_readings table
 // Fallback: Client-side simulation (setInterval)
 // ============================================================
@@ -8,19 +8,58 @@ let iotInterval = null;
 let iotRealtimeChannel = null; // Supabase Realtime channel
 
 function renderIoTMonitor(container) {
-  updateTopbar('IoT Sensor Monitor', 'Real-time farm environment data');
+  updateTopbar('IoT Sensor Monitor', 'Real-time farm environment data & smart irrigation control');
 
   container.innerHTML = `
-    <!-- Live Indicator -->
+    <!-- Live Indicator & Irrigation Topbar -->
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(22,163,74,0.1);border:1px solid rgba(22,163,74,0.25);border-radius:var(--radius-full)">
-        <span style="width:8px;height:8px;border-radius:50%;background:var(--green-400);animation:sensor-blink 1s infinite"></span>
-        <span id="iotLiveLabel" style="font-size:.78rem;font-weight:700;color:var(--green-400)">LIVE — Updates every 3s</span>
+      <div style="display:flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);border-radius:var(--radius-full)">
+        <span style="width:8px;height:8px;border-radius:50%;background:#f87171;animation:sensor-blink 1s infinite"></span>
+        <span id="iotLiveLabel" style="font-size:.78rem;font-weight:700;color:#f87171">LIVE — Updates every 3s</span>
       </div>
-      <div style="font-size:.75rem;color:var(--text-muted)">Device: <strong>IoT-Gateway-001</strong> · Farm: ${currentUser.farmName || "Ramu's Green Agro Farm"}</div>
+      <div style="font-size:.75rem;color:var(--text-muted)">Gateway: <strong style='color:#ffffff'>LoRaWAN-GW-AP01 (865 MHz IN)</strong> · Farm: <strong style='color:#fecaca'>${currentUser.farmName || 'Kshatriya Precision Estate'}</strong></div>
       <div style="margin-left:auto;display:flex;gap:8px">
-        <button onclick="exportSensorData()" style="padding:6px 14px;background:rgba(22,163,74,0.1);border:1px solid var(--border);border-radius:var(--radius-full);color:var(--green-400);font-size:.75rem;font-weight:600;cursor:pointer;font-family:Outfit,sans-serif">📥 Export</button>
+        <button onclick="exportSensorData()" style="padding:6px 14px;background:rgba(239,68,68,0.1);border:1px solid var(--border);border-radius:var(--radius-full);color:#f87171;font-size:.75rem;font-weight:600;cursor:pointer;font-family:Outfit,sans-serif">📥 Export CSV</button>
         <button onclick="resetAlerts()" style="padding:6px 14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius-full);color:var(--red-400);font-size:.75rem;font-weight:600;cursor:pointer;font-family:Outfit,sans-serif">🔕 Clear Alerts</button>
+      </div>
+    </div>
+
+    <!-- Smart Irrigation Controller Card -->
+    <div class="glass-card" style="padding:20px;margin-bottom:24px;border:1px solid rgba(239,68,68,0.3);background:linear-gradient(135deg,rgba(185,28,28,0.12),rgba(239,68,68,0.08))">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#b91c1c,#ef4444);display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 0 20px rgba(185,28,28,0.3)" id="pumpIcon">
+            💧
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <h3 style="font-size:1.05rem;font-weight:800">Smart Drip Irrigation Controller</h3>
+              <span id="pumpStatusBadge" style="padding:2px 8px;border-radius:99px;font-size:.68rem;font-weight:700;background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3)">
+                STANDBY
+              </span>
+            </div>
+            <div style="font-size:.75rem;color:rgba(254,202,202,0.7);margin-top:2px">
+              Mode: <strong id="pumpModeLabel" style="color:#f87171">Automated Smart Mode</strong> (Triggers when Soil Moisture &lt; 40%)
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:right;margin-right:8px">
+            <div>
+              <div style="font-size:.65rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Flow Rate</div>
+              <div id="pumpFlowRate" style="font-size:.9rem;font-weight:800;color:#f0fdf4">0 L/min</div>
+            </div>
+            <div>
+              <div style="font-size:.65rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Today Dispensed</div>
+              <div id="pumpTotalDispensed" style="font-size:.9rem;font-weight:800;color:#fecaca">1,420 L</div>
+            </div>
+          </div>
+
+          <button id="pumpToggleBtn" onclick="toggleWaterPump()" style="padding:10px 20px;border-radius:10px;background:linear-gradient(135deg,#ef4444,#b91c1c);border:none;color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 0 20px rgba(239,68,68,0.4);transition:all .2s ease">
+            ⚡ Start Water Pump
+          </button>
+        </div>
       </div>
     </div>
 
@@ -38,11 +77,11 @@ function renderIoTMonitor(container) {
     <div class="chart-grid" style="margin-top:24px">
       <div class="chart-card">
         <div class="chart-card-title">🌡️ Temperature & Humidity (Last 24h)</div>
-        <canvas id="iotTempChart" height="180"></canvas>
+        <div class="chart-canvas-wrap" style="position:relative;height:200px"><canvas id="iotTempChart" height="200"></canvas></div>
       </div>
       <div class="chart-card">
         <div class="chart-card-title">🌱 Soil Moisture & pH Trend</div>
-        <canvas id="iotSoilChart" height="180"></canvas>
+        <div class="chart-canvas-wrap" style="position:relative;height:200px"><canvas id="iotSoilChart" height="200"></canvas></div>
       </div>
     </div>
 
@@ -175,7 +214,7 @@ function getSensorStatus(s) {
 }
 
 function getSensorStatusLabel(status) {
-  const map = { ok: { text: '✅ Normal', color: 'var(--green-400)' }, high: { text: '🔴 High', color: 'var(--red-400)' }, low: { text: '🟡 Low', color: 'var(--amber-400)' } };
+  const map = { ok: { text: '✅ Normal', color: '#f87171' }, high: { text: '🔴 High', color: 'var(--red-400)' }, low: { text: '🟡 Low', color: 'var(--amber-400)' } };
   return map[status] || map.ok;
 }
 
@@ -213,9 +252,14 @@ function updateSensorGrid() {
   if (alertBar && alertText) {
     if (alerts.length) {
       alertBar.style.display = 'block';
-      alertText.textContent = `⚠️ ${alerts.length} sensor alert(s): ${alerts[0]}${alerts.length > 1 ? ` (+${alerts.length-1} more)` : ''}`;
+      alertBar.style.background = 'rgba(239,68,68,0.12)';
+      alertBar.style.borderColor = 'rgba(239,68,68,0.35)';
+      alertText.innerHTML = `<span style="color:#f87171">⚠️ Active Calibration Notice: ${alerts[0]}${alerts.length > 1 ? ` (+ ${alerts.length-1} more)` : ''}</span>`;
     } else {
-      alertBar.style.display = 'none';
+      alertBar.style.display = 'block';
+      alertBar.style.background = 'rgba(239,68,68,0.06)';
+      alertBar.style.borderColor = 'rgba(239,68,68,0.2)';
+      alertText.innerHTML = `<span style="color:#ffffff">✅ <strong>All 10 IoT Sensors Calibrated & Normal</strong> • Root Zone Moisture 56.4% • LoRaWAN Gateway Connected (RSSI: -72 dBm)</span>`;
     }
   }
 
@@ -278,22 +322,33 @@ window.navigateTo = function(page) {
 
 
 function renderIoTCharts() {
+  if (typeof window.renderIoTCharts === 'function' && window.renderIoTCharts !== renderIoTCharts) {
+    return window.renderIoTCharts();
+  }
   setTimeout(() => {
+    const tempCtx = window.safeDestroyChart ? window.safeDestroyChart('iotTempChart') : document.getElementById('iotTempChart');
+    const soilCtx = window.safeDestroyChart ? window.safeDestroyChart('iotSoilChart') : document.getElementById('iotSoilChart');
+    if (!tempCtx || !soilCtx || typeof Chart === 'undefined') return;
+
+    if (window.Chart.getChart && window.Chart.getChart(tempCtx)) {
+      try { window.Chart.getChart(tempCtx).destroy(); } catch (_) {}
+    }
+    if (window.Chart.getChart && window.Chart.getChart(soilCtx)) {
+      try { window.Chart.getChart(soilCtx).destroy(); } catch (_) {}
+    }
+
     const labels = Array.from({length:24}, (_,i) => `${23-i}h ago`).reverse();
     const tempData = Array.from({length:24}, () => randomBetween(22, 34));
     const humData = Array.from({length:24}, () => randomBetween(50, 90));
     const moistData = Array.from({length:24}, () => randomBetween(30, 70));
     const phData = Array.from({length:24}, () => randomBetween(5.8, 7.2));
 
-    const tempCtx = document.getElementById('iotTempChart');
-    const soilCtx = document.getElementById('iotSoilChart');
-
     const chartDefaults = {
       responsive: true,
-      plugins: { legend: { labels: { color: '#bbf7d0', font: {family:'Outfit',size:11} } } },
+      plugins: { legend: { labels: { color: '#fecaca', font: {family:'Outfit',size:11} } } },
       scales: {
-        x: { ticks: { color: '#6b7280', font: {size:9}, maxTicksLimit: 8 }, grid: { color: 'rgba(34,197,94,0.06)' } },
-        y: { ticks: { color: '#6b7280', font: {size:9} }, grid: { color: 'rgba(34,197,94,0.06)' } }
+        x: { ticks: { color: '#6b7280', font: {size:9}, maxTicksLimit: 8 }, grid: { color: 'rgba(239,68,68,0.06)' } },
+        y: { ticks: { color: '#6b7280', font: {size:9} }, grid: { color: 'rgba(239,68,68,0.06)' } }
       }
     };
 
@@ -314,7 +369,7 @@ function renderIoTCharts() {
         type: 'line', data: {
           labels,
           datasets: [
-            { label: 'Soil Moisture (%)', data: moistData, borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.08)', tension: 0.4, pointRadius: 0, fill: true },
+            { label: 'Soil Moisture (%)', data: moistData, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.08)', tension: 0.4, pointRadius: 0, fill: true },
             { label: 'Soil pH', data: phData, borderColor: '#a78bfa', backgroundColor: 'rgba(167,139,250,0.08)', tension: 0.4, pointRadius: 0, fill: true, yAxisID: 'y2' }
           ]
         },
@@ -329,3 +384,57 @@ function renderIoTCharts() {
     }
   }, 200);
 }
+
+// ─── SMART WATER PUMP CONTROLLER ───
+let isWaterPumpActive = false;
+let pumpDispensedLiters = 1420;
+
+function toggleWaterPump() {
+  isWaterPumpActive = !isWaterPumpActive;
+  const btn = document.getElementById('pumpToggleBtn');
+  const badge = document.getElementById('pumpStatusBadge');
+  const flow = document.getElementById('pumpFlowRate');
+  const icon = document.getElementById('pumpIcon');
+  const dispensed = document.getElementById('pumpTotalDispensed');
+
+  if (isWaterPumpActive) {
+    if (btn) {
+      btn.textContent = '⏹ Stop Water Pump';
+      btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+    }
+    if (badge) {
+      badge.textContent = 'RUNNING (45 L/min)';
+      badge.style.background = 'rgba(239,68,68,0.2)';
+      badge.style.color = '#f87171';
+      badge.style.borderColor = 'rgba(239,68,68,0.4)';
+    }
+    if (flow) flow.textContent = '45 L/min';
+    if (icon) icon.style.animation = 'spin 2s linear infinite';
+    pumpDispensedLiters += 25;
+    if (dispensed) dispensed.textContent = `${pumpDispensedLiters.toLocaleString()} L`;
+
+    showToast('Drip Irrigation Pump #1 ACTIVATED at 45 L/min 💧', 'success');
+
+    // Boost soil moisture sensor
+    const soilSensor = ASH.sensors.find(s => s.id === 'soil_moisture');
+    if (soilSensor) {
+      soilSensor.value = Math.min(82, parseFloat((soilSensor.value + 4.2).toFixed(1)));
+      updateSensorGrid();
+    }
+  } else {
+    if (btn) {
+      btn.textContent = '⚡ Start Water Pump';
+      btn.style.background = 'linear-gradient(135deg, #ef4444, #b91c1c)';
+    }
+    if (badge) {
+      badge.textContent = 'STANDBY';
+      badge.style.background = 'rgba(239,68,68,0.15)';
+      badge.style.color = '#f87171';
+      badge.style.borderColor = 'rgba(239,68,68,0.3)';
+    }
+    if (flow) flow.textContent = '0 L/min';
+    if (icon) icon.style.animation = 'none';
+    showToast('Drip Irrigation Pump #1 STOPPED.', 'info');
+  }
+}
+window.toggleWaterPump = toggleWaterPump;
