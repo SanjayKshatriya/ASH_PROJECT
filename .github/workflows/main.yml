@@ -31,7 +31,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
       - name: Install backend dependencies
         run: cd backend && npm install --include=dev --no-audit --no-fund
       - name: Rebuild mobile bundle
@@ -172,7 +172,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Rebuild Render-connected mobile bundle
         run: node scripts/build_bundle.js

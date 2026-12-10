@@ -84,7 +84,7 @@ jobs:
       - name: Setup Node.js & Rebuild Mobile Bundle
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Bundle Render-Connected Mobile Assets
         run: node scripts/build_bundle.js
